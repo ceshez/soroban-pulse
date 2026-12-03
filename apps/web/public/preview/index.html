@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f2f0" />
+    <title>TTL Guard · Soroban Pulse preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="preview.js" defer></script>
+  </head>
+  <body data-page="ttl">
+    <div class="preview-strip">
+      Design preview
+      <span>Illustrative data · No RPC connection or signing</span>
+    </div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Soroban Pulse home"
+          ><span class="brand-mark" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          SOROBAN <strong>PULSE</strong></a
+        >
+        <nav aria-label="Main navigation">
+          <a class="active" aria-current="page" href="index.html">TTL Guard</a
+          ><a href="debugger.html">Debugger</a>
+        </nav>
+        <span class="header-note"
+          ><span class="status-dot"></span> STELLAR DEVELOPER TOOLS</span
+        >
+      </header>
+
+      <main>
+        <section class="hero ttl-hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> 01 / CONTRACT HEALTH
+            </div>
+            <h1 id="hero-title">
+              Keep your<br /><span>contracts</span><br />alive<span
+                class="period"
+                >.</span
+              >
+            </h1>
+            <p class="hero-description">
+              See when your contract instance and WASM expire. Know what needs
+              attention before it disappears.
+            </p>
+            <form class="lookup-form" id="ttl-form">
+              <div class="field-top">
+                <label for="contract-id">CONTRACT ID</label
+                ><label for="network">NETWORK</label>
+              </div>
+              <div class="lookup-row">
+                <input
+                  id="contract-id"
+                  name="contractId"
+                  type="text"
+                  spellcheck="false"
+                  autocomplete="off"
+                  placeholder="Paste a C… contract ID"
+                /><select id="network" name="network" aria-label="Network">
+                  <option value="testnet">Testnet</option>
+                  <option value="mainnet">Mainnet</option></select
+                ><button class="action-button" type="submit">
+                  Check TTL
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p class="form-hint" id="ttl-hint">
+                Preview only. Select an illustrative scenario below.
+              </p>
+            </form>
+            <div class="examples">
+              <span>EXPLORE THE VIEW</span
+              ><button type="button" data-example="healthy">
+                Healthy example <span aria-hidden="true">↗</span></button
+              ><button type="button" data-example="risk">
+                At-risk example <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-art ttl-art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="orb orb-three"></div>
+            <div class="orange-sweep"></div>
+            <div class="orange-core"></div>
+            <div class="art-label art-label-top">LEDGER / SIGNAL</div>
+            <div class="art-label art-label-bottom">STELLAR NETWORK · 001</div>
+            <div class="floating-card">
+              <div class="float-top">
+                <span class="pulse-dot"></span> CONTRACT STATUS <span>↗</span>
+              </div>
+              <div class="float-number">24.8 <small>days</small></div>
+              <div class="float-bottom">INSTANCE TTL <span>HEALTHY</span></div>
+            </div>
+          </div>
+          <div class="hero-watermark" aria-hidden="true">PULSE</div>
+        </section>
+
+        <section class="results" id="results" aria-labelledby="results-title">
+          <div class="section-overline">
+            <span>THE CURRENT VIEW</span><span>01 — 02</span>
+          </div>
+          <div class="results-heading">
+            <div>
+              <p class="section-kicker">Contract expiration</p>
+              <h2 id="results-title">
+                A clearer view<br />of <span>what lasts.</span>
+              </h2>
+            </div>
+            <p>
+              Two independent pieces keep a Soroban contract available: its
+              instance and its code. Their lifetimes can differ.
+            </p>
+          </div>
+          <div class="result-summary" id="result-summary" aria-live="polite">
+            <div>
+              <span class="summary-label">SCENARIO</span
+              ><strong id="scenario-name">Illustrative healthy contract</strong>
+            </div>
+            <div>
+              <span class="summary-label">SOURCE</span
+              ><strong>Design preview</strong>
+            </div>
+            <div>
+              <span class="summary-label">NETWORK / LEDGER</span
+              ><strong id="network-ledger">Testnet / sample ledger</strong>
+            </div>
+            <span class="sample-pill">ILLUSTRATIVE DATA</span>
+          </div>
+          <div class="result-grid">
+            <article class="metric-card">
+              <div class="metric-top">
+                <span>01 / CONTRACT INSTANCE</span
+                ><span class="metric-icon">↗</span>
+              </div>
+              <div>
+                <div class="metric-value" id="instance-days">
+                  24.8 <span>days</span>
+                </div>
+                <div class="metric-state" id="instance-state">
+                  <span class="state-dot"></span> Healthy
+                </div>
+              </div>
+              <div class="meter"><span id="instance-meter"></span></div>
+              <div class="metric-bottom">
+                <span>LEDGERS REMAINING</span
+                ><strong id="instance-ledgers">≈ 42,800</strong>
+              </div>
+            </article>
+            <article class="metric-card alternate">
+              <div class="metric-top">
+                <span>02 / WASM CODE</span><span class="metric-icon">↗</span>
+              </div>
+              <div>
+                <div class="metric-value" id="wasm-days">
+                  29.2 <span>days</span>
+                </div>
+                <div class="metric-state" id="wasm-state">
+                  <span class="state-dot"></span> Healthy
+                </div>
+              </div>
+              <div class="meter"><span id="wasm-meter"></span></div>
+              <div class="metric-bottom">
+                <span>LEDGERS REMAINING</span
+                ><strong id="wasm-ledgers">≈ 50,400</strong>
+              </div>
+            </article>
+          </div>
+          <div class="result-footer">
+            <p>
+              <span class="asterisk">✳</span> Values on this page demonstrate
+              the layout. Real ledger readings and renewal will arrive with the
+              backend tickets.
+            </p>
+            <a href="debugger.html"
+              >Explore Debugger <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span
+          >SOROBAN PULSE
+          <span class="footer-soft">/ DEVELOP WITH CLARITY</span></span
+        ><span>DESIGN PREVIEW · 2026</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "soroban-pulse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "apps/web",
+    "apps/mcp-server"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @pulse/core && npm run dev -w @pulse/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run build -w @pulse/core && npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages",
+    "format:check": "prettier --check package.json apps packages",
+    "test": "node --import tsx --test packages/core/test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

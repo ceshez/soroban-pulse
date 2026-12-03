@@ -1,0 +1,96 @@
+# Plan de implementación · Soroban Pulse
+
+## Objetivo principal
+
+Un desarrollador consulta TTL en Testnet o Mainnet, renueva en Testnet y depura XDR o hashes desde una web pública y desde su IDE con el mismo diagnóstico. Después consulta eventos históricos con cobertura explícita (M2) y recibe avisos verificables de actividad (M3).
+
+**Punto de partida, 2026-12-02.** El repositorio es documental: no hay core, aplicaciones ni ejecución comprobada. M0 sigue pendiente de aprobación de specs; escribir este plan no las aprueba. La fecha objetivo de M1 es 2026-12-08 según [milestones](../milestones.md). El estado y las dependencias vivos residen en [state.md](../state.md).
+
+## Estructura y contratos pequeños
+
+Primero completar `G0` (specs aprobadas) y `G1` (scaffolding). `G1` crea un workspace TypeScript con `packages/core`, `apps/web` y `apps/mcp-server`, configuración de red en servidor, RPC inyectable, TypeScript `strict`, lint/formato, scripts de install/typecheck/lint/build/test, API pública explícita y límites de importación comprobables. No se implementan flujos de producto en el scaffolding.
+
+El core debe tener pocos módulos profundos: `ttl` concentra lectura, cotización y preparación; `debug` interpreta simulación e historial; `events` concentra decodificación, ingesta y consulta cuando llegue M2; `watch` concentra actividad y reglas cuando llegue M3. Su API pública se limita a los contratos de [core](../specs/core-sdk.md). Web y MCP son adaptadores: no duplican interpretación ni se importan mutuamente. Evitar carpetas `utils` genéricas, capas vacías y abstracciones para hitos futuros sin consumidor actual.
+
+**Regla de corte.** Cada ticket en `state.md` entrega una capacidad observable en una sola superficie. Un ticket backend puede incluir una función core y su endpoint para probar el recorrido backend; un ticket frontend consume un endpoint ya cerrado y nunca cambia lógica backend. MCP tiene tickets separados por herramienta. Las condiciones de aprobación, scaffolding, compatibilidad y aceptación integral son puertas `G`, con criterio propio, no tickets horizontales. Toda fila enumera bloqueadores, specs y aceptación para que un agente nuevo la tome sin contexto previo. Todo frontend requiere leer la spec de UI e inspeccionar las imágenes citadas en su fila.
+
+## Fase 0 · Descubrir documentación y cerrar puertas iniciales
+
+**Cómo sirve al objetivo principal:** confirma contratos, versiones y capacidad de firma antes de depender de ellos en la demo.
+
+- **Puertas:** `G0`, `G1`, `G2`. Revisar las seis specs frente a M1; registrar aprobación explícita. Crear estructura limpia según [arquitectura](../specs/architecture.md#poc--m1), no aplicaciones completas. Fijar versiones y comprobar con un experimento Testnet que `ExtendFootprintTTL` se simula, que Cavos firma el XDR y que el patrocinador responde. Preparar fixtures con red, ledger, contrato saludable/en riesgo, XDR de éxito/fallo y hash retenido.
+- **Documentación y APIs permitidas:** [core · firmas](../specs/core-sdk.md), [RPC getLedgerEntries](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLedgerEntries), [RPC simulateTransaction](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/simulateTransaction), [SDK Stellar](https://stellar.github.io/js-stellar-sdk/reference/network-rpc/), [CAP-0046-12](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-12.md), [Cavos Kit](https://github.com/cavos-labs/kit) y [SDK MCP TypeScript](https://ts.sdk.modelcontextprotocol.io/v2/). `getLedgerEntries` expone `latestLedger` y `entries[].liveUntilLedgerSeq`; el SDK Stellar documenta `rpc.Server.getLedgerEntries`, `simulateTransaction`, `getTransaction` y `sendTransaction`; Cavos documenta `Cavos.connect` y `wallet.signXdr`; MCP documenta `structuredContent`, `content` y `stdio`. Copiar las firmas de la **versión fijada**, no de memoria.
+- **Verificación:** aprobación con autor/fecha; install, typecheck, lint, build, test mínimo y comprobación de límites de importación; fixture y versión registrados; petición/respuesta Testnet y respuesta Cavos reproducibles.
+- **Guardas:** la página RPC describe `simulateTransaction` para `InvokeHostFunction`, mientras el SDK incluye `ExtendFootprintTtlOp`; resolver por prueba real. La spec cita `@modelcontextprotocol/sdk`, mientras documentación v2 presenta otros paquetes/rutas; fijar versión compatible o actualizar la spec. No suponer patrocinio ni exponer secretos.
+
+## Fase 1 · Consultar TTL
+
+**Cómo sirve al objetivo principal:** muestra el riesgo de vencimiento sin exigir cuenta ni pago.
+
+- **Tickets:** `M1-01` backend y `M1-02` frontend, en ese orden. El primero implementa `checkContractTtl(contractId)` y consulta HTTP; el segundo crea `/` con dos ejemplos vivos, caso grabado etiquetado y tarjetas WASM/instancia. Cada ticket se cierra por su propia evidencia, sin implementar ambas superficies a la vez.
+- **Referencias:** [core · TTL](../specs/core-sdk.md#ttl-y-extensión--m1), [web · TTL Guard](../specs/web-app.md#ttl-guard), [UI](../specs/ui-design.md), [inspo.jpg](../design-refs/inspo.jpg), [inspo2.jpg](../design-refs/inspo2.jpg).
+- **Verificación:** backend prueba ledger inclusivo, riesgo de siete días, SAC, TTL dispares y clave omitida en ambas redes; frontend prueba lectura anónima, invalidación de respuestas tardías, teclado y 360 px.
+- **Guardas:** omisión RPC no prueba archivado; no estimar días con cadencia fija ni mezclar ledgers; frontend no recalcula TTL.
+
+## Fase 2 · Cotizar y renovar en Testnet
+
+**Cómo sirve al objetivo principal:** permite extender las claves correctas con coste y pagador explícitos, y comprobar el resultado on-chain.
+
+- **Tickets:** `M1-03` cotización/preparación backend, `M1-04` cotización frontend, `M1-05` envío/confirmación backend, `M1-06` confirmación frontend. Las dependencias exactas están en `state.md`. Backend usa `quoteExtendTtl` y `buildExtendTtlTx`, una `ExtendFootprintTTL` y validación de red/operación/cuenta/preparación. Frontend conecta Cavos, recotiza, muestra coste y pagador, firma, ofrece fallback con consentimiento separado y conserva hash/lecturas.
+- **Referencias:** [core · extensión](../specs/core-sdk.md#ttl-y-extensión--m1), [arquitectura · envío](../specs/architecture.md#red-identidad-y-envío), [web · Cavos](../specs/web-app.md#renovación-con-cavos), [UI](../specs/ui-design.md), [inspo.jpg](../design-refs/inspo.jpg), [inspo2.jpg](../design-refs/inspo2.jpg), [CAP TTL](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0046-12.md), [Cavos · Stellar](https://github.com/cavos-labs/kit#quickstart--stellar).
+- **Verificación:** `already_at_target`, recorte al máximo, datos insuficientes, XDR alterado y Mainnet rechazados; aceptación/rechazo de patrocinio y cancelación; hash Testnet confirmado y relectura antes/después por entrada.
+- **Guardas:** `extendTo` es distancia, no ledger absoluto; hash pendiente no es éxito; fallo de relectura no borra el hash; cambio de pagador requiere nueva confirmación.
+
+## Fase 3 · Depurar transacciones
+
+**Cómo sirve al objetivo principal:** hace visible la causa y evidencia de una invocación sin confundir historial con simulación actual.
+
+- **Tickets:** `M1-07` backend y `M1-08` frontend. Backend implementa `simulateEnvelope(envelopeXdr)` y `getTransactionByHash(hash)` con API HTTP y explicaciones deterministas; frontend crea `/debugger` y presenta secciones parciales, origen y ledger.
+- **Referencias:** [core · depuración](../specs/core-sdk.md#depuración--m1), [web · Debugger](../specs/web-app.md#debugger), [UI](../specs/ui-design.md), [inspo3.jpg](../design-refs/inspo3.jpg), [RPC getTransaction](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransaction).
+- **Verificación:** éxito, HostError parcial, auth, XDR inválido, operación fuera de alcance, hash ausente y RPC caído; interfaz conserva entrada y diferencia informes; teclado, zoom 200 % y contraste.
+- **Guardas:** no resimular hash automáticamente, no inventar métricas ni mostrar presupuesto como consumo.
+
+## Fase 4 · Herramientas MCP
+
+**Cómo sirve al objetivo principal:** el IDE obtiene el mismo diagnóstico serializable por un proceso local.
+
+- **Tickets:** `M1-09` para `check_contract_ttl` y `M1-10` para `debug_soroban_xdr`, uno por capacidad. Cada herramienta valida entrada, usa el core, devuelve `structuredContent` y resumen inglés en `content`.
+- **Referencias:** [MCP · herramientas y arranque](../specs/mcp-server.md), [arquitectura](../specs/architecture.md#poc--m1), [SDK MCP TypeScript](https://ts.sdk.modelcontextprotocol.io/v2/).
+- **Verificación:** cliente inicia proceso `stdio`, lista/ejecuta cada herramienta, stdout solo protocolo, paridad con backend en fixture y errores distinguibles.
+- **Guardas:** no herramienta de firma en M1, no secretos en respuestas, no perder el objeto estructurado.
+
+## Fase 5 · Aceptar M1
+
+**Cómo sirve al objetivo principal:** otra persona puede repetir la demostración desde URL pública e IDE.
+
+- **Puerta:** `G3` integra evidencias de los tickets, despliega la web y ejecuta la aceptación de [milestones](../milestones.md), [web](../specs/web-app.md#aceptación-desde-una-url-pública), [UI](../specs/ui-design.md#estados-y-verificación) y [MCP](../specs/mcp-server.md#aceptación-y-siguiente-herramienta).
+- **Verificación:** URL pública, dos ejemplos vivos y grabado etiquetado; hash Testnet confirmado y TTL antes/después; debugger éxito/fallo; cliente MCP local equivalente; Mainnet solo lectura, teclado y 360 px.
+- **Guardas:** build o mock no equivalen a URL pública, transacción confirmada ni cliente MCP real.
+
+## Fase 6 · Eventos M2
+
+**Cómo sirve al objetivo principal:** web e IDE consultan el mismo historial y conocen cobertura y huecos.
+
+- **Tickets:** `M2-01` ingesta/decodificación backend, `M2-02` consulta backend, `M2-03` consulta frontend y `M2-04` consulta MCP. Antes del frontend, `G4` amplía y aprueba la spec visual; `G5` acepta el hito.
+- **Referencias:** [core · M2](../specs/core-sdk.md#interfaces-extensibles--m2-y-m3), [roadmap · M2](../specs/future-roadmap.md#m2--soroban-event-indexer--decoder), [MCP](../specs/mcp-server.md#aceptación-y-siguiente-herramienta), [RPC getEvents](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getEvents); frontend además [UI](../specs/ui-design.md) y las tres imágenes de `design-refs` indicadas en `state.md`.
+- **Verificación:** dos páginas, interrupción/reanudación sin duplicados, entero grande, mapa no textual, parcialidad, página vacía cubierta y hueco; misma página/cursor/cobertura en web y MCP.
+- **Guardas:** no llamar cobertura a una ausencia de eventos con hueco, no convertir enteros grandes a `number`, no alterar orden dentro del ledger.
+
+## Fase 7 · Watcher M3
+
+**Cómo sirve al objetivo principal:** los avisos explican por qué una actividad coincide y sobreviven a fallos de entrega.
+
+- **Tickets:** `M3-01` detectar actividad backend, `M3-02` entregar webhook backend, `M3-03` entregar Telegram backend y `M3-04` gestionar suscripción frontend. `G6` aprueba la vista antes del frontend; `G7` acepta el hito.
+- **Referencias:** [core · M3](../specs/core-sdk.md#interfaces-extensibles--m2-y-m3), [roadmap · M3](../specs/future-roadmap.md#m3--wallet--transaction-watcher), [RPC getTransactions](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransactions); frontend además [UI](../specs/ui-design.md) y las tres imágenes de `design-refs` indicadas en `state.md`.
+- **Verificación:** transferencia recibida por wallet no origen, invocación, evento e intento fallido; ambos canales, reinicio y reintento con mismo ID; falla Telegram y webhook/ingesta continúan.
+- **Guardas:** no llamar completada a una transferencia fallida; no inferir participantes sin operación/evento; no cambiar ID al reintentar.
+
+## Fase final · Verificación y relevo
+
+**Cómo sirve al objetivo principal:** cada hito queda comprobable por un agente nuevo y no depende de memoria de chat.
+
+Contrastar cada ticket con las specs y versiones de API fijadas, buscar parámetros inventados, ejecutar sus pruebas y recorrido de aceptación, registrar evidencia en `state.md` y dejar relevo con `pulse-handoff`. Verificar dependencias, enlaces locales y `git diff --check`. No marcar `hecho` por una spec, mock o simulación cuando el criterio exige red real.
+
+## Fuera de estos hitos
+
+Restauración y claves `Persistent`, renovación automática, tipado por WASM Spec, CLI/Localnet, MCP remoto y construcción XDR mediante MCP permanecen en [capacidades posteriores](../specs/future-roadmap.md#capacidades-posteriores).

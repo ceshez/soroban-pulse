@@ -1,0 +1,34 @@
+# Soroban Pulse
+
+Herramienta de desarrollo para inspeccionar el estado y las transacciones de contratos Stellar/Soroban. Escribe las specs en español y los textos del producto, errores públicos y descripciones MCP en inglés.
+
+## Al abrir una sesión
+
+1. Lee primero [state.md](state.md), antes de cualquier implementación. Identifica la fase, el ticket, sus dependencias, responsable y criterio de cierre. No empieces un ticket cuyas dependencias estén pendientes ni presupongas que las specs ya están aprobadas.
+2. Lee el relevo de [memoria](docs/memory.md), el resultado perseguido en [milestones](milestones.md) y el [plan de implementación](docs/implementation-plan.md).
+3. Abre la spec del área que vas a tocar. La arquitectura define los límites compartidos. Cada spec es la fuente de decisiones de su área.
+4. Reserva y cierra el ticket siguiendo el protocolo de `state.md`. Para retomar o entregar una sesión, usa los [comandos de chat](docs/commands.md). Registra evidencia reproducible antes de declarar un resultado alcanzado.
+
+Para crear o revisar el plan usa [`pulse-plan`](.agents/skills/pulse-plan/SKILL.md); para ejecutar un ticket, [`pulse-implement`](.agents/skills/pulse-implement/SKILL.md); para revisar su código, [`pulse-review`](.agents/skills/pulse-review/SKILL.md). Cada ticket entrega una capacidad observable en una sola superficie: backend, frontend o MCP. El frontend exige la spec de UI y las imágenes de referencia indicadas en `state.md`.
+
+| Trabajo | Lectura |
+|---|---|
+| Límites de paquetes, redes y firma | [Arquitectura](specs/architecture.md) |
+| TTL, simulación, XDR e interfaces compartidas | [Core SDK](specs/core-sdk.md) |
+| Recorridos del usuario y aceptación web | [Web](specs/web-app.md) y [diseño de UI](specs/ui-design.md) |
+| Herramientas de IDE y transporte | [MCP Server](specs/mcp-server.md) |
+| Indexación, vigilancia y alcance posterior | [Roadmap](specs/future-roadmap.md) |
+
+<!-- codebase-memory-mcp:start -->
+## Descubrimiento de código
+
+Prioriza el grafo de codebase-memory-mcp. Identifica el proyecto con `list_projects`; si aún no está indexado y necesitas descubrir código, ejecuta `index_repository` sobre la raíz. Para explorar, usa este orden según la pregunta:
+
+1. `search_graph` encuentra funciones, clases, rutas y variables por patrón.
+2. `trace_path` recorre llamadas entrantes o salientes.
+3. `get_code_snippet` lee la definición concreta de un símbolo.
+4. `query_graph` permite consultas Cypher sobre relaciones.
+5. `get_architecture` ofrece una vista global.
+
+Usa `rg` o búsqueda de archivos para literales, mensajes de error, configuración y documentos, o si el grafo resulta insuficiente. Consulta [herramientas](docs/tools.md) para ver ejemplos y disponibilidad.
+<!-- codebase-memory-mcp:end -->
