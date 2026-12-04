@@ -32,3 +32,11 @@ Prioriza el grafo de codebase-memory-mcp. Identifica el proyecto con `list_proje
 
 Usa `rg` o búsqueda de archivos para literales, mensajes de error, configuración y documentos, o si el grafo resulta insuficiente. Consulta [herramientas](docs/tools.md) para ver ejemplos y disponibilidad.
 <!-- codebase-memory-mcp:end -->
+
+## Estándar único de interfaz
+
+Dashboard técnico de Stellar Lab según specs/design.md y design-refs/stellar-lab-dashboard.png: top bar 56 px, sidebar 240 px, h1 de 24–28 px. / es Overview; /ttl es TTL Guard. Toda UI debe usar el shell global y rutas reales. Se prohíben titulares gigantes y escenas decorativas que retrasen los datos.
+
+## Identidad de componentes · ajuste del usuario 2026-12-04
+
+El dashboard cambia la disposición y conserva la estética Pulse: campos y CTA en píldora, botón Check TTL negro con flecha en círculo blanco, tarjetas de 20–24 px de radio, segunda tarjeta TTL gris, métricas de 52–64 px, títulos de tarjetas de 17–19 px y etiquetas monoespaciadas. Los h1 siguen compactos (24–28 px). Estas reglas sustituyen los radios pequeños anteriores; la jerarquía grande se reserva para cifras útiles.

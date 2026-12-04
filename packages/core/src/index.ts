@@ -8,3 +8,11 @@ export type {
   TtlEntryStatus,
 } from "./ttl.js";
 export type { DebugOrigin } from "./debug.js";
+
+export {
+  inspectEnvelope,
+  encodeEnvelope,
+  simulateEnvelope,
+  explainSimulationError,
+  DebugInputError,
+} from "./debug.js";

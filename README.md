@@ -1,6 +1,6 @@
 # Soroban Pulse
 
-Developer tools for inspecting Stellar/Soroban contract TTL and transactions. The project is at the beginning of M1; see [state.md](state.md) for verified progress and dependencies.
+Developer tools for inspecting Stellar/Soroban contract TTL and transactions. The project is in M1; see [state.md](state.md) for verified progress and dependencies.
 
 ## Local setup
 
@@ -12,16 +12,11 @@ cd 'C:\Users\carlo\puravida hackathon'
 & 'C:\Program Files\nodejs\npm.cmd' run dev
 ```
 
-Open <http://localhost:3000>. TTL Guard reads live Testnet contracts. To enable Mainnet locally, create `apps/web/.env.local` with `STELLAR_MAINNET_RPC_URL` set to a Mainnet RPC endpoint; [.env.example](.env.example) shows one public provider. Mainnet is read-only.
+Open <http://localhost:3000> for Overview. The shared dashboard provides TTL Guard at `/ttl`, RPC simulation at `/debugger`, XDR conversion/diff at `/xdr`, and IDE setup at `/mcp`.
 
-For the standalone design preview, with no package installation:
+Copy `.env.example` to `apps/web/.env.local` before starting to configure Mainnet RPC and the public Cavos app ID. Register your localhost origin in the Cavos dashboard. Testnet reads work without credentials. Cavos email/Google login requires your app ID; Stellar Wallets Kit supports the configured wallet providers without an API key. Mainnet remains read-only.
 
-```powershell
-cd 'C:\Users\carlo\puravida hackathon'
-py -m http.server 8000 -d preview
-```
-
-Open <http://localhost:8000> for TTL Guard and <http://localhost:8000/debugger.html> for Debugger. Preview values are illustrative and no transaction can be signed there.
+TTL transaction preparation/submission and the full diagnostic presentation are still tracked in `state.md`. Future watchlist, events and relayer routes are explicitly marked Soon. The standalone `preview/` folder is historical; use the Next.js app for the current UI.
 
 ## Checks
 
@@ -32,4 +27,4 @@ Open <http://localhost:8000> for TTL Guard and <http://localhost:8000/debugger.h
 & 'C:\Program Files\nodejs\npm.cmd' test
 ```
 
-The core accepts an injected Stellar RPC client. `apps/web` configures server-side RPC endpoints with the variables in [.env.example](.env.example). Run `node scripts/probe-ttl.mjs` after building to repeat the live Testnet and Mainnet SAC checks.
+The core accepts an injected Stellar RPC client. `apps/web` configures server-side RPC endpoints with the variables in [.env.example](.env.example). Run `node scripts/probe-ttl.mjs` after building to repeat the live Testnet and Mainnet SAC checks. `node scripts/probe-debugger.mjs` repeats the unsigned authorization-failure simulation on Testnet; it submits no transaction.

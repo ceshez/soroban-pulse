@@ -1,14 +1,12 @@
 ---
 name: pulse-ui-design
-description: Diseña o revisa TTL Guard y Debugger con el lenguaje editorial de las tres referencias visuales de Soroban Pulse.
+description: Implementa y revisa el dashboard técnico de Soroban Pulse basado en Stellar Lab.
 ---
 
 # pulse-ui-design
 
-Abre [diseño de UI](../../../specs/ui-design.md), el recorrido en [web](../../../specs/web-app.md) y las tres imágenes de `design-refs`. Sigue los patrones concretos de composición, paleta, tipografía, componentes, ilustración y movimiento. En una implementación, convierte los tokens propuestos en estilos compartidos y aplícalos a las pantallas reales.
+Lee specs/design.md, specs/ui-design.md, specs/web-app.md e inspecciona design-refs/stellar-lab-dashboard.png. El estándar único es dashboard con top bar 56 px, sidebar 240 px colapsable y h1 máximo 28 px. Conserva colores claros y bordes finos. La ruta / es Overview, /ttl es TTL Guard. No introduzcas escenas decorativas ni titulares de portada.
 
-La primera pantalla de TTL Guard y la del Debugger deben reflejar claramente las referencias: titular editorial grande, composición asimétrica, escena original con profundidad, tarjeta de datos flotante, superficies claras y CTA en píldora. El barrido naranja identifica Pulse y el azul profundo ambienta el Debugger. Texto, cifras y controles permanecen legibles y seleccionables.
+Comprueba rutas reales, conexión de acciones a core, estados vacíos/carga/error, red/ledger y Soon para capacidades futuras. Verifica 1366 × 768, 360 px, teclado y foco. No declares firma ni patrocinio sin evidencia.
 
-Verifica que se pueda identificar red y procedencia del resultado, leer o copiar el ID completo y entender la acción principal. En confirmación, que pagador, importe estimado y objetivo estén visibles antes de firmar. En Debugger, que se distinga la simulación de la transacción registrada.
-
-Si la vista ya funciona, recórrela con teclado y a 360 px. Comprueba carga, datos parciales y error, y éxito cuando aplique. Informa pantalla, estado, evidencia y corrección concreta. Si se revisa un documento, identifica la comprobación visual que quedará para M1.
+Conserva la identidad original de los componentes: campos y botones en píldora, Check TTL negro con flecha circular blanca, tarjetas redondeadas (20–24 px), métricas de 52–64 px y tipografía monoespaciada en etiquetas. El dashboard cambia layout y densidad, no elimina la estética Pulse. El h1 permanece en 24–28 px.
