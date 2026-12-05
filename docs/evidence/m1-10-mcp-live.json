@@ -1,0 +1,5004 @@
+{
+  "timestamp": "2026-12-05T05:50:03.774Z",
+  "endpoints": {
+    "STELLAR_TESTNET_RPC_URL": "https://soroban-testnet.stellar.org",
+    "STELLAR_MAINNET_RPC_URL": "https://stellar.api.onfinality.io/public"
+  },
+  "results": [
+    {
+      "scenario": "success",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAEbmFtZQAAAAAAAAAAAAAAAAAAAAA="
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on testnet, ledger 6085231, auth mode enforce. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6085231,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "name",
+                "parentId": null,
+                "children": [],
+                "arguments": null,
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAABG5hbWUAAAAB",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAABgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [],
+            "count": 1,
+            "serializedBytes": 48,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 117295,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "6144",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "6244",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "name"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "name"
+                      }
+                    ],
+                    "data": {
+                      "string": "native"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "contract_data": {
+                      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": []
+              },
+              "instructions": 117295,
+              "disk_read_bytes": 0,
+              "write_bytes": 0
+            },
+            "resource_fee": "6144"
+          },
+          "minResourceFee": "6144",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "name",
+                            "args": []
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAEbmFtZQAAAAAAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "auth",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on testnet, ledger 6085231, auth mode enforce. Outcome: failed. Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6085231,
+          "outcome": "failed",
+          "error": "HostError: Error(Auth, InvalidAction)",
+          "explanation": "Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again.",
+          "diagnostic": {
+            "category": "auth",
+            "rawCode": "HostError: Error(Auth, InvalidAction)",
+            "explanation": "Authorization failed. The required authorization was not satisfied.",
+            "action": "Check the required address, function arguments, signature expiration and network before signing again.",
+            "evidence": [
+              "HostError: Error(Auth, InvalidAction)",
+              "{\"code\":{\"auth\":\"invalid_action\"},\"data\":[\"Unauthorized function call for address\",\"GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA\"]}"
+            ]
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "transfer",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1"
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAAB",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "transfer"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "auth": "invalid_action"
+                        }
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "string": "Unauthorized function call for address"
+                        },
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "transfer",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "scenario": "record",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lcAAAAAAAAAAAAAAAA=",
+        "authMode": "record"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on testnet, ledger 6085231, auth mode record; recorded authorization does not validate signatures. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6085231,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "record",
+          "authorizations": {
+            "entries": [
+              {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "credential": "sorobanCredentialsAddressV2",
+                "status": "missing_signature",
+                "validationScope": "unverified",
+                "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+                "signatureExpirationLedger": 0,
+                "validationEvidence": null,
+                "invocation": {
+                  "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                  "function": "approve",
+                  "arguments": [
+                    "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                    "1",
+                    6086231
+                  ],
+                  "xdr": "AAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADAFzeVwAAAAA=",
+                  "children": []
+                },
+                "xdr": "AAAAAgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIe5nZ+V2u5YgAAAAAAAAABAAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADAFzeVwAAAAA="
+              }
+            ],
+            "unavailableReason": null
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "approve",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1",
+                  6086231
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lc=",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg==",
+                "decoded": {
+                  "account": {
+                    "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                  }
+                },
+                "serializedBytes": 40
+              },
+              {
+                "xdr": "AAAABgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [
+              {
+                "xdr": "AAAABgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAVHuZ2fldruWIAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "key": {
+                      "ledger_key_nonce": {
+                        "nonce": "2226597350785923426"
+                      }
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 60
+              },
+              {
+                "xdr": "AAAABgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAABAAAAABAAAAAgAAAA8AAAAJQWxsb3dhbmNlAAAAAAAAEQAAAAEAAAACAAAADwAAAARmcm9tAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAPAAAAB3NwZW5kZXIAAAAAEgAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "key": {
+                      "vec": [
+                        {
+                          "symbol": "Allowance"
+                        },
+                        {
+                          "map": [
+                            {
+                              "key": {
+                                "symbol": "from"
+                              },
+                              "val": {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              }
+                            },
+                            {
+                              "key": {
+                                "symbol": "spender"
+                              },
+                              "val": {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 204
+              }
+            ],
+            "count": 4,
+            "serializedBytes": 352,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 324616,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 376,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "266930",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "267030",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [
+            {
+              "credentials": {
+                "address_v2": {
+                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "nonce": "2226597350785923426",
+                  "signature_expiration_ledger": 0,
+                  "signature": "void"
+                }
+              },
+              "root_invocation": {
+                "function": {
+                  "contract_fn": {
+                    "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "function_name": "approve",
+                    "args": [
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "i128": "1"
+                      },
+                      {
+                        "u32": 6086231
+                      }
+                    ]
+                  }
+                },
+                "sub_invocations": []
+              }
+            }
+          ],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 6086231
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "contract",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "approve"
+                      },
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "string": "native"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 6086231
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "account": {
+                      "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": [
+                  {
+                    "contract_data": {
+                      "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                      "key": {
+                        "ledger_key_nonce": {
+                          "nonce": "2226597350785923426"
+                        }
+                      },
+                      "durability": "temporary"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "Allowance"
+                          },
+                          {
+                            "map": [
+                              {
+                                "key": {
+                                  "symbol": "from"
+                                },
+                                "val": {
+                                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                                }
+                              },
+                              {
+                                "key": {
+                                  "symbol": "spender"
+                                },
+                                "val": {
+                                  "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "durability": "temporary"
+                    }
+                  }
+                ]
+              },
+              "instructions": 324616,
+              "disk_read_bytes": 0,
+              "write_bytes": 376
+            },
+            "resource_fee": "266930"
+          },
+          "minResourceFee": "266930",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "approve",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              },
+                              {
+                                "u32": 6086231
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lcAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "record_allow_nonroot",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lcAAAAAAAAAAAAAAAA=",
+        "authMode": "record_allow_nonroot"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on testnet, ledger 6085231, auth mode record_allow_nonroot; recorded authorization does not validate signatures. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6085231,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "record_allow_nonroot",
+          "authorizations": {
+            "entries": [
+              {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "credential": "sorobanCredentialsAddressV2",
+                "status": "missing_signature",
+                "validationScope": "unverified",
+                "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+                "signatureExpirationLedger": 0,
+                "validationEvidence": null,
+                "invocation": {
+                  "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                  "function": "approve",
+                  "arguments": [
+                    "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                    "1",
+                    6086231
+                  ],
+                  "xdr": "AAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADAFzeVwAAAAA=",
+                  "children": []
+                },
+                "xdr": "AAAAAgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJ3oiCmwl/sbAAAAAAAAAABAAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADAFzeVwAAAAA="
+              }
+            ],
+            "unavailableReason": null
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "approve",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1",
+                  6086231
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lc=",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg==",
+                "decoded": {
+                  "account": {
+                    "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                  }
+                },
+                "serializedBytes": 40
+              },
+              {
+                "xdr": "AAAABgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [
+              {
+                "xdr": "AAAABgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAVd6IgpsJf7GwAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "key": {
+                      "ledger_key_nonce": {
+                        "nonce": "8620488537338276972"
+                      }
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 60
+              },
+              {
+                "xdr": "AAAABgAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAABAAAAABAAAAAgAAAA8AAAAJQWxsb3dhbmNlAAAAAAAAEQAAAAEAAAACAAAADwAAAARmcm9tAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAPAAAAB3NwZW5kZXIAAAAAEgAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "key": {
+                      "vec": [
+                        {
+                          "symbol": "Allowance"
+                        },
+                        {
+                          "map": [
+                            {
+                              "key": {
+                                "symbol": "from"
+                              },
+                              "val": {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              }
+                            },
+                            {
+                              "key": {
+                                "symbol": "spender"
+                              },
+                              "val": {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 204
+              }
+            ],
+            "count": 4,
+            "serializedBytes": 352,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 324616,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 376,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "266930",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "267030",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [
+            {
+              "credentials": {
+                "address_v2": {
+                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "nonce": "8620488537338276972",
+                  "signature_expiration_ledger": 0,
+                  "signature": "void"
+                }
+              },
+              "root_invocation": {
+                "function": {
+                  "contract_fn": {
+                    "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                    "function_name": "approve",
+                    "args": [
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "i128": "1"
+                      },
+                      {
+                        "u32": 6086231
+                      }
+                    ]
+                  }
+                },
+                "sub_invocations": []
+              }
+            }
+          ],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 6086231
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "contract",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "approve"
+                      },
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "string": "native"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 6086231
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "account": {
+                      "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": [
+                  {
+                    "contract_data": {
+                      "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                      "key": {
+                        "ledger_key_nonce": {
+                          "nonce": "8620488537338276972"
+                        }
+                      },
+                      "durability": "temporary"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "Allowance"
+                          },
+                          {
+                            "map": [
+                              {
+                                "key": {
+                                  "symbol": "from"
+                                },
+                                "val": {
+                                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                                }
+                              },
+                              {
+                                "key": {
+                                  "symbol": "spender"
+                                },
+                                "val": {
+                                  "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "durability": "temporary"
+                    }
+                  }
+                ]
+              },
+              "instructions": 324616,
+              "disk_read_bytes": 0,
+              "write_bytes": 376
+            },
+            "resource_fee": "266930"
+          },
+          "minResourceFee": "266930",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "approve",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              },
+                              {
+                                "u32": 6086231
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwBc3lcAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "history-not-found",
+      "input": {
+        "network": "testnet",
+        "kind": "hash",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":\"transaction_unavailable\",\"message\":\"The RPC did not find this transaction in its retained history. Check the network or paste its XDR.\",\"network\":\"testnet\",\"details\":{\"network\":\"testnet\",\"hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"latestLedger\":6085232,\"oldestLedger\":5964273}}"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "scenario": "success",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAEbmFtZQAAAAAAAAAAAAAAAAAAAAA="
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on mainnet, ledger 65832733, auth mode enforce. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "mainnet",
+          "origin": "simulation",
+          "observedLedger": 65832733,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "function": "name",
+                "parentId": null,
+                "children": [],
+                "arguments": null,
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAPAAAABG5hbWUAAAAB",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [],
+            "count": 1,
+            "serializedBytes": 48,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 117295,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "6144",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "6244",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "25b4fcd859aec2fa6348438c489b3c3c10c98b6d21be4fd3cb30cb68953ef977"
+                      },
+                      {
+                        "symbol": "name"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "name"
+                      }
+                    ],
+                    "data": {
+                      "string": "native"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "contract_data": {
+                      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": []
+              },
+              "instructions": 117295,
+              "disk_read_bytes": 0,
+              "write_bytes": 0
+            },
+            "resource_fee": "6144"
+          },
+          "minResourceFee": "6144",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                            "function_name": "name",
+                            "args": []
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAEbmFtZQAAAAAAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "auth",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on mainnet, ledger 65832734, auth mode enforce. Outcome: failed. Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again."
+          }
+        ],
+        "structuredContent": {
+          "network": "mainnet",
+          "origin": "simulation",
+          "observedLedger": 65832734,
+          "outcome": "failed",
+          "error": "HostError: Error(Auth, InvalidAction)",
+          "explanation": "Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again.",
+          "diagnostic": {
+            "category": "auth",
+            "rawCode": "HostError: Error(Auth, InvalidAction)",
+            "explanation": "Authorization failed. The required authorization was not satisfied.",
+            "action": "Check the required address, function arguments, signature expiration and network before signing again.",
+            "evidence": [
+              "HostError: Error(Auth, InvalidAction)",
+              "{\"code\":{\"auth\":\"invalid_action\"},\"data\":[\"Unauthorized function call for address\",\"GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA\"]}"
+            ]
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "function": "transfer",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1"
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAAB",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "25b4fcd859aec2fa6348438c489b3c3c10c98b6d21be4fd3cb30cb68953ef977"
+                      },
+                      {
+                        "symbol": "transfer"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "auth": "invalid_action"
+                        }
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "string": "Unauthorized function call for address"
+                        },
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                            "function_name": "transfer",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "scenario": "record",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwYAAAAAAAAAAAAAAAA=",
+        "authMode": "record"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on mainnet, ledger 65832734, auth mode record; recorded authorization does not validate signatures. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "mainnet",
+          "origin": "simulation",
+          "observedLedger": 65832734,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "record",
+          "authorizations": {
+            "entries": [
+              {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "credential": "sorobanCredentialsAddressV2",
+                "status": "missing_signature",
+                "validationScope": "unverified",
+                "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+                "signatureExpirationLedger": 0,
+                "validationEvidence": null,
+                "invocation": {
+                  "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                  "function": "approve",
+                  "arguments": [
+                    "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                    "1",
+                    65833734
+                  ],
+                  "xdr": "AAAAAAAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADA+yLBgAAAAA=",
+                  "children": []
+                },
+                "xdr": "AAAAAgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJd+I5D/+nUrAAAAAAAAAABAAAAAAAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADA+yLBgAAAAA="
+              }
+            ],
+            "unavailableReason": null
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "function": "approve",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1",
+                  65833734
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwY=",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg==",
+                "decoded": {
+                  "account": {
+                    "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                  }
+                },
+                "serializedBytes": 40
+              },
+              {
+                "xdr": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [
+              {
+                "xdr": "AAAABgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAVXfiOQ//p1KwAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "key": {
+                      "ledger_key_nonce": {
+                        "nonce": "6771318462459008172"
+                      }
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 60
+              },
+              {
+                "xdr": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABAAAAABAAAAAgAAAA8AAAAJQWxsb3dhbmNlAAAAAAAAEQAAAAEAAAACAAAADwAAAARmcm9tAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAPAAAAB3NwZW5kZXIAAAAAEgAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "key": {
+                      "vec": [
+                        {
+                          "symbol": "Allowance"
+                        },
+                        {
+                          "map": [
+                            {
+                              "key": {
+                                "symbol": "from"
+                              },
+                              "val": {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              }
+                            },
+                            {
+                              "key": {
+                                "symbol": "spender"
+                              },
+                              "val": {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 204
+              }
+            ],
+            "count": 4,
+            "serializedBytes": 352,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 323278,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 376,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "126215",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "126315",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [
+            {
+              "credentials": {
+                "address_v2": {
+                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "nonce": "6771318462459008172",
+                  "signature_expiration_ledger": 0,
+                  "signature": "void"
+                }
+              },
+              "root_invocation": {
+                "function": {
+                  "contract_fn": {
+                    "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "function_name": "approve",
+                    "args": [
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "i128": "1"
+                      },
+                      {
+                        "u32": 65833734
+                      }
+                    ]
+                  }
+                },
+                "sub_invocations": []
+              }
+            }
+          ],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "25b4fcd859aec2fa6348438c489b3c3c10c98b6d21be4fd3cb30cb68953ef977"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 65833734
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "contract",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "approve"
+                      },
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "string": "native"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 65833734
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "account": {
+                      "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": [
+                  {
+                    "contract_data": {
+                      "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                      "key": {
+                        "ledger_key_nonce": {
+                          "nonce": "6771318462459008172"
+                        }
+                      },
+                      "durability": "temporary"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "Allowance"
+                          },
+                          {
+                            "map": [
+                              {
+                                "key": {
+                                  "symbol": "from"
+                                },
+                                "val": {
+                                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                                }
+                              },
+                              {
+                                "key": {
+                                  "symbol": "spender"
+                                },
+                                "val": {
+                                  "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "durability": "temporary"
+                    }
+                  }
+                ]
+              },
+              "instructions": 323278,
+              "disk_read_bytes": 0,
+              "write_bytes": 376
+            },
+            "resource_fee": "126215"
+          },
+          "minResourceFee": "126215",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                            "function_name": "approve",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              },
+                              {
+                                "u32": 65833734
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwYAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "record_allow_nonroot",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwYAAAAAAAAAAAAAAAA=",
+        "authMode": "record_allow_nonroot"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Current simulation on mainnet, ledger 65832734, auth mode record_allow_nonroot; recorded authorization does not validate signatures. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "mainnet",
+          "origin": "simulation",
+          "observedLedger": 65832734,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": "record_allow_nonroot",
+          "authorizations": {
+            "entries": [
+              {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "credential": "sorobanCredentialsAddressV2",
+                "status": "missing_signature",
+                "validationScope": "unverified",
+                "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+                "signatureExpirationLedger": 0,
+                "validationEvidence": null,
+                "invocation": {
+                  "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                  "function": "approve",
+                  "arguments": [
+                    "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                    "1",
+                    65833734
+                  ],
+                  "xdr": "AAAAAAAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADA+yLBgAAAAA=",
+                  "children": []
+                },
+                "xdr": "AAAAAgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJMICCue9DX7AAAAAAAAAABAAAAAAAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAAAdhcHByb3ZlAAAAAAQAAAASAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABIAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAACgAAAAAAAAAAAAAAAAAAAAEAAAADA+yLBgAAAAA="
+              }
+            ],
+            "unavailableReason": null
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "function": "approve",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1",
+                  65833734
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAPAAAAB2FwcHJvdmUAAAAAEAAAAAEAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwY=",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [
+              {
+                "xdr": "AAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg==",
+                "decoded": {
+                  "account": {
+                    "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                  }
+                },
+                "serializedBytes": 40
+              },
+              {
+                "xdr": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "readWrite": [
+              {
+                "xdr": "AAAABgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAVTCAgrnvQ1+wAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                    "key": {
+                      "ledger_key_nonce": {
+                        "nonce": "5485420279910946796"
+                      }
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 60
+              },
+              {
+                "xdr": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABAAAAABAAAAAgAAAA8AAAAJQWxsb3dhbmNlAAAAAAAAEQAAAAEAAAACAAAADwAAAARmcm9tAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAPAAAAB3NwZW5kZXIAAAAAEgAAAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAA",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "key": {
+                      "vec": [
+                        {
+                          "symbol": "Allowance"
+                        },
+                        {
+                          "map": [
+                            {
+                              "key": {
+                                "symbol": "from"
+                              },
+                              "val": {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              }
+                            },
+                            {
+                              "key": {
+                                "symbol": "spender"
+                              },
+                              "val": {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "durability": "temporary"
+                  }
+                },
+                "serializedBytes": 204
+              }
+            ],
+            "count": 4,
+            "serializedBytes": 352,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 323278,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 376,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": "126215",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "rpc_min_resource_fee",
+                "unavailableReason": null
+              },
+              "total": {
+                "value": "126315",
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "inclusion_budget_plus_resource_estimate",
+                "unavailableReason": null
+              }
+            }
+          },
+          "authorization": [
+            {
+              "credentials": {
+                "address_v2": {
+                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "nonce": "5485420279910946796",
+                  "signature_expiration_ledger": 0,
+                  "signature": "void"
+                }
+              },
+              "root_invocation": {
+                "function": {
+                  "contract_fn": {
+                    "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                    "function_name": "approve",
+                    "args": [
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "i128": "1"
+                      },
+                      {
+                        "u32": 65833734
+                      }
+                    ]
+                  }
+                },
+                "sub_invocations": []
+              }
+            }
+          ],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "25b4fcd859aec2fa6348438c489b3c3c10c98b6d21be4fd3cb30cb68953ef977"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 65833734
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "contract",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "approve"
+                      },
+                      {
+                        "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                      },
+                      {
+                        "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                      },
+                      {
+                        "string": "native"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "i128": "1"
+                        },
+                        {
+                          "u32": 65833734
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "approve"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [
+                  {
+                    "account": {
+                      "account_id": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ],
+                "read_write": [
+                  {
+                    "contract_data": {
+                      "contract": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                      "key": {
+                        "ledger_key_nonce": {
+                          "nonce": "5485420279910946796"
+                        }
+                      },
+                      "durability": "temporary"
+                    }
+                  },
+                  {
+                    "contract_data": {
+                      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                      "key": {
+                        "vec": [
+                          {
+                            "symbol": "Allowance"
+                          },
+                          {
+                            "map": [
+                              {
+                                "key": {
+                                  "symbol": "from"
+                                },
+                                "val": {
+                                  "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                                }
+                              },
+                              {
+                                "key": {
+                                  "symbol": "spender"
+                                },
+                                "val": {
+                                  "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "durability": "temporary"
+                    }
+                  }
+                ]
+              },
+              "instructions": 323278,
+              "disk_read_bytes": 0,
+              "write_bytes": 376
+            },
+            "resource_fee": "126215"
+          },
+          "minResourceFee": "126215",
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+                            "function_name": "approve",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1"
+                              },
+                              {
+                                "u32": 65833734
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABJbT82FmuwvpjSEOMSJs8PBDJi20hvk/TyzDLaJU++XcAAAAHYXBwcm92ZQAAAAAEAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAAAAAAABAAAAAwPsiwYAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "scenario": "history-not-found",
+      "input": {
+        "network": "mainnet",
+        "kind": "hash",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"code\":\"transaction_unavailable\",\"message\":\"The RPC did not find this transaction in its retained history. Check the network or paste its XDR.\",\"network\":\"mainnet\",\"details\":{\"network\":\"mainnet\",\"hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"latestLedger\":65832735,\"oldestLedger\":65711776}}"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "scenario": "retained-history",
+      "input": {
+        "network": "testnet",
+        "kind": "hash",
+        "value": "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Recorded transaction on testnet, ledger 6081603, historical lookup; no resimulation. Outcome: success. The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "origin": "history",
+          "observedLedger": 6081603,
+          "outcome": "success",
+          "error": null,
+          "explanation": "The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction.",
+          "diagnostic": {
+            "category": "success",
+            "rawCode": null,
+            "explanation": "The invocation completed successfully in the reported execution context.",
+            "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+            "evidence": []
+          },
+          "authMode": null,
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 1,
+            "validation": "network_accepted",
+            "evidence": "The network accepted the inner transaction envelope's authorization thresholds. This is distinct from Soroban address credentials."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+                "function": "init_asset",
+                "parentId": null,
+                "children": [],
+                "arguments": {
+                  "encoding": "base64",
+                  "value": "AAAAAlBVTFNFREVNTwAAAAAAAAAmezlMoccQM0HqjOAX3vCj2+BF2s1TXguJ3Hk3lNyqNg=="
+                },
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg6k/bs3D3rYmWnSPorodzYDnkBBUG97PSzqYiqc98YR4AAAAPAAAACmluaXRfYXNzZXQAAAAAAA0AAAA0AAAAAlBVTFNFREVNTwAAAAAAAAAmezlMoccQM0HqjOAX3vCj2+BF2s1TXguJ3Hk3lNyqNg==",
+                "successful": true,
+                "returned": true
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [
+              {
+                "xdr": "AAAABgAAAAHqT9uzcPetiZadI+iuh3NgOeQEFQb3s9LOpiKpz3xhHgAAABQAAAAB",
+                "decoded": {
+                  "contract_data": {
+                    "contract": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                },
+                "serializedBytes": 48
+              }
+            ],
+            "count": 1,
+            "serializedBytes": 48,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "resources": {
+            "cpu": {
+              "value": 177802,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": 0,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "write": {
+              "value": 496,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "ea4fdbb370f7ad89969d23e8ae87736039e4041506f7b3d2cea622a9cf7c611e"
+                      },
+                      {
+                        "symbol": "init_asset"
+                      }
+                    ],
+                    "data": {
+                      "bytes": "0000000250554c534544454d4f00000000000000267b394ca1c7103341ea8ce017def0a3dbe045dacd535e0b89dc793794dcaa36"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_return"
+                      },
+                      {
+                        "symbol": "init_asset"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "read_entry"
+                      }
+                    ],
+                    "data": {
+                      "u64": "1"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "write_entry"
+                      }
+                    ],
+                    "data": {
+                      "u64": "1"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "ledger_read_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "ledger_write_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "496"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "read_key_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "write_key_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "read_data_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "write_data_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "496"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "read_code_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "write_code_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "emit_event"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "emit_event_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "40"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "cpu_insn"
+                      }
+                    ],
+                    "data": {
+                      "u64": "124079"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "mem_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "37312"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "invoke_time_nsecs"
+                      }
+                    ],
+                    "data": {
+                      "u64": "110183"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "max_rw_key_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "48"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "max_rw_data_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "496"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "max_rw_code_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": true,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "core_metrics"
+                      },
+                      {
+                        "symbol": "max_emit_event_byte"
+                      }
+                    ],
+                    "data": {
+                      "u64": "0"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": {
+            "ext": "v0",
+            "resources": {
+              "footprint": {
+                "read_only": [],
+                "read_write": [
+                  {
+                    "contract_data": {
+                      "contract": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+                      "key": "ledger_key_contract_instance",
+                      "durability": "persistent"
+                    }
+                  }
+                ]
+              },
+              "instructions": 177802,
+              "disk_read_bytes": 0,
+              "write_bytes": 496
+            },
+            "resource_fee": "133676"
+          },
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GATHWOKMUHDRAM2B5KGOAF666CR5XYCF3LGVGXQLRHOHSN4U3SVDNPAH",
+                "fee": 133776,
+                "seq_num": "26120281697288193",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "1796431840"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "create_contract": {
+                            "contract_id_preimage": {
+                              "asset": {
+                                "credit_alphanum12": {
+                                  "asset_code": "PULSEDEMO",
+                                  "issuer": "GATHWOKMUHDRAM2B5KGOAF666CR5XYCF3LGVGXQLRHOHSN4U3SVDNPAH"
+                                }
+                              }
+                            },
+                            "executable": "stellar_asset"
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": {
+                  "v1": {
+                    "ext": "v0",
+                    "resources": {
+                      "footprint": {
+                        "read_only": [],
+                        "read_write": [
+                          {
+                            "contract_data": {
+                              "contract": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+                              "key": "ledger_key_contract_instance",
+                              "durability": "persistent"
+                            }
+                          }
+                        ]
+                      },
+                      "instructions": 177802,
+                      "disk_read_bytes": 0,
+                      "write_bytes": 496
+                    },
+                    "resource_fee": "133676"
+                  }
+                }
+              },
+              "signatures": [
+                {
+                  "hint": "94dcaa36",
+                  "signature": "77ac21638f2a93dcc6a52539bcc6b35ee95ad648e71a66209ee2c6b9d1dc4404b52e9f1813633ff2b83ca8ddcdbb60a95e5bf021a20c862bc10ad79b7741fe08"
+                }
+              ]
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAAmezlMoccQM0HqjOAX3vCj2+BF2s1TXguJ3Hk3lNyqNgACCpAAXMxCAAAAAQAAAAEAAAAAAAAAAAAAAABrE1/gAAAAAAAAAAEAAAAAAAAAGAAAAAEAAAABAAAAAlBVTFNFREVNTwAAAAAAAAAmezlMoccQM0HqjOAX3vCj2+BF2s1TXguJ3Hk3lNyqNgAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAYAAAAB6k/bs3D3rYmWnSPorodzYDnkBBUG97PSzqYiqc98YR4AAAAUAAAAAQACtooAAAAAAAAB8AAAAAAAAgosAAAAAZTcqjYAAABAd6whY48qk9zGpSU5vMazXula1kjnGmYgnuLGudHcRAS1Lp8YE2M/8rg8qN3Nu2CpXlvwIaIMhivBCtebd0H+CA==",
+          "hash": "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe",
+          "recordedStatus": "SUCCESS",
+          "latestLedger": 6085233,
+          "resultXdr": "AAAAAAABt5AAAAAAAAAAAQAAAAAAAAAYAAAAAJ8k9BB1rh82/skXHeN6+80tOAzJaue/xAyQRseq1QBIAAAAAA==",
+          "result": {
+            "fee_charged": "112528",
+            "result": {
+              "tx_success": [
+                {
+                  "op_inner": {
+                    "invoke_host_function": {
+                      "success": "9f24f41075ae1f36fec9171de37afbcd2d380cc96ae7bfc40c9046c7aad50048"
+                    }
+                  }
+                }
+              ]
+            },
+            "ext": "v0"
+          }
+        }
+      }
+    }
+  ],
+  "server": {
+    "name": "soroban-pulse",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "check_contract_ttl",
+      "description": "Check instance and WASM expiration for a Stellar contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ],
+            "description": "Stellar network to read."
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^C[A-Z2-7]{55}$",
+            "description": "Stellar contract StrKey (C…)."
+          }
+        },
+        "required": [
+          "network",
+          "contractId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "const": "ledger"
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^C[A-Z2-7]{55}$"
+          },
+          "observedLedger": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "cadenceSeconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cadenceSource": {
+            "type": "string",
+            "const": "two_recent_ledgers"
+          },
+          "entries": {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "instance"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "expired",
+                      "missing",
+                      "not_applicable",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "const": "ledger"
+                  },
+                  "observedLedger": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "liveUntilLedgerSeq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remainingLedgers": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "estimatedDays": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "estimatedHours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "risk": {
+                    "type": "string",
+                    "enum": [
+                      "Critical",
+                      "At risk",
+                      "Healthy"
+                    ]
+                  },
+                  "unavailableReason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "status",
+                  "source",
+                  "observedLedger"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "wasm"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "expired",
+                      "missing",
+                      "not_applicable",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "const": "ledger"
+                  },
+                  "observedLedger": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "liveUntilLedgerSeq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remainingLedgers": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "estimatedDays": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "estimatedHours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "risk": {
+                    "type": "string",
+                    "enum": [
+                      "Critical",
+                      "At risk",
+                      "Healthy"
+                    ]
+                  },
+                  "unavailableReason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "status",
+                  "source",
+                  "observedLedger"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "additionalItems": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "network",
+          "source",
+          "contractId",
+          "observedLedger",
+          "entries"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "debug_soroban_xdr",
+      "description": "Simulate a Soroban envelope or inspect a recorded transaction by hash.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "xdr",
+              "hash"
+            ],
+            "description": "xdr simulates current state; hash reads recorded history without resimulation."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000000,
+            "description": "Transaction envelope XDR or 64-character hexadecimal transaction hash."
+          },
+          "authMode": {
+            "description": "Only for kind=xdr; defaults to enforce. Recording discovers required auth without validating signatures. Omit for hash.",
+            "type": "string",
+            "enum": [
+              "enforce",
+              "record",
+              "record_allow_nonroot"
+            ]
+          }
+        },
+        "required": [
+          "network",
+          "kind",
+          "value"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "simulation",
+              "history"
+            ]
+          },
+          "observedLedger": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failed"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "diagnostic": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "success",
+                  "auth",
+                  "budget",
+                  "storage",
+                  "host",
+                  "unknown"
+                ]
+              },
+              "rawCode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "storageCause": {
+                "type": "string",
+                "enum": [
+                  "outside_footprint",
+                  "missing_entry",
+                  "archived",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "category",
+              "rawCode",
+              "explanation",
+              "action",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "authMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "enforce",
+                  "record",
+                  "record_allow_nonroot"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authorizations": {
+            "type": "object",
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "credential": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "signed",
+                        "missing_signature",
+                        "unavailable"
+                      ]
+                    },
+                    "validationScope": {
+                      "type": "string",
+                      "enum": [
+                        "simulation",
+                        "history",
+                        "unverified"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    },
+                    "signatureExpirationLedger": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "validationEvidence": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "type": "string"
+                            },
+                            "nonceEntryXdr": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "nonceEntryXdr"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "invocation": {
+                      "$ref": "#/definitions/__schema0"
+                    },
+                    "xdr": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "credential",
+                    "status",
+                    "validationScope",
+                    "evidence",
+                    "signatureExpirationLedger",
+                    "validationEvidence",
+                    "invocation",
+                    "xdr"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "unavailableReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "entries",
+              "unavailableReason"
+            ],
+            "additionalProperties": false
+          },
+          "envelopeSignatures": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "validation": {
+                "type": "string",
+                "enum": [
+                  "network_accepted",
+                  "unavailable"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "count",
+              "validation",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "calls": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "sequence",
+                  "unavailable"
+                ]
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "contract": {
+                      "type": "string"
+                    },
+                    "function": {
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "children": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "arguments": {
+                      "$ref": "#/definitions/__schema1"
+                    },
+                    "argumentsNote": {
+                      "type": "string"
+                    },
+                    "xdr": {
+                      "type": "string"
+                    },
+                    "successful": {
+                      "type": "boolean"
+                    },
+                    "returned": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "order",
+                    "contract",
+                    "function",
+                    "parentId",
+                    "children",
+                    "arguments",
+                    "argumentsNote",
+                    "xdr",
+                    "successful",
+                    "returned"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "unavailableReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "nodes",
+              "unavailableReason"
+            ],
+            "additionalProperties": false
+          },
+          "footprint": {
+            "type": "object",
+            "properties": {
+              "readOnly": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "xdr": {
+                      "type": "string"
+                    },
+                    "decoded": {
+                      "$ref": "#/definitions/__schema1"
+                    },
+                    "serializedBytes": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "xdr",
+                    "decoded",
+                    "serializedBytes"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "readWrite": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "xdr": {
+                      "type": "string"
+                    },
+                    "decoded": {
+                      "$ref": "#/definitions/__schema1"
+                    },
+                    "serializedBytes": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "xdr",
+                    "decoded",
+                    "serializedBytes"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "serializedBytes": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "measurement": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "unavailableReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "readOnly",
+              "readWrite",
+              "count",
+              "serializedBytes",
+              "measurement",
+              "source",
+              "unavailableReason"
+            ],
+            "additionalProperties": false
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "cpu": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "instructions",
+                      "bytes",
+                      "stroops"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "enum": [
+                      "budget",
+                      "estimate",
+                      "consumed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "unavailableReason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "meaning",
+                  "source",
+                  "unavailableReason"
+                ],
+                "additionalProperties": false
+              },
+              "cpuConsumed": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "instructions",
+                      "bytes",
+                      "stroops"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "enum": [
+                      "budget",
+                      "estimate",
+                      "consumed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "unavailableReason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "meaning",
+                  "source",
+                  "unavailableReason"
+                ],
+                "additionalProperties": false
+              },
+              "ram": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "instructions",
+                      "bytes",
+                      "stroops"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "enum": [
+                      "budget",
+                      "estimate",
+                      "consumed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "unavailableReason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "meaning",
+                  "source",
+                  "unavailableReason"
+                ],
+                "additionalProperties": false
+              },
+              "diskRead": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "instructions",
+                      "bytes",
+                      "stroops"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "enum": [
+                      "budget",
+                      "estimate",
+                      "consumed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "unavailableReason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "meaning",
+                  "source",
+                  "unavailableReason"
+                ],
+                "additionalProperties": false
+              },
+              "write": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "instructions",
+                      "bytes",
+                      "stroops"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string",
+                    "enum": [
+                      "budget",
+                      "estimate",
+                      "consumed"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "unavailableReason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit",
+                  "meaning",
+                  "source",
+                  "unavailableReason"
+                ],
+                "additionalProperties": false
+              },
+              "fees": {
+                "type": "object",
+                "properties": {
+                  "inclusion": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "number",
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "instructions",
+                          "bytes",
+                          "stroops"
+                        ]
+                      },
+                      "meaning": {
+                        "type": "string",
+                        "enum": [
+                          "budget",
+                          "estimate",
+                          "consumed"
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "unavailableReason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "meaning",
+                      "source",
+                      "unavailableReason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "resource": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "number",
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "instructions",
+                          "bytes",
+                          "stroops"
+                        ]
+                      },
+                      "meaning": {
+                        "type": "string",
+                        "enum": [
+                          "budget",
+                          "estimate",
+                          "consumed"
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "unavailableReason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "meaning",
+                      "source",
+                      "unavailableReason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "total": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": [
+                          "number",
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "instructions",
+                          "bytes",
+                          "stroops"
+                        ]
+                      },
+                      "meaning": {
+                        "type": "string",
+                        "enum": [
+                          "budget",
+                          "estimate",
+                          "consumed"
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "unavailableReason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "meaning",
+                      "source",
+                      "unavailableReason"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "inclusion",
+                  "resource",
+                  "total"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "cpu",
+              "cpuConsumed",
+              "ram",
+              "diskRead",
+              "write",
+              "fees"
+            ],
+            "additionalProperties": false
+          },
+          "authorization": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/__schema1"
+            }
+          },
+          "diagnosticEvents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/__schema1"
+            }
+          },
+          "transactionData": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/__schema1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minResourceFee": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "envelope": {
+            "$ref": "#/definitions/__schema1"
+          },
+          "envelopeXdr": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "recordedStatus": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILED"
+            ]
+          },
+          "latestLedger": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "resultXdr": {
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/definitions/__schema1"
+              }
+            ]
+          },
+          "restoration": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "preamble": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "required",
+              "evidence",
+              "preamble"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "network",
+          "origin",
+          "observedLedger",
+          "outcome",
+          "error",
+          "explanation",
+          "diagnostic",
+          "authMode",
+          "authorizations",
+          "envelopeSignatures",
+          "calls",
+          "footprint",
+          "resources",
+          "authorization",
+          "diagnosticEvents",
+          "transactionData",
+          "minResourceFee",
+          "envelope",
+          "envelopeXdr"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "definitions": {
+          "__schema0": {
+            "type": "object",
+            "properties": {
+              "contract": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "function": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/__schema1"
+                }
+              },
+              "xdr": {
+                "type": "string"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/__schema0"
+                }
+              }
+            },
+            "required": [
+              "contract",
+              "function",
+              "arguments",
+              "xdr",
+              "children"
+            ],
+            "additionalProperties": false
+          },
+          "__schema1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/__schema1"
+                }
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/definitions/__schema1"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "stderr": "[soroban-pulse] transaction_unavailable (testnet)\n[soroban-pulse] rpc_unavailable (mainnet)\n[soroban-pulse] rpc_unavailable (mainnet)\n[soroban-pulse] rpc_unavailable (mainnet)\n[soroban-pulse] rpc_unavailable (mainnet)\n[soroban-pulse] transaction_unavailable (mainnet)\n",
+  "protocolErrors": []
+}
