@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-05T00:45:56.509Z",
+  "stellarSdk": "17.5.0",
+  "cavosKit": "0.7.0",
+  "cavosAppIdInProcess": false,
+  "scope": "Unsigned simulation only; no login, signing, sponsorship or submission.",
+  "networks": [
+    {
+      "network": "testnet",
+      "contractId": "CAYPAQDKNWMHRATKU5DQ327VDHVRSIVK7UGVWT2A5SUZCUFTLUHXH2JA",
+      "ledger": 6081582,
+      "entries": [
+        {
+          "key": "AAAABgAAAAEw8EBqbZh4gmqnRw3r9RnrGSKq/Q1bT0DsqZFQs10PcwAAABQAAAAB",
+          "liveUntilLedgerSeq": 7719567
+        },
+        {
+          "key": "AAAAB3ntHu/4RKyHeebz2l3x9yDnSJsrvCx66/phPEbzGEr2",
+          "liveUntilLedgerSeq": 7719567
+        }
+      ],
+      "maxEntryTtl": 3110400,
+      "extendTo": 3110399,
+      "unsigned": true,
+      "operation": "extendFootprintTtl",
+      "authModeIncluded": false,
+      "request": {
+        "method": "simulateTransaction",
+        "params": {
+          "transaction": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrE199AAAAAAAAAAEAAAAAAAAAGQAAAAAAL3X/AAAAAQAAAAAAAAACAAAABgAAAAEw8EBqbZh4gmqnRw3r9RnrGSKq/Q1bT0DsqZFQs10PcwAAABQAAAABAAAAB3ntHu/4RKyHeebz2l3x9yDnSJsrvCx66/phPEbzGEr2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "transactionData": "AAAAAAAAAAIAAAAGAAAAATDwQGptmHiCaqdHDev1GesZIqr9DVtPQOypkVCzXQ9zAAAAFAAAAAEAAAAHee0e7/hErId55vPaXfH3IOdImyu8LHrr+mE8RvMYSvYAAAAAAAAAAAAAAAAAAAAAAAAAACgm/oc=",
+          "minResourceFee": "673644167",
+          "latestLedger": 6081582
+        }
+      },
+      "simulationSucceeded": true,
+      "submitted": false
+    },
+    {
+      "network": "mainnet",
+      "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "ledger": 65829086,
+      "entries": [
+        {
+          "key": "AAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABQAAAAB",
+          "liveUntilLedgerSeq": 68745049
+        }
+      ],
+      "maxEntryTtl": 3110400,
+      "extendTo": 3110399,
+      "unsigned": true,
+      "operation": "extendFootprintTtl",
+      "authModeIncluded": false,
+      "request": {
+        "method": "simulateTransaction",
+        "params": {
+          "transaction": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAABrE1+KAAAAAAAAAAEAAAAAAAAAGQAAAAAAL3X/AAAAAQAAAAAAAAABAAAABgAAAAEltPzYWa7C+mNIQ4xImzw8EMmLbSG+T9PLMMtolT75dwAAABQAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "transactionData": "AAAAAAAAAAEAAAAGAAAAASW0/NhZrsL6Y0hDjEibPDwQyYttIb5P08swy2iVPvl3AAAAFAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyxY=",
+          "minResourceFee": "51990",
+          "latestLedger": 65829087
+        }
+      },
+      "simulationSucceeded": true,
+      "submitted": false
+    }
+  ]
+}

@@ -33,6 +33,14 @@ export default function CavosConnection({
 }) {
   const [help, setHelp] = useState(false);
   const appId = process.env.NEXT_PUBLIC_CAVOS_APP_ID;
+  const environment = process.env.NEXT_PUBLIC_CAVOS_ENVIRONMENT || "production";
+  if (environment !== "development" && environment !== "production")
+    return (
+      <div className="notice wallet-notice" role="alert">
+        Cavos configuration is invalid. Set NEXT_PUBLIC_CAVOS_ENVIRONMENT to
+        development or production, then restart the app.
+      </div>
+    );
   if (!appId)
     return (
       <>
@@ -55,6 +63,7 @@ export default function CavosConnection({
     <CavosProvider
       config={{
         appId,
+        environment,
         chains: ["stellar"],
         defaultChain: "stellar",
         network,

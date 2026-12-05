@@ -1,0 +1,40 @@
+.entryType {
+  margin: -4px 0 12px;
+  color: #626864;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+}
+
+.state.healthy {
+  color: #276245;
+}
+
+.state.warning {
+  color: #805000;
+}
+
+.state.critical {
+  color: #a12c30;
+}
+
+.state.neutral {
+  color: #626864;
+}
+
+.state::before {
+  content: none;
+}
+
+.signal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}

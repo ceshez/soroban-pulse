@@ -8,3 +8,5 @@ apps/web/.next/
 .DS_Store
 .claude/
 apps/web/AGENTS.md
+.playwright-cli/
+output/
