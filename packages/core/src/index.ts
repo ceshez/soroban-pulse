@@ -8,7 +8,6 @@ export type {
   TtlEntryStatus,
 } from "./ttl.js";
 export type { DebugOrigin } from "./debug.js";
-
 export type {
   ContractSpecResolution,
   ContractSpecResolver,
@@ -47,4 +46,17 @@ export {
   simulateEnvelope,
   explainSimulationError,
   DebugInputError,
+  DebugQueryError,
+  getTransactionByHash,
+} from "./debug.js";
+export type {
+  DebugAuthMode,
+  DebugJson,
+  DebugDiagnostic,
+  DebugInvocation,
+  DebugAuthorization,
+  DebugCall,
+  DebugMetric,
+  DebugFootprintKey,
+  DebugReport,
 } from "./debug.js";
