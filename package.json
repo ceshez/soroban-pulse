@@ -14,7 +14,7 @@
     "typecheck": "npm run build -w @pulse/core && npm run typecheck --workspaces --if-present",
     "lint": "eslint apps packages",
     "format:check": "prettier --check package.json apps packages",
-    "test": "node --import tsx --test packages/core/test/*.test.ts"
+    "test": "node --import tsx --test packages/core/test/*.test.ts && npm test -w @pulse/mcp-server"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

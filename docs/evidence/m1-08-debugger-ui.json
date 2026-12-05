@@ -1,0 +1,221 @@
+{
+  "live": {
+    "results": [
+      {
+        "name": "testnet-auth-failure",
+        "status": 200,
+        "network": "testnet",
+        "origin": "simulation",
+        "ledger": 6091040,
+        "outcome": "failed",
+        "diagnostic": "auth",
+        "authMode": "enforce",
+        "auth": [],
+        "calls": "tree",
+        "footprint": null,
+        "ram": null
+      },
+      {
+        "name": "testnet-record",
+        "status": 200,
+        "network": "testnet",
+        "origin": "simulation",
+        "ledger": 6091041,
+        "outcome": "success",
+        "diagnostic": "success",
+        "authMode": "record",
+        "auth": [
+          {
+            "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+            "status": "missing_signature",
+            "scope": "unverified"
+          }
+        ],
+        "calls": "tree",
+        "footprint": 4,
+        "ram": null
+      },
+      {
+        "name": "mainnet-auth-failure",
+        "status": 200,
+        "network": "mainnet",
+        "origin": "simulation",
+        "ledger": 65838542,
+        "outcome": "failed",
+        "diagnostic": "auth",
+        "authMode": "enforce",
+        "auth": [],
+        "calls": "tree",
+        "footprint": null,
+        "ram": null
+      },
+      {
+        "name": "mainnet-record",
+        "status": 200,
+        "network": "mainnet",
+        "origin": "simulation",
+        "ledger": 65838542,
+        "outcome": "success",
+        "diagnostic": "success",
+        "authMode": "record",
+        "auth": [
+          {
+            "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+            "status": "missing_signature",
+            "scope": "unverified"
+          }
+        ],
+        "calls": "tree",
+        "footprint": 4,
+        "ram": null
+      },
+      {
+        "name": "testnet-history",
+        "status": 200,
+        "network": "testnet",
+        "origin": "history",
+        "ledger": 6081603,
+        "outcome": "success",
+        "diagnostic": "success",
+        "authMode": null,
+        "auth": [],
+        "calls": "tree",
+        "footprint": 1,
+        "ram": null
+      },
+      {
+        "name": "explicit-current-simulation",
+        "status": 200,
+        "network": "testnet",
+        "origin": "simulation",
+        "ledger": 6091042,
+        "outcome": "failed",
+        "diagnostic": "storage",
+        "authMode": "record",
+        "auth": [],
+        "calls": "unavailable",
+        "footprint": null,
+        "ram": null
+      }
+    ],
+    "desktop": {
+      "scrollY": 0,
+      "width": 1351,
+      "fullWidth": 1351,
+      "diagnosisTop": 538
+    },
+    "actions": [
+      {
+        "network": "testnet",
+        "action": "simulate",
+        "authMode": "enforce"
+      },
+      {
+        "network": "testnet",
+        "action": "simulate",
+        "authMode": "record"
+      },
+      {
+        "network": "mainnet",
+        "action": "simulate",
+        "authMode": "enforce"
+      },
+      {
+        "network": "mainnet",
+        "action": "simulate",
+        "authMode": "record"
+      },
+      {
+        "network": "testnet",
+        "action": "history"
+      },
+      {
+        "network": "testnet",
+        "action": "simulate",
+        "authMode": "record"
+      }
+    ],
+    "hashLookup": "One history request; simulation only after explicit button; both reports retained"
+  },
+  "fixtures": {
+    "fixture": "Controlled browser responses only; not chain evidence",
+    "repeatedSimulationFailure": "PASS history → successful resimulation → repeated resimulation 502; history visible, hash/error preserved and retry accessible",
+    "colors": [
+      {
+        "text": "✓Signed",
+        "color": "rgb(32, 93, 59)",
+        "background": "rgb(241, 250, 243)"
+      },
+      {
+        "text": "✓Signed",
+        "color": "rgb(32, 93, 59)",
+        "background": "rgb(241, 250, 243)"
+      },
+      {
+        "text": "!Missing signature",
+        "color": "rgb(150, 39, 43)",
+        "background": "rgb(255, 245, 243)"
+      },
+      {
+        "text": "—Unavailable",
+        "color": "rgb(80, 87, 81)",
+        "background": "rgb(245, 246, 243)"
+      }
+    ],
+    "contrast": [
+      {
+        "text": "success",
+        "ratio": 7.325779617392497
+      },
+      {
+        "text": "✓Signed",
+        "ratio": 7.325779617392497
+      },
+      {
+        "text": "✓Signed",
+        "ratio": 7.325779617392497
+      },
+      {
+        "text": "!Missing signature",
+        "ratio": 7.478239579182301
+      },
+      {
+        "text": "—Unavailable",
+        "ratio": 6.857144852285326
+      }
+    ],
+    "mobile": {
+      "width": 345,
+      "fullWidth": 345
+    },
+    "zoom": {
+      "zoom": "2",
+      "width": 1351,
+      "fullWidth": 1351
+    },
+    "reflow": {
+      "width": 668,
+      "fullWidth": 668
+    },
+    "checks": "PASS G/C Signed, missing/unavailable, keyboard tree, nested calls, args/XDR copy, exact XLM, partial budgets/fees, restoration success, late input/network and RPC error"
+  },
+  "keyboardErrors": {
+    "checks": "PASS Arrow/Home, Tab, Shift+Tab, visible focus, malformed XDR/hash, absent hash, values preserved across tabs",
+    "focus": {
+      "style": "auto",
+      "width": "1px"
+    },
+    "invalidXdr": "Enter a valid transaction envelope XDR (up to 1 MB). (invalid_xdr)",
+    "absent": "The RPC did not find this transaction in its retained history. Check the network or paste its XDR. (transaction_unavailable)"
+  },
+  "verifiedAt": "2026-12-05 America/Costa_Rica",
+  "zoomMethod": "CSS zoom 2 plus 683x384 viewport reflow equivalent; native browser 200% zoom was not verified.",
+  "checks": {
+    "webTypecheck": "pass",
+    "debuggerEslint": "pass",
+    "debuggerPrettier": "pass",
+    "debuggerDiffCheck": "pass",
+    "screenshotsVisuallyInspected": true
+  },
+  "regressionBeforeFix": "Repeated failed simulation hid historical diagnosis (output/playwright/m1-08-regression-before.log)"
+}

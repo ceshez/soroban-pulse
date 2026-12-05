@@ -1,0 +1,354 @@
+{
+  "timestamp": "2026-12-05T05:39:42.555Z",
+  "endpoints": {
+    "STELLAR_TESTNET_RPC_URL": "https://soroban-testnet.stellar.org",
+    "STELLAR_MAINNET_RPC_URL": "https://stellar.api.onfinality.io/public"
+  },
+  "results": [
+    {
+      "input": {
+        "network": "testnet",
+        "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Contract TTL on testnet, source ledger, observed at ledger 6085107. Instance: active, live through ledger 8837665, observed at ledger 6085107; approximately 159.29 days (3823.00 hours), Healthy. WASM: not_applicable, observed at ledger 6085107; time estimate unavailable: Stellar Asset Contracts do not have a separate WASM code entry."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "source": "ledger",
+          "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+          "observedLedger": 6085107,
+          "cadenceSeconds": 5,
+          "cadenceSource": "two_recent_ledgers",
+          "entries": [
+            {
+              "kind": "instance",
+              "status": "active",
+              "source": "ledger",
+              "observedLedger": 6085107,
+              "liveUntilLedgerSeq": 8837665,
+              "remainingLedgers": 2752558,
+              "estimatedHours": 3822.9972222222223,
+              "estimatedDays": 159.29155092592592,
+              "risk": "Healthy"
+            },
+            {
+              "kind": "wasm",
+              "status": "not_applicable",
+              "source": "ledger",
+              "observedLedger": 6085107,
+              "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "network": "testnet",
+        "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Contract TTL on testnet, source ledger, observed at ledger 6085107. Instance: active, live through ledger 6202562, observed at ledger 6085107; approximately 6.80 days (163.13 hours), At risk. WASM: not_applicable, observed at ledger 6085107; time estimate unavailable: Stellar Asset Contracts do not have a separate WASM code entry."
+          }
+        ],
+        "structuredContent": {
+          "network": "testnet",
+          "source": "ledger",
+          "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+          "observedLedger": 6085107,
+          "cadenceSeconds": 5,
+          "cadenceSource": "two_recent_ledgers",
+          "entries": [
+            {
+              "kind": "instance",
+              "status": "active",
+              "source": "ledger",
+              "observedLedger": 6085107,
+              "liveUntilLedgerSeq": 6202562,
+              "remainingLedgers": 117455,
+              "estimatedHours": 163.13194444444446,
+              "estimatedDays": 6.797164351851852,
+              "risk": "At risk"
+            },
+            {
+              "kind": "wasm",
+              "status": "not_applicable",
+              "source": "ledger",
+              "observedLedger": 6085107,
+              "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": {
+        "network": "mainnet",
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Contract TTL on mainnet, source ledger, observed at ledger 65832608. Instance: active, live through ledger 68745049, observed at ledger 65832608; time estimate unavailable: A recent ledger-close cadence is unavailable. WASM: not_applicable, observed at ledger 65832608; time estimate unavailable: Stellar Asset Contracts do not have a separate WASM code entry."
+          }
+        ],
+        "structuredContent": {
+          "network": "mainnet",
+          "source": "ledger",
+          "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "observedLedger": 65832608,
+          "entries": [
+            {
+              "kind": "instance",
+              "status": "active",
+              "source": "ledger",
+              "observedLedger": 65832608,
+              "liveUntilLedgerSeq": 68745049,
+              "remainingLedgers": 2912441,
+              "unavailableReason": "A recent ledger-close cadence is unavailable."
+            },
+            {
+              "kind": "wasm",
+              "status": "not_applicable",
+              "source": "ledger",
+              "observedLedger": 65832608,
+              "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "server": {
+    "name": "soroban-pulse",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "check_contract_ttl",
+      "description": "Check instance and WASM expiration for a Stellar contract.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ],
+            "description": "Stellar network to read."
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^C[A-Z2-7]{55}$",
+            "description": "Stellar contract StrKey (C…)."
+          }
+        },
+        "required": [
+          "network",
+          "contractId"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string",
+            "enum": [
+              "testnet",
+              "mainnet"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "const": "ledger"
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^C[A-Z2-7]{55}$"
+          },
+          "observedLedger": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "cadenceSeconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cadenceSource": {
+            "type": "string",
+            "const": "two_recent_ledgers"
+          },
+          "entries": {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "instance"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "expired",
+                      "missing",
+                      "not_applicable",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "const": "ledger"
+                  },
+                  "observedLedger": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "liveUntilLedgerSeq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remainingLedgers": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "estimatedDays": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "estimatedHours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "risk": {
+                    "type": "string",
+                    "enum": [
+                      "Critical",
+                      "At risk",
+                      "Healthy"
+                    ]
+                  },
+                  "unavailableReason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "status",
+                  "source",
+                  "observedLedger"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "wasm"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "expired",
+                      "missing",
+                      "not_applicable",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "const": "ledger"
+                  },
+                  "observedLedger": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "liveUntilLedgerSeq": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "remainingLedgers": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "estimatedDays": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "estimatedHours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "risk": {
+                    "type": "string",
+                    "enum": [
+                      "Critical",
+                      "At risk",
+                      "Healthy"
+                    ]
+                  },
+                  "unavailableReason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "status",
+                  "source",
+                  "observedLedger"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "additionalItems": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "network",
+          "source",
+          "contractId",
+          "observedLedger",
+          "entries"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "stderr": "",
+  "protocolErrors": []
+}

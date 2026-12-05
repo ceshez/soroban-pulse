@@ -8,6 +8,37 @@ export type {
   TtlEntryStatus,
 } from "./ttl.js";
 export type { DebugOrigin } from "./debug.js";
+export type {
+  ContractSpecResolution,
+  ContractSpecResolver,
+  DecodedContractEvent,
+  EventCoverage,
+  EventDecoder,
+  EventIndex,
+  EventPage,
+  EventQuery,
+  LedgerRange,
+  RawContractEvent,
+  ScValJson,
+} from "./events.js";
+export type {
+  ActivityPage,
+  ActivityParticipant,
+  ActivityRole,
+  ActivitySource,
+  AlertDeliveryResult,
+  AlertDestination,
+  AlertSink,
+  LedgerActivity,
+  TtlWatchSource,
+  WatchMatch,
+  WatchNotification,
+  WatchObservation,
+  WatchRule,
+  WatchTarget,
+  WatchlistEntry,
+  WatchlistStore,
+} from "./watch.js";
 
 export {
   inspectEnvelope,
@@ -15,4 +46,17 @@ export {
   simulateEnvelope,
   explainSimulationError,
   DebugInputError,
+  DebugQueryError,
+  getTransactionByHash,
+} from "./debug.js";
+export type {
+  DebugAuthMode,
+  DebugJson,
+  DebugDiagnostic,
+  DebugInvocation,
+  DebugAuthorization,
+  DebugCall,
+  DebugMetric,
+  DebugFootprintKey,
+  DebugReport,
 } from "./debug.js";

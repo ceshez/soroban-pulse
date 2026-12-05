@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-05T13:59:46.614Z",
+  "url": "http://localhost:3000/mcp",
+  "desktop": { "width": 1366, "document": 1351, "h1": "28px" },
+  "mobile": { "width": 360, "document": 345, "body": 345 },
+  "clipboard": "native success with exact JSON; Windows CRLF normalized for comparison",
+  "failureRecovery": "Clipboard access failed. Retry or select and copy the configuration above manually.",
+  "pendingBeforeResolve": true,
+  "keyboardEnterRetry": true,
+  "shiftTabThenTab": true,
+  "previousFocus": "Official MCP guide ↗",
+  "exactConfiguration": true,
+  "validExamples": true,
+  "pageErrors": [],
+  "screenshots": [
+    "output/playwright/m1-17-desktop.png",
+    "output/playwright/m1-17-mobile.png"
+  ],
+  "limitations": [
+    "Only configuration copying is verified in the browser. No external client configuration was changed.",
+    "Claude Desktop and Cursor acceptance remains pending under G9.",
+    "The XDR argument is an explicitly labeled user-replaceable placeholder; historical hashes depend on RPC retention."
+  ]
+}

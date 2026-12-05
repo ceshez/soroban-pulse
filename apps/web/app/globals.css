@@ -153,16 +153,128 @@ p {
   align-items: center;
   gap: 8px;
 }
-.network-label {
+.network-picker {
+  position: relative;
+  z-index: 31;
+}
+.network-trigger {
   display: flex;
   align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 13px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding-left: 10px;
+  border-radius: 999px;
+  background: #f7f8f6;
+  color: var(--ink);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+.network-trigger:hover,
+.network-picker.open .network-trigger {
+  border-color: #aeb5ae;
+  background: #fff;
+}
+.network-trigger:focus-visible {
+  border-color: #a34320;
+  box-shadow: 0 0 0 3px #e3572822;
+}
+.network-value {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
 }
 .network-dot {
-  color: #b94821;
-  font-size: 9px;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #e35728;
+  box-shadow: 0 0 0 3px #e357281a;
+}
+.network-picker.mainnet .network-dot {
+  background: #4a7959;
+  box-shadow: 0 0 0 3px #4a79591a;
+}
+.network-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  color: var(--muted);
+  pointer-events: none;
+  transition:
+    transform 160ms ease,
+    color 160ms ease;
+}
+.network-chevron svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.network-picker:hover .network-chevron {
+  color: var(--ink);
+}
+.network-picker.open .network-chevron {
+  transform: rotate(180deg);
+}
+.network-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 148px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px #1719181c;
+}
+.network-option {
+  display: grid;
+  grid-template-columns: 12px 1fr 16px;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.network-option:hover,
+.network-option[aria-selected="true"] {
+  background: #f1f2ef;
+}
+.network-option-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8beb8;
+}
+.network-option[aria-selected="true"] .network-option-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px #e357281a;
+}
+.network-option-check {
+  width: 15px;
+  height: 15px;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .sidebar {
   position: fixed;
@@ -188,10 +300,22 @@ p {
   padding: 0 10px 14px;
 }
 .sidebar-label button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: none;
   padding: 4px;
   min-height: 28px;
+  position: relative;
+}
+.sidebar-label button svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .sidebar nav {
   display: grid;
@@ -205,6 +329,7 @@ p {
   padding: 9px;
   border-radius: 6px;
   font-size: 13px;
+  position: relative;
 }
 .sidebar nav a:hover {
   background: #ecefe9;
@@ -215,9 +340,19 @@ p {
   font-weight: 600;
 }
 .nav-icon {
-  width: 20px;
+  width: 24px;
+  flex: 0 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   font-size: 18px;
+  line-height: 1;
+}
+.nav-icon-overview {
+  font-size: 20px;
+  font-weight: 700;
+  -webkit-text-stroke: 0.55px currentColor;
 }
 .nav-label {
   flex: 1;
@@ -225,6 +360,18 @@ p {
 .soon {
   font-size: 9px;
   padding: 1px 4px;
+}
+.nav-soon {
+  display: table;
+  margin-top: 4px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+}
+.workspace-note.scope-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
 }
 .sidebar-footer {
   margin-top: auto;
@@ -244,17 +391,100 @@ p {
   max-width: 1700px;
 }
 .collapsed .sidebar {
-  width: 72px;
+  width: 80px;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+.collapsed .sidebar-label {
+  justify-content: center;
+  padding: 0 0 16px;
+}
+.collapsed .sidebar-label > span {
+  display: none;
+}
+.collapsed .sidebar-label button {
+  align-self: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.collapsed .sidebar-label button:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.collapsed .sidebar-label button svg {
+  width: 17px;
+  height: 17px;
+}
+.collapsed .sidebar nav a {
+  justify-content: center;
+  padding: 0;
+  min-height: 44px;
+}
+.collapsed .sidebar nav .nav-icon {
+  margin: 0;
+}
+.collapsed .sidebar-footer {
+  padding-right: 0;
+  padding-left: 0;
+}
+.collapsed .sidebar-footer a {
+  width: 100%;
+  justify-content: center;
+  min-height: 36px;
+}
+.collapsed .sidebar nav a[data-tooltip]::after,
+.collapsed .sidebar-footer a[data-tooltip]::after,
+.collapsed .sidebar-label button[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 60;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translate(4px, -50%);
+  padding: 8px 11px;
+  border: 1px solid #d9ddd9;
+  border-radius: 10px;
+  background: #171918;
+  color: #fff;
+  box-shadow: 0 8px 24px #17191824;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    visibility 120ms;
+}
+.collapsed .sidebar nav a[data-tooltip]:hover::after,
+.collapsed .sidebar nav a[data-tooltip]:focus-visible::after,
+.collapsed .sidebar-footer a[data-tooltip]:hover::after,
+.collapsed .sidebar-footer a[data-tooltip]:focus-visible::after,
+.collapsed .sidebar-label button[data-tooltip]:hover::after,
+.collapsed .sidebar-label button[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
 }
 .collapsed .nav-label,
 .collapsed .soon,
-.collapsed .sidebar-footer span,
-.collapsed .sidebar-footer p,
+.collapsed .sidebar-footer a > span:not(.footer-icon),
+.collapsed .sidebar-footer p {
+  display: none;
+}
 .collapsed .sidebar-label > span {
   display: none;
 }
 .collapsed .main-content {
-  margin-left: 72px;
+  margin-left: 80px;
 }
 .page-heading {
   display: flex;
@@ -339,6 +569,14 @@ p {
   border-radius: 7px;
   font-size: 19px;
   margin-bottom: 18px;
+}
+.tool-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .tool-card p {
   font-size: 12px;
@@ -523,13 +761,20 @@ pre {
   }
   .sidebar .nav-label,
   .sidebar .soon,
-  .sidebar-footer span,
+  .sidebar-footer a > span:not(.footer-icon),
   .sidebar-footer p,
   .sidebar-label > span {
     display: none;
   }
   .sidebar-label {
     padding: 0 5px 10px;
+  }
+  .sidebar nav a {
+    justify-content: center;
+    padding: 0;
+  }
+  .sidebar nav .nav-icon {
+    margin: 0;
   }
   .main-content,
   .collapsed .main-content {
@@ -538,6 +783,15 @@ pre {
   }
   .collapsed .sidebar {
     width: 64px;
+  }
+  .collapsed .sidebar-footer {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .collapsed .sidebar nav a[data-tooltip]::after,
+  .collapsed .sidebar-footer a[data-tooltip]::after,
+  .collapsed .sidebar-label button[data-tooltip]::after {
+    display: none;
   }
   .tool-grid,
   .future-grid,
@@ -703,6 +957,45 @@ button,
 }
 .sidebar-footer a {
   min-height: 24px;
+}
+.sidebar-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+}
+.footer-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #626864;
+  font-size: 16px;
+  line-height: 1;
+}
+.footer-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.server-icon svg {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.book-icon svg {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.github-icon {
+  color: #171918;
+}
+.github-icon svg {
+  fill: currentColor;
 }
 .sidebar a:focus-visible,
 button:focus-visible {

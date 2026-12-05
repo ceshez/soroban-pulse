@@ -10,7 +10,7 @@ Top bar fijo de 56 px; sidebar de 240 px colapsable; contenido con offset de amb
 
 ## Estados y verificación
 
-Comprobar Overview en /, TTL en /ttl, Debugger en /debugger y XDR Tools en /xdr. En 1366 × 768 px, entrada y resumen visible antes de scroll manual; en 360 px, controles utilizables sin scroll horizontal global. Tab, Shift+Tab, Enter, foco visible, zoom 200 % y contraste mínimo 4.5:1. Mostrar fuente, red y ledger; datos ausentes como Unavailable; nunca inventar valores, conexión o éxito. Soon identifica funciones futuras. Confirmación de TTL muestra cuenta, pagador, coste y objetivo antes de firmar.
+Comprobar Overview en /, TTL en /ttl, Debugger en /debugger y XDR Tools en /xdr. En 1366 × 768 px, entrada y resumen visible antes de scroll manual; en 360 px, controles utilizables sin scroll horizontal global. Tab, Shift+Tab, Enter, foco visible, zoom 200 % y contraste mínimo 4.5:1. Mostrar fuente, red y ledger; datos ausentes como Unavailable; nunca inventar valores, conexión o éxito. Scope of Work / Soon identifica Watchlist & Alerts (/watchlist) y Event Explorer (/events) de Fase 2. Sus rutas informativas conservan shell; sin controles de activación hasta M2/M3. TTL se consulta al pegar un Contract ID válido y muestra días/horas y semáforo verde/ámbar/rojo con texto/icono. Auth usa árbol expandible, verde Signed, rojo Missing signature y neutro Unavailable con evidencia y alternativa textual. Confirmación de TTL muestra red, cuenta, pagador, coste y objetivo antes de firmar en Testnet/Mainnet; gasless exige patrocinio aceptado y cero XLM del usuario.
 
 ## Identidad de componentes · ajuste del usuario 2026-12-04
 

@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-05T00:47:45.662Z",
+  "network": "testnet",
+  "purpose": "Disposable live TTL example; faucet-funded account, no user assets or keys.",
+  "sourceAccount": "GATHWOKMUHDRAM2B5KGOAF666CR5XYCF3LGVGXQLRHOHSN4U3SVDNPAH",
+  "assetCode": "PULSEDEMO",
+  "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+  "transactionHash": "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe",
+  "confirmedLedger": 6081603,
+  "minPersistentTtl": 120960,
+  "ttl": {
+    "network": "testnet",
+    "source": "ledger",
+    "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+    "observedLedger": 6081603,
+    "cadenceSeconds": 5,
+    "cadenceSource": "two_recent_ledgers",
+    "entries": [
+      {
+        "kind": "instance",
+        "status": "active",
+        "source": "ledger",
+        "observedLedger": 6081603,
+        "liveUntilLedgerSeq": 6202562,
+        "remainingLedgers": 120959,
+        "estimatedHours": 167.9986111111111,
+        "estimatedDays": 6.99994212962963,
+        "risk": "At risk"
+      },
+      {
+        "kind": "wasm",
+        "status": "not_applicable",
+        "source": "ledger",
+        "observedLedger": 6081603,
+        "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+      }
+    ]
+  }
+}
