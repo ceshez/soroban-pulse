@@ -1,0 +1,273 @@
+{
+  "results": [
+    {
+      "route": "/watchlist",
+      "viewport": 1366,
+      "clientWidth": 1366,
+      "scrollWidth": 1366,
+      "h1": "28px",
+      "sidebar": "240px",
+      "nav": [
+        {
+          "href": "/watchlist",
+          "label": "Watchlist & Alerts · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        },
+        {
+          "href": "/events",
+          "label": "Event Explorer · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        }
+      ],
+      "mainControls": 0,
+      "contentChecks": [
+        {
+          "text": "TTL",
+          "present": true
+        },
+        {
+          "text": "Webhook",
+          "present": true
+        },
+        {
+          "text": "Telegram",
+          "present": true
+        },
+        {
+          "text": "Discord",
+          "present": true
+        },
+        {
+          "text": "not active yet",
+          "present": true
+        }
+      ]
+    },
+    {
+      "route": "/events",
+      "viewport": 1366,
+      "clientWidth": 1366,
+      "scrollWidth": 1366,
+      "h1": "28px",
+      "sidebar": "240px",
+      "nav": [
+        {
+          "href": "/watchlist",
+          "label": "Watchlist & Alerts · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        },
+        {
+          "href": "/events",
+          "label": "Event Explorer · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        }
+      ],
+      "mainControls": 0,
+      "contentChecks": [
+        {
+          "text": "getEvents",
+          "present": true
+        },
+        {
+          "text": "ScVal",
+          "present": true
+        },
+        {
+          "text": "WASM Spec",
+          "present": true
+        },
+        {
+          "text": "payment, wallet or login",
+          "present": true
+        },
+        {
+          "text": "not active yet",
+          "present": true
+        }
+      ]
+    },
+    {
+      "route": "/watchlist",
+      "viewport": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "h1": "24px",
+      "sidebar": "64px",
+      "nav": [
+        {
+          "href": "/watchlist",
+          "label": "Watchlist & Alerts · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        },
+        {
+          "href": "/events",
+          "label": "Event Explorer · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        }
+      ],
+      "mainControls": 0,
+      "contentChecks": [
+        {
+          "text": "TTL",
+          "present": true
+        },
+        {
+          "text": "Webhook",
+          "present": true
+        },
+        {
+          "text": "Telegram",
+          "present": true
+        },
+        {
+          "text": "Discord",
+          "present": true
+        },
+        {
+          "text": "not active yet",
+          "present": true
+        }
+      ]
+    },
+    {
+      "route": "/events",
+      "viewport": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "h1": "24px",
+      "sidebar": "64px",
+      "nav": [
+        {
+          "href": "/watchlist",
+          "label": "Watchlist & Alerts · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        },
+        {
+          "href": "/events",
+          "label": "Event Explorer · Scope of Work / Soon",
+          "badge": "Scope of Work / Soon"
+        }
+      ],
+      "mainControls": 0,
+      "contentChecks": [
+        {
+          "text": "getEvents",
+          "present": true
+        },
+        {
+          "text": "ScVal",
+          "present": true
+        },
+        {
+          "text": "WASM Spec",
+          "present": true
+        },
+        {
+          "text": "payment, wallet or login",
+          "present": true
+        },
+        {
+          "text": "not active yet",
+          "present": true
+        }
+      ]
+    }
+  ],
+  "keyboard": {
+    "keys": [
+      {
+        "tag": "A",
+        "href": "#workspace-main",
+        "label": null,
+        "text": "Skip to workspace",
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "label": null,
+        "text": "∿Soroban Pulsev0.1 beta",
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "label": "Network: Testnet",
+        "text": "Testnet",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "label": null,
+        "text": "Connect wallet",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "label": "Close sidebar",
+        "text": "",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "label": "Overview",
+        "text": "⌂Overview",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/ttl",
+        "label": "TTL & Rent Guard",
+        "text": "◷TTL & Rent Guard",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/debugger",
+        "label": "Simulation Debugger",
+        "text": "⌘Simulation Debugger",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/xdr",
+        "label": "XDR Tools",
+        "text": "⇄XDR Tools",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "href": "/watchlist",
+        "label": "Watchlist & Alerts · Scope of Work / Soon",
+        "text": "◎Watchlist & AlertsScope of Work / Soon",
+        "outline": "rgb(163, 67, 32) solid 2px",
+        "focusVisible": true
+      }
+    ],
+    "eventFocus": {
+      "href": "/events",
+      "label": "Event Explorer · Scope of Work / Soon",
+      "outline": "rgb(163, 67, 32) solid 2px",
+      "focusVisible": true
+    },
+    "reverseFocus": {
+      "href": "/watchlist",
+      "label": "Watchlist & Alerts · Scope of Work / Soon",
+      "outline": "rgb(163, 67, 32) solid 2px",
+      "focusVisible": true
+    },
+    "finalRoute": "/watchlist"
+  }
+}

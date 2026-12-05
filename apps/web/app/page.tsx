@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useNetwork } from "./workspace";
+import { McpServerIcon } from "./icons";
 const tools = [
   [
     "/ttl",
@@ -20,7 +21,7 @@ const tools = [
   ],
   [
     "/mcp",
-    "⌁",
+    <McpServerIcon />,
     "MCP Server · AI / IDE",
     "Bring contract context into Claude Desktop and Cursor.",
     "Connect your editor",
@@ -129,13 +130,13 @@ export default function Overview() {
           [
             [
               "/watchlist",
-              "Wallet & Contract Watcher",
-              "Save addresses and get activity alerts.",
+              "Watchlist & Alerts",
+              "Planned: saved contracts and wallets, TTL warnings and transaction failure alerts.",
             ],
             [
               "/events",
-              "Soroban Event Decoder",
-              "Explore events decoded with the contract spec.",
+              "Event Explorer",
+              "Planned: readable contract events and an open API without a paywall.",
             ],
             [
               "/roadmap",
@@ -147,7 +148,7 @@ export default function Overview() {
           <Link className="tool-card" key={href} href={href}>
             <h3>
               {title}
-              <span className="soon">Soon</span>
+              <span className="soon">Scope of Work / Soon</span>
             </h3>
             <p>{body}</p>
             <span className="card-link">View planned scope ↗</span>
@@ -156,7 +157,7 @@ export default function Overview() {
       </div>
       <div className="workspace-note">
         <span>◎ Read-only tools work without an account.</span>
-        <span>Testnet writes only · Mainnet read-only</span>
+        <span>TTL renewal is awaiting verification.</span>
       </div>
     </>
   );
