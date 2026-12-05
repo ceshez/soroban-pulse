@@ -1,0 +1,276 @@
+.workspace {
+  min-width: 0;
+}
+.workspace .form {
+  border-radius: 24px;
+}
+.tabs,
+.reportSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tabs button,
+.reportSwitch button,
+.smallButton {
+  border: 1px solid #d2d4d5;
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: #111;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tabs button[aria-selected="true"],
+.reportSwitch button[aria-pressed="true"] {
+  background: #202522;
+  border-color: #202522;
+  color: white;
+}
+.workspace textarea {
+  min-height: 66px;
+  max-height: 180px;
+  resize: vertical;
+  font: 12px monospace;
+  border-radius: 18px;
+}
+.workspace input {
+  width: 100%;
+  font: 12px monospace;
+}
+.controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.controls > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: normal;
+}
+.mode {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  max-width: 100%;
+}
+.mode select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #d2d4d5;
+  border-radius: 999px;
+  background: white;
+  color: #111;
+  padding: 8px 28px 8px 12px;
+  font-size: 12px;
+}
+.workspace .help {
+  margin-top: 8px;
+  color: #505751;
+}
+.reportSwitch {
+  margin-top: 14px;
+}
+.workspace section.diagnosis {
+  border-radius: 24px;
+  border-color: #c9cbc7;
+  background: #f8f8f5;
+}
+.diagnosisTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.diagnosisTitle h2 {
+  margin: 0;
+}
+.workspace .provenance {
+  color: #505751;
+  font: 11px monospace;
+  margin: 5px 0 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.workspace section.card {
+  min-width: 0;
+  max-height: 380px;
+  overflow: auto;
+  margin: 0;
+  border-radius: 24px;
+  padding: 20px;
+}
+.workspace section.card:nth-child(even) {
+  background: #e7e8e5;
+}
+.workspace section.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.card h3 {
+  font-size: 13px;
+}
+.card details,
+.diagnosis details {
+  margin: 8px 0;
+}
+.card summary,
+.diagnosis summary {
+  cursor: pointer;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  padding: 5px 0;
+}
+.authEntry > summary {
+  display: list-item;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 7px;
+  margin: 2px 0 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.signed {
+  color: #205d3b;
+  background: #f1faf3;
+}
+.missing_signature {
+  color: #96272b;
+  background: #fff5f3;
+}
+.unavailable {
+  color: #505751;
+  background: #f5f6f3;
+}
+.address {
+  font: 11px monospace;
+  overflow-wrap: anywhere;
+}
+.mono {
+  font-family: monospace;
+  font-size: 11px;
+}
+.tree {
+  list-style: none;
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 1px solid #bdc1bb;
+}
+.tree li {
+  min-width: 0;
+}
+.workspace pre {
+  font-size: 11px;
+  max-height: 220px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.copyStatus {
+  font-size: 11px;
+  margin-left: 8px;
+}
+.keyColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.keyColumns > div {
+  min-width: 0;
+}
+.metrics {
+  margin: 10px 0;
+}
+.metric {
+  border-top: 1px solid #c9cdc6;
+  padding-top: 8px;
+  margin: 8px 0;
+}
+.metric dt {
+  font-size: 12px;
+  font-weight: 600;
+}
+.metric dt span {
+  font-weight: 400;
+}
+.metric dd {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+  font: 13px monospace;
+}
+.metric p {
+  color: #505751;
+  overflow-wrap: anywhere;
+}
+.total {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+.total span {
+  font: 11px monospace;
+}
+.total strong {
+  font-size: 52px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.feeBar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ccd0c8;
+}
+.feeBar span:first-child {
+  background: #b33d10;
+}
+.feeBar span:last-child {
+  background: #202522;
+}
+.workspace .legend {
+  margin-top: 6px;
+  color: #505751;
+}
+@media (max-width: 760px) {
+  .total strong {
+    font-size: 32px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls {
+    align-items: stretch;
+  }
+  .mode,
+  .controls > button {
+    width: 100%;
+  }
+  .controls > button {
+    justify-content: space-between;
+  }
+  .workspace section.card {
+    max-height: none;
+    padding: 16px;
+  }
+  .keyColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .diagnosisTitle {
+    align-items: start;
+  }
+}
