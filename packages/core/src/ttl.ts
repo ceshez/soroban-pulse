@@ -13,7 +13,8 @@ export interface TtlEntry {
   liveUntilLedgerSeq?: number;
   remainingLedgers?: number;
   estimatedDays?: number;
-  risk?: "At risk" | "Healthy";
+  estimatedHours?: number;
+  risk?: "Critical" | "At risk" | "Healthy";
   unavailableReason?: string;
 }
 
@@ -60,10 +61,10 @@ function asEntry(
     };
   const remainingLedgers = Math.max(0, liveUntilLedgerSeq - observedLedger);
   const status = liveUntilLedgerSeq < observedLedger ? "expired" : "active";
-  const estimatedDays =
+  const estimatedHours =
     cadenceSeconds === undefined
       ? undefined
-      : Math.round(((remainingLedgers * cadenceSeconds) / 86400) * 100) / 100;
+      : (remainingLedgers * cadenceSeconds) / 3600;
   return {
     kind,
     status,
@@ -71,12 +72,17 @@ function asEntry(
     observedLedger,
     liveUntilLedgerSeq,
     remainingLedgers,
-    ...(estimatedDays === undefined
+    ...(estimatedHours === undefined
       ? { unavailableReason: "A recent ledger-close cadence is unavailable." }
       : {
-          estimatedDays,
+          estimatedHours,
+          estimatedDays: estimatedHours / 24,
           risk:
-            estimatedDays <= 7 ? ("At risk" as const) : ("Healthy" as const),
+            estimatedHours <= 24
+              ? ("Critical" as const)
+              : estimatedHours <= 7 * 24
+                ? ("At risk" as const)
+                : ("Healthy" as const),
         }),
   };
 }
@@ -99,7 +105,12 @@ async function readCadence(
       pagination: { limit: 2 },
     });
     const [previous, current] = result.ledgers;
-    if (!previous || !current || current.sequence !== previous.sequence + 1)
+    if (
+      !previous ||
+      !current ||
+      previous.sequence !== observedLedger - 1 ||
+      current.sequence !== observedLedger
+    )
       return undefined;
     const first = parseCloseTime(previous.ledgerCloseTime);
     const second = parseCloseTime(current.ledgerCloseTime);

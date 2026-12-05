@@ -91,8 +91,37 @@ test("last live ledger is inclusive and zero future ledgers remain", async () =>
   assert.equal(result.entries[0].status, "active");
   assert.equal(result.entries[0].remainingLedgers, 0);
   assert.equal(result.entries[0].estimatedDays, 0);
-  assert.equal(result.entries[0].risk, "At risk");
+  assert.equal(result.entries[0].estimatedHours, 0);
+  assert.equal(result.entries[0].risk, "Critical");
 });
+
+for (const network of ["testnet", "mainnet"] as const) {
+  test(`${network}: health thresholds use unrounded time and Critical takes precedence`, async () => {
+    for (const [remainingLedgers, expectedRisk] of [
+      [17279, "Critical"],
+      [17280, "Critical"],
+      [17281, "At risk"],
+      [120959, "At risk"],
+      [120960, "At risk"],
+      [120961, "Healthy"],
+    ] as const) {
+      const result = await checkContractTtl(
+        createPulseContext(
+          network,
+          fixture({ instanceTtl: 1000 + remainingLedgers }),
+        ),
+        contractId,
+      );
+      const instance = result.entries[0];
+      assert.equal(result.network, network);
+      assert.equal(instance.risk, expectedRisk);
+      assert.equal(instance.estimatedHours, (remainingLedgers * 5) / 3600);
+      assert.equal(instance.estimatedDays, instance.estimatedHours! / 24);
+      assert.equal(instance.observedLedger, 1000);
+      assert.equal(instance.liveUntilLedgerSeq, 1000 + remainingLedgers);
+    }
+  });
+}
 
 test("seven days is at risk, while disparate WASM TTL keeps its own ledger", async () => {
   const sevenDays = (7 * 86400) / 5;
@@ -108,6 +137,7 @@ test("seven days is at risk, while disparate WASM TTL keeps its own ledger", asy
     contractId,
   );
   assert.equal(result.entries[0].estimatedDays, 7);
+  assert.equal(result.entries[0].estimatedHours, 168);
   assert.equal(result.entries[0].risk, "At risk");
   assert.equal(result.entries[1].observedLedger, 1003);
   assert.equal(result.entries[1].remainingLedgers, 198997);
@@ -120,6 +150,8 @@ test("SAC has no separate WASM entry", async () => {
     contractId,
   );
   assert.equal(result.entries[1].status, "not_applicable");
+  assert.equal(result.entries[1].risk, undefined);
+  assert.equal(result.entries[1].estimatedHours, undefined);
 });
 
 test("missing keys do not imply archival", async () => {
@@ -128,16 +160,21 @@ test("missing keys do not imply archival", async () => {
     contractId,
   );
   assert.equal(noInstance.entries[0].status, "missing");
+  assert.equal(noInstance.entries[0].risk, undefined);
+  assert.equal(noInstance.entries[0].estimatedHours, undefined);
   assert.match(
     noInstance.entries[0].unavailableReason ?? "",
     /archival is not proven/,
   );
   assert.equal(noInstance.entries[1].status, "unknown");
+  assert.equal(noInstance.entries[1].risk, undefined);
   const noCode = await checkContractTtl(
     createPulseContext("testnet", fixture({ missingCode: true })),
     contractId,
   );
   assert.equal(noCode.entries[1].status, "missing");
+  assert.equal(noCode.entries[1].risk, undefined);
+  assert.equal(noCode.entries[1].estimatedHours, undefined);
 });
 
 test("missing cadence leaves days unavailable but preserves ledger counts", async () => {
@@ -147,10 +184,42 @@ test("missing cadence leaves days unavailable but preserves ledger counts", asyn
   );
   assert.equal(result.entries[0].remainingLedgers, 200);
   assert.equal(result.entries[0].estimatedDays, undefined);
+  assert.equal(result.entries[0].estimatedHours, undefined);
+  assert.equal(result.entries[0].risk, undefined);
+  assert.equal(result.entries[1].risk, undefined);
   assert.match(
     result.entries[0].unavailableReason ?? "",
     /cadence is unavailable/,
   );
+});
+
+test("unrelated, non-increasing or invalid ledger times cannot establish cadence", async () => {
+  for (const ledgers of [
+    [
+      { sequence: 997, ledgerCloseTime: "2026-12-02T00:00:00Z" },
+      { sequence: 998, ledgerCloseTime: "2026-12-02T00:00:05Z" },
+    ],
+    [
+      { sequence: 999, ledgerCloseTime: "2026-12-02T00:00:05Z" },
+      { sequence: 1000, ledgerCloseTime: "2026-12-02T00:00:05Z" },
+    ],
+    [
+      { sequence: 999, ledgerCloseTime: "invalid" },
+      { sequence: 1000, ledgerCloseTime: "2026-12-02T00:00:05Z" },
+    ],
+  ]) {
+    const rpcClient = fixture();
+    rpcClient.getLedgers = async () =>
+      ({ ledgers }) as rpc.Api.GetLedgersResponse;
+    const result = await checkContractTtl(
+      createPulseContext("testnet", rpcClient),
+      contractId,
+    );
+    assert.equal(result.cadenceSeconds, undefined);
+    assert.equal(result.entries[0].risk, undefined);
+    assert.equal(result.entries[0].estimatedHours, undefined);
+    assert.equal(result.entries[0].remainingLedgers, 200);
+  }
 });
 
 test("invalid contract IDs fail before RPC", async () => {
