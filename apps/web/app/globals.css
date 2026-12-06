@@ -276,6 +276,29 @@ p {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.auth-picker {
+  width: 100%;
+  min-width: 0;
+  max-width: 320px;
+}
+.auth-picker .network-trigger {
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  text-align: left;
+}
+.auth-picker .network-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.auth-picker .network-options {
+  left: 0;
+  right: auto;
+  width: 100%;
+  min-width: 0;
+}
 .sidebar {
   position: fixed;
   top: 56px;

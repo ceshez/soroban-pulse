@@ -59,16 +59,6 @@
   font-size: 12px;
   max-width: 100%;
 }
-.mode select {
-  width: 100%;
-  max-width: 100%;
-  border: 1px solid #d2d4d5;
-  border-radius: 999px;
-  background: white;
-  color: #111;
-  padding: 8px 28px 8px 12px;
-  font-size: 12px;
-}
 .workspace .help {
   margin-top: 8px;
   color: #505751;

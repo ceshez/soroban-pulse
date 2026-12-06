@@ -1,0 +1,3781 @@
+{
+  "fixtureOnly": true,
+  "actualIdeExecuted": false,
+  "checkedAt": "2026-12-06T16:28:13.089Z",
+  "cases": [
+    {
+      "network": "testnet",
+      "kind": "ttl",
+      "scenario": "disparate",
+      "input": {
+        "network": "testnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "97c24c330444ce5365e6dfa28b51bf8f3a9813ddb48a87ef578cd3e6c5afeea5",
+      "expected": {
+        "network": "testnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "estimatedHours": 168.0013888888889,
+            "estimatedDays": 7.00005787037037,
+            "risk": "Healthy"
+          },
+          {
+            "kind": "wasm",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1003,
+            "liveUntilLedgerSeq": 18283,
+            "remainingLedgers": 17280,
+            "estimatedHours": 24,
+            "estimatedDays": 1,
+            "risk": "Critical"
+          }
+        ]
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "ttl",
+      "scenario": "sac",
+      "input": {
+        "network": "testnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "e671fc650d3ccf04536036651f49065b04e0d6793e13b583a5f00c607974e875",
+      "expected": {
+        "network": "testnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "estimatedHours": 168.0013888888889,
+            "estimatedDays": 7.00005787037037,
+            "risk": "Healthy"
+          },
+          {
+            "kind": "wasm",
+            "status": "not_applicable",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+          }
+        ]
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "ttl",
+      "scenario": "missing",
+      "input": {
+        "network": "testnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "9c2e2fde2404ad01412031e3a4a46bcb510c5f991074f11cf66267bfd7997217",
+      "expected": {
+        "network": "testnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "missing",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "The RPC did not return this ledger key; archival is not proven."
+          },
+          {
+            "kind": "wasm",
+            "status": "unknown",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "The instance key is missing, so its executable hash is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "ttl",
+      "scenario": "no_cadence",
+      "input": {
+        "network": "testnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "97499578a12c00dc88d86bf6e2e0205f1318a0ecf861a68c06e1cecce02e32ac",
+      "expected": {
+        "network": "testnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "unavailableReason": "A recent ledger-close cadence is unavailable."
+          },
+          {
+            "kind": "wasm",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1003,
+            "liveUntilLedgerSeq": 18283,
+            "remainingLedgers": 17280,
+            "unavailableReason": "A recent ledger-close cadence is unavailable."
+          }
+        ]
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "debug",
+      "scenario": "full",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA=="
+      },
+      "equal": true,
+      "sha256": "9767fba78dd3016f6be630c0e27acd918a5960d6efd2b450a1358fcb417fbc50",
+      "expected": {
+        "network": "testnet",
+        "origin": "simulation",
+        "observedLedger": 100,
+        "outcome": "success",
+        "error": null,
+        "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+        "diagnostic": {
+          "category": "success",
+          "rawCode": null,
+          "explanation": "The invocation completed successfully in the reported execution context.",
+          "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+          "evidence": []
+        },
+        "authMode": "enforce",
+        "authorizations": {
+          "entries": [],
+          "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "tree",
+          "nodes": [
+            {
+              "id": "call-0",
+              "order": 0,
+              "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "function": "run",
+              "parentId": null,
+              "children": [
+                "call-1"
+              ],
+              "arguments": [],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAPAAAAA3J1bgAAAAAQAAAAAQAAAAA=",
+              "successful": true,
+              "returned": true
+            },
+            {
+              "id": "call-1",
+              "order": 1,
+              "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "function": "nested",
+              "parentId": "call-0",
+              "children": [],
+              "arguments": [
+                {
+                  "entries": [
+                    [
+                      {
+                        "encoding": "base64",
+                        "value": "AQI="
+                      },
+                      "9007199254740993"
+                    ]
+                  ]
+                }
+              ],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAACAAAAAAAAAAMAAAAPAAAAB2ZuX2NhbGwAAAAADQAAACAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAA8AAAAGbmVzdGVkAAAAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAEAAAANAAAAAgECAAAAAAAKAAAAAAAAAAAAIAAAAAAAAQ==",
+              "successful": true,
+              "returned": true
+            }
+          ],
+          "unavailableReason": null
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": "9007199254740993000",
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "rpc_min_resource_fee",
+              "unavailableReason": null
+            },
+            "total": {
+              "value": "9007199254740993100",
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "inclusion_budget_plus_resource_estimate",
+              "unavailableReason": null
+            }
+          }
+        },
+        "authorization": [],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0303030303030303030303030303030303030303030303030303030303030303"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": {
+                    "vec": []
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0404040404040404040404040404040404040404040404040404040404040404"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": {
+                    "vec": [
+                      {
+                        "map": [
+                          {
+                            "key": {
+                              "bytes": "0102"
+                            },
+                            "val": {
+                              "i128": "9007199254740993"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": "9007199254740993000",
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": []
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA=="
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "debug",
+      "scenario": "auth",
+      "input": {
+        "network": "testnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAABAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAcFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQAAAAEAAAAGAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAFAAAAAEAAw1AAAAAUAAAAGQAAAAAAAAD6AAAAAA="
+      },
+      "equal": true,
+      "sha256": "95824c2a4acf446e5893f057c2a01a46c59870e27cc072c50582dfed2ff56528",
+      "expected": {
+        "network": "testnet",
+        "origin": "simulation",
+        "observedLedger": 101,
+        "outcome": "failed",
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "explanation": "Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again.",
+        "diagnostic": {
+          "category": "auth",
+          "rawCode": "HostError: Error(Auth, InvalidAction)",
+          "explanation": "Authorization failed. The required authorization was not satisfied.",
+          "action": "Check the required address, function arguments, signature expiration and network before signing again.",
+          "evidence": [
+            "HostError: Error(Auth, InvalidAction)"
+          ]
+        },
+        "authMode": "enforce",
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "missing_signature",
+              "validationScope": "unverified",
+              "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA=="
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "unavailable",
+          "nodes": [],
+          "unavailableReason": "The provider returned no decodable fn_call diagnostics. Authorization trees are not execution traces."
+        },
+        "footprint": {
+          "readOnly": [],
+          "readWrite": [],
+          "count": null,
+          "serializedBytes": null,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+        },
+        "resources": {
+          "cpu": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No Soroban instruction budget was returned."
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No disk-read budget was returned."
+          },
+          "write": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No write budget was returned."
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [],
+        "transactionData": null,
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAABAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAcFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQAAAAEAAAAGAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAFAAAAAEAAw1AAAAAUAAAAGQAAAAAAAAD6AAAAAA="
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "debug",
+      "scenario": "history_success",
+      "input": {
+        "network": "testnet",
+        "kind": "hash",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "equal": true,
+      "sha256": "1bd0d07f2e0c9647ee3450989441f40f4e46c9477f2510290417cda7a448cf86",
+      "expected": {
+        "network": "testnet",
+        "origin": "history",
+        "observedLedger": 99,
+        "outcome": "success",
+        "error": null,
+        "explanation": "The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction.",
+        "diagnostic": {
+          "category": "success",
+          "rawCode": null,
+          "explanation": "The invocation completed successfully in the reported execution context.",
+          "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+          "evidence": []
+        },
+        "authMode": null,
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "signed",
+              "validationScope": "history",
+              "evidence": "The successful enforced execution created this address credential's nonce after account authentication. This does not establish a separate envelope signature.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": {
+                "source": "result_meta_created_nonce",
+                "nonceEntryXdr": "AAAAZAAAAAYAAAAAAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABUAAAAAAAAAKgAAAAAAAAABAAAAAA=="
+              },
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            },
+            {
+              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "credential": "sorobanCredentialsAddress",
+              "status": "signed",
+              "validationScope": "history",
+              "evidence": "The successful enforced execution created this contract address's nonce after contract authorization validation. This is not an Ed25519 envelope-signature claim.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": {
+                "source": "result_meta_created_nonce",
+                "nonceEntryXdr": "AAAAZAAAAAYAAAAAAAAAAQQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAFQAAAAAAAAArAAAAAAAAAAEAAAAA"
+              },
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "network_accepted",
+          "evidence": "The network accepted the inner transaction envelope's authorization thresholds. This is distinct from Soroban address credentials."
+        },
+        "calls": {
+          "mode": "tree",
+          "nodes": [
+            {
+              "id": "call-0",
+              "order": 0,
+              "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "function": "run",
+              "parentId": null,
+              "children": [
+                "call-1"
+              ],
+              "arguments": [],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAPAAAAA3J1bgAAAAAQAAAAAQAAAAA=",
+              "successful": true,
+              "returned": true
+            },
+            {
+              "id": "call-1",
+              "order": 1,
+              "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "function": "nested",
+              "parentId": "call-0",
+              "children": [],
+              "arguments": [
+                {
+                  "entries": [
+                    [
+                      {
+                        "encoding": "base64",
+                        "value": "AQI="
+                      },
+                      "9007199254740993"
+                    ]
+                  ]
+                }
+              ],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAACAAAAAAAAAAMAAAAPAAAAB2ZuX2NhbGwAAAAADQAAACAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAA8AAAAGbmVzdGVkAAAAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAEAAAANAAAAAgECAAAAAAAKAAAAAAAAAAAAIAAAAAAAAQ==",
+              "successful": true,
+              "returned": true
+            }
+          ],
+          "unavailableReason": null
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": {
+                  "vec": [
+                    {
+                      "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                    }
+                  ]
+                }
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": {
+                "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                "nonce": "43",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0303030303030303030303030303030303030303030303030303030303030303"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": {
+                    "vec": []
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0404040404040404040404040404040404040404040404040404040404040404"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": {
+                    "vec": [
+                      {
+                        "map": [
+                          {
+                            "key": {
+                              "bytes": "0102"
+                            },
+                            "val": {
+                              "i128": "9007199254740993"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": {
+                                "vec": [
+                                  {
+                                    "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                              "nonce": "43",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAACAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA==",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recordedStatus": "SUCCESS",
+        "latestLedger": 200,
+        "resultXdr": "AAAAAAAAAGQAAAAAAAAAAAAAAAA=",
+        "result": {
+          "fee_charged": "100",
+          "result": {
+            "tx_success": []
+          },
+          "ext": "v0"
+        }
+      }
+    },
+    {
+      "network": "testnet",
+      "kind": "debug",
+      "scenario": "history_failed",
+      "input": {
+        "network": "testnet",
+        "kind": "hash",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "equal": true,
+      "sha256": "9ea896cb1b740a89f03c11312cbf005ed069e99159265edf2b2ab564e3462bf3",
+      "expected": {
+        "network": "testnet",
+        "origin": "history",
+        "observedLedger": 99,
+        "outcome": "failed",
+        "error": "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+        "explanation": "A resource limit was reached. Inspect the execution path and reduce work or adjust the transaction budget before retrying.",
+        "diagnostic": {
+          "category": "budget",
+          "rawCode": "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+          "explanation": "A resource limit was reached.",
+          "action": "Inspect the execution path and reduce work or adjust the transaction budget before retrying.",
+          "evidence": [
+            "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+            "{\"code\":{\"budget\":\"exceeded_limit\"},\"data\":null}"
+          ]
+        },
+        "authMode": null,
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "unavailable",
+              "validationScope": "unverified",
+              "evidence": "No individual credential validation is established by this report.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            },
+            {
+              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "credential": "sorobanCredentialsAddress",
+              "status": "unavailable",
+              "validationScope": "unverified",
+              "evidence": "No individual credential validation is established by this report.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "unavailable",
+          "nodes": [],
+          "unavailableReason": "The provider returned no decodable fn_call diagnostics. Authorization trees are not execution traces."
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": {
+                  "vec": [
+                    {
+                      "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                    }
+                  ]
+                }
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": {
+                "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                "nonce": "43",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "error"
+                    },
+                    {
+                      "error": {
+                        "budget": "exceeded_limit"
+                      }
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": {
+                                "vec": [
+                                  {
+                                    "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                              "nonce": "43",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAACAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA==",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recordedStatus": "FAILED",
+        "latestLedger": 200,
+        "resultXdr": "AAAAAAAAAGT/////AAAAAAAAAAA=",
+        "result": {
+          "fee_charged": "100",
+          "result": {
+            "tx_failed": []
+          },
+          "ext": "v0"
+        }
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "ttl",
+      "scenario": "disparate",
+      "input": {
+        "network": "mainnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "a4f8ea7e1f1f872002204c4b9a4e396f9e702b84d3b1ec65d9aa4c974d79cefe",
+      "expected": {
+        "network": "mainnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "estimatedHours": 168.0013888888889,
+            "estimatedDays": 7.00005787037037,
+            "risk": "Healthy"
+          },
+          {
+            "kind": "wasm",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1003,
+            "liveUntilLedgerSeq": 18283,
+            "remainingLedgers": 17280,
+            "estimatedHours": 24,
+            "estimatedDays": 1,
+            "risk": "Critical"
+          }
+        ]
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "ttl",
+      "scenario": "sac",
+      "input": {
+        "network": "mainnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "6c01d4ec4a730925db9a820f4577f0b0d2240089f9af7e4a708a1f4e3e529234",
+      "expected": {
+        "network": "mainnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "estimatedHours": 168.0013888888889,
+            "estimatedDays": 7.00005787037037,
+            "risk": "Healthy"
+          },
+          {
+            "kind": "wasm",
+            "status": "not_applicable",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
+          }
+        ]
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "ttl",
+      "scenario": "missing",
+      "input": {
+        "network": "mainnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "374224261387d8d24352a95bbd67c260c7eeea1726e30ea45d47c5a0a82ba303",
+      "expected": {
+        "network": "mainnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "cadenceSeconds": 5,
+        "cadenceSource": "two_recent_ledgers",
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "missing",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "The RPC did not return this ledger key; archival is not proven."
+          },
+          {
+            "kind": "wasm",
+            "status": "unknown",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "unavailableReason": "The instance key is missing, so its executable hash is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "ttl",
+      "scenario": "no_cadence",
+      "input": {
+        "network": "mainnet",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR"
+      },
+      "equal": true,
+      "sha256": "a6fc798a61f3b44708a6e7417b82d3d6020eecd357b42f80257c3a9658ed9f19",
+      "expected": {
+        "network": "mainnet",
+        "source": "ledger",
+        "contractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "observedLedger": 1000,
+        "entries": [
+          {
+            "kind": "instance",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1000,
+            "liveUntilLedgerSeq": 121961,
+            "remainingLedgers": 120961,
+            "unavailableReason": "A recent ledger-close cadence is unavailable."
+          },
+          {
+            "kind": "wasm",
+            "status": "active",
+            "source": "ledger",
+            "observedLedger": 1003,
+            "liveUntilLedgerSeq": 18283,
+            "remainingLedgers": 17280,
+            "unavailableReason": "A recent ledger-close cadence is unavailable."
+          }
+        ]
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "debug",
+      "scenario": "full",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA=="
+      },
+      "equal": true,
+      "sha256": "f5b8ef97787b3f63fb380f35e90a6d5fabf53f96c4b07b53af521dc0a8238fa4",
+      "expected": {
+        "network": "mainnet",
+        "origin": "simulation",
+        "observedLedger": 100,
+        "outcome": "success",
+        "error": null,
+        "explanation": "The invocation simulated successfully against the current ledger. This does not submit a transaction.",
+        "diagnostic": {
+          "category": "success",
+          "rawCode": null,
+          "explanation": "The invocation completed successfully in the reported execution context.",
+          "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+          "evidence": []
+        },
+        "authMode": "enforce",
+        "authorizations": {
+          "entries": [],
+          "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "tree",
+          "nodes": [
+            {
+              "id": "call-0",
+              "order": 0,
+              "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "function": "run",
+              "parentId": null,
+              "children": [
+                "call-1"
+              ],
+              "arguments": [],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAPAAAAA3J1bgAAAAAQAAAAAQAAAAA=",
+              "successful": true,
+              "returned": true
+            },
+            {
+              "id": "call-1",
+              "order": 1,
+              "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "function": "nested",
+              "parentId": "call-0",
+              "children": [],
+              "arguments": [
+                {
+                  "entries": [
+                    [
+                      {
+                        "encoding": "base64",
+                        "value": "AQI="
+                      },
+                      "9007199254740993"
+                    ]
+                  ]
+                }
+              ],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAACAAAAAAAAAAMAAAAPAAAAB2ZuX2NhbGwAAAAADQAAACAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAA8AAAAGbmVzdGVkAAAAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAEAAAANAAAAAgECAAAAAAAKAAAAAAAAAAAAIAAAAAAAAQ==",
+              "successful": true,
+              "returned": true
+            }
+          ],
+          "unavailableReason": null
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": "9007199254740993000",
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "rpc_min_resource_fee",
+              "unavailableReason": null
+            },
+            "total": {
+              "value": "9007199254740993100",
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "inclusion_budget_plus_resource_estimate",
+              "unavailableReason": null
+            }
+          }
+        },
+        "authorization": [],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0303030303030303030303030303030303030303030303030303030303030303"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": {
+                    "vec": []
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0404040404040404040404040404040404040404040404040404040404040404"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": {
+                    "vec": [
+                      {
+                        "map": [
+                          {
+                            "key": {
+                              "bytes": "0102"
+                            },
+                            "val": {
+                              "i128": "9007199254740993"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": "9007199254740993000",
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": []
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA=="
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "debug",
+      "scenario": "auth",
+      "input": {
+        "network": "mainnet",
+        "kind": "xdr",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAABAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAcFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQAAAAEAAAAGAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAFAAAAAEAAw1AAAAAUAAAAGQAAAAAAAAD6AAAAAA="
+      },
+      "equal": true,
+      "sha256": "cc79675538b78720a64311d1b8431eeecc55538fb768a310e6cd2186cf278909",
+      "expected": {
+        "network": "mainnet",
+        "origin": "simulation",
+        "observedLedger": 101,
+        "outcome": "failed",
+        "error": "HostError: Error(Auth, InvalidAction)",
+        "explanation": "Authorization failed. The required authorization was not satisfied. Check the required address, function arguments, signature expiration and network before signing again.",
+        "diagnostic": {
+          "category": "auth",
+          "rawCode": "HostError: Error(Auth, InvalidAction)",
+          "explanation": "Authorization failed. The required authorization was not satisfied.",
+          "action": "Check the required address, function arguments, signature expiration and network before signing again.",
+          "evidence": [
+            "HostError: Error(Auth, InvalidAction)"
+          ]
+        },
+        "authMode": "enforce",
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "missing_signature",
+              "validationScope": "unverified",
+              "evidence": "This address credential has an empty signature payload; recording authorizations does not validate a signature.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA=="
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "unavailable",
+          "nodes": [],
+          "unavailableReason": "The provider returned no decodable fn_call diagnostics. Authorization trees are not execution traces."
+        },
+        "footprint": {
+          "readOnly": [],
+          "readWrite": [],
+          "count": null,
+          "serializedBytes": null,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+        },
+        "resources": {
+          "cpu": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No Soroban instruction budget was returned."
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No disk-read budget was returned."
+          },
+          "write": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "unavailable",
+            "unavailableReason": "No write budget was returned."
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [],
+        "transactionData": null,
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAABAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAABAAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAcFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQAAAAEAAAAGAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAFAAAAAEAAw1AAAAAUAAAAGQAAAAAAAAD6AAAAAA="
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "debug",
+      "scenario": "history_success",
+      "input": {
+        "network": "mainnet",
+        "kind": "hash",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "equal": true,
+      "sha256": "505fd434852a9eec32e82cc51ddc125fb04da597ed69e425680287af95e1edde",
+      "expected": {
+        "network": "mainnet",
+        "origin": "history",
+        "observedLedger": 99,
+        "outcome": "success",
+        "error": null,
+        "explanation": "The invocation completed successfully in the reported execution context. Check the report origin and ledger before using this result to prepare a transaction.",
+        "diagnostic": {
+          "category": "success",
+          "rawCode": null,
+          "explanation": "The invocation completed successfully in the reported execution context.",
+          "action": "Check the report origin and ledger before using this result to prepare a transaction.",
+          "evidence": []
+        },
+        "authMode": null,
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "signed",
+              "validationScope": "history",
+              "evidence": "The successful enforced execution created this address credential's nonce after account authentication. This does not establish a separate envelope signature.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": {
+                "source": "result_meta_created_nonce",
+                "nonceEntryXdr": "AAAAZAAAAAYAAAAAAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgAAABUAAAAAAAAAKgAAAAAAAAABAAAAAA=="
+              },
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            },
+            {
+              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "credential": "sorobanCredentialsAddress",
+              "status": "signed",
+              "validationScope": "history",
+              "evidence": "The successful enforced execution created this contract address's nonce after contract authorization validation. This is not an Ed25519 envelope-signature claim.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": {
+                "source": "result_meta_created_nonce",
+                "nonceEntryXdr": "AAAAZAAAAAYAAAAAAAAAAQQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAFQAAAAAAAAArAAAAAAAAAAEAAAAA"
+              },
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "network_accepted",
+          "evidence": "The network accepted the inner transaction envelope's authorization thresholds. This is distinct from Soroban address credentials."
+        },
+        "calls": {
+          "mode": "tree",
+          "nodes": [
+            {
+              "id": "call-0",
+              "order": 0,
+              "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "function": "run",
+              "parentId": null,
+              "children": [
+                "call-1"
+              ],
+              "arguments": [],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAPAAAAA3J1bgAAAAAQAAAAAQAAAAA=",
+              "successful": true,
+              "returned": true
+            },
+            {
+              "id": "call-1",
+              "order": 1,
+              "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "function": "nested",
+              "parentId": "call-0",
+              "children": [],
+              "arguments": [
+                {
+                  "entries": [
+                    [
+                      {
+                        "encoding": "base64",
+                        "value": "AQI="
+                      },
+                      "9007199254740993"
+                    ]
+                  ]
+                }
+              ],
+              "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+              "xdr": "AAAAAQAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAACAAAAAAAAAAMAAAAPAAAAB2ZuX2NhbGwAAAAADQAAACAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAA8AAAAGbmVzdGVkAAAAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAEAAAANAAAAAgECAAAAAAAKAAAAAAAAAAAAIAAAAAAAAQ==",
+              "successful": true,
+              "returned": true
+            }
+          ],
+          "unavailableReason": null
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": {
+                  "vec": [
+                    {
+                      "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                    }
+                  ]
+                }
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": {
+                "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                "nonce": "43",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0303030303030303030303030303030303030303030303030303030303030303"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": {
+                    "vec": []
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_call"
+                    },
+                    {
+                      "bytes": "0404040404040404040404040404040404040404040404040404040404040404"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": {
+                    "vec": [
+                      {
+                        "map": [
+                          {
+                            "key": {
+                              "bytes": "0102"
+                            },
+                            "val": {
+                              "i128": "9007199254740993"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "nested"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          },
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "fn_return"
+                    },
+                    {
+                      "symbol": "run"
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": {
+                                "vec": [
+                                  {
+                                    "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                              "nonce": "43",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAACAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA==",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recordedStatus": "SUCCESS",
+        "latestLedger": 200,
+        "resultXdr": "AAAAAAAAAGQAAAAAAAAAAAAAAAA=",
+        "result": {
+          "fee_charged": "100",
+          "result": {
+            "tx_success": []
+          },
+          "ext": "v0"
+        }
+      }
+    },
+    {
+      "network": "mainnet",
+      "kind": "debug",
+      "scenario": "history_failed",
+      "input": {
+        "network": "mainnet",
+        "kind": "hash",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "equal": true,
+      "sha256": "f786787fb012b34cb0d3a1abb5672c6870b4969e51de1c21703fe1d821aaa85c",
+      "expected": {
+        "network": "mainnet",
+        "origin": "history",
+        "observedLedger": 99,
+        "outcome": "failed",
+        "error": "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+        "explanation": "A resource limit was reached. Inspect the execution path and reduce work or adjust the transaction budget before retrying.",
+        "diagnostic": {
+          "category": "budget",
+          "rawCode": "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+          "explanation": "A resource limit was reached.",
+          "action": "Inspect the execution path and reduce work or adjust the transaction budget before retrying.",
+          "evidence": [
+            "{\"fee_charged\":\"100\",\"result\":{\"tx_failed\":[]},\"ext\":\"v0\"}",
+            "{\"code\":{\"budget\":\"exceeded_limit\"},\"data\":null}"
+          ]
+        },
+        "authMode": null,
+        "authorizations": {
+          "entries": [
+            {
+              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+              "credential": "sorobanCredentialsAddress",
+              "status": "unavailable",
+              "validationScope": "unverified",
+              "evidence": "No individual credential validation is established by this report.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            },
+            {
+              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+              "credential": "sorobanCredentialsAddress",
+              "status": "unavailable",
+              "validationScope": "unverified",
+              "evidence": "No individual credential validation is established by this report.",
+              "signatureExpirationLedger": 110,
+              "validationEvidence": null,
+              "invocation": {
+                "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                "function": "run",
+                "arguments": [
+                  "9"
+                ],
+                "xdr": "AAAAAAAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAAANydW4AAAAAAQAAAAoAAAAAAAAAAAAAAAAAAAAJAAAAAQAAAAAAAAABBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAGbmVzdGVkAAAAAAAAAAAAAA==",
+                "children": [
+                  {
+                    "contract": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                    "function": "nested",
+                    "arguments": [],
+                    "xdr": "AAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA",
+                    "children": []
+                  }
+                ]
+              },
+              "xdr": "AAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAA"
+            }
+          ],
+          "unavailableReason": null
+        },
+        "envelopeSignatures": {
+          "count": 0,
+          "validation": "unavailable",
+          "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+        },
+        "calls": {
+          "mode": "unavailable",
+          "nodes": [],
+          "unavailableReason": "The provider returned no decodable fn_call diagnostics. Authorization trees are not execution traces."
+        },
+        "footprint": {
+          "readOnly": [
+            {
+              "xdr": "AAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF",
+              "decoded": {
+                "contract_code": {
+                  "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                }
+              },
+              "serializedBytes": 36
+            }
+          ],
+          "readWrite": [
+            {
+              "xdr": "AAAABgAAAAEDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAAABQAAAAB",
+              "decoded": {
+                "contract_data": {
+                  "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "key": "ledger_key_contract_instance",
+                  "durability": "persistent"
+                }
+              },
+              "serializedBytes": 48
+            }
+          ],
+          "count": 2,
+          "serializedBytes": 84,
+          "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+          "source": "soroban_transaction_data",
+          "unavailableReason": null
+        },
+        "resources": {
+          "cpu": {
+            "value": 200000,
+            "unit": "instructions",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "cpuConsumed": {
+            "value": null,
+            "unit": "instructions",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured CPU consumption."
+          },
+          "ram": {
+            "value": null,
+            "unit": "bytes",
+            "meaning": "consumed",
+            "source": "unavailable",
+            "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+          },
+          "diskRead": {
+            "value": 80,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "write": {
+            "value": 100,
+            "unit": "bytes",
+            "meaning": "budget",
+            "source": "soroban_transaction_data",
+            "unavailableReason": null
+          },
+          "fees": {
+            "inclusion": {
+              "value": "100",
+              "unit": "stroops",
+              "meaning": "budget",
+              "source": "envelope_declared_fee",
+              "unavailableReason": null
+            },
+            "resource": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "No resource-fee estimate was returned."
+            },
+            "total": {
+              "value": null,
+              "unit": "stroops",
+              "meaning": "estimate",
+              "source": "unavailable",
+              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+            }
+          }
+        },
+        "authorization": [
+          {
+            "credentials": {
+              "address": {
+                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "nonce": "42",
+                "signature_expiration_ledger": 110,
+                "signature": {
+                  "vec": [
+                    {
+                      "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                    }
+                  ]
+                }
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          },
+          {
+            "credentials": {
+              "address": {
+                "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                "nonce": "43",
+                "signature_expiration_ledger": 110,
+                "signature": "void"
+              }
+            },
+            "root_invocation": {
+              "function": {
+                "contract_fn": {
+                  "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                  "function_name": "run",
+                  "args": [
+                    {
+                      "i128": "9"
+                    }
+                  ]
+                }
+              },
+              "sub_invocations": [
+                {
+                  "function": {
+                    "contract_fn": {
+                      "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                      "function_name": "nested",
+                      "args": []
+                    }
+                  },
+                  "sub_invocations": []
+                }
+              ]
+            }
+          }
+        ],
+        "diagnosticEvents": [
+          {
+            "in_successful_contract_call": true,
+            "event": {
+              "ext": "v0",
+              "contract_id": null,
+              "type": "diagnostic",
+              "body": {
+                "v0": {
+                  "topics": [
+                    {
+                      "symbol": "error"
+                    },
+                    {
+                      "error": {
+                        "budget": "exceeded_limit"
+                      }
+                    }
+                  ],
+                  "data": "void"
+                }
+              }
+            }
+          }
+        ],
+        "transactionData": {
+          "ext": "v0",
+          "resources": {
+            "footprint": {
+              "read_only": [
+                {
+                  "contract_code": {
+                    "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                  }
+                }
+              ],
+              "read_write": [
+                {
+                  "contract_data": {
+                    "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                    "key": "ledger_key_contract_instance",
+                    "durability": "persistent"
+                  }
+                }
+              ]
+            },
+            "instructions": 200000,
+            "disk_read_bytes": 80,
+            "write_bytes": 100
+          },
+          "resource_fee": "1000"
+        },
+        "minResourceFee": null,
+        "envelope": {
+          "tx": {
+            "tx": {
+              "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+              "fee": 1100,
+              "seq_num": "1",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "0"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "invoke_host_function": {
+                      "host_function": {
+                        "invoke_contract": {
+                          "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                          "function_name": "run",
+                          "args": []
+                        }
+                      },
+                      "auth": [
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                              "nonce": "42",
+                              "signature_expiration_ledger": 110,
+                              "signature": {
+                                "vec": [
+                                  {
+                                    "bytes": "07070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "credentials": {
+                            "address": {
+                              "address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                              "nonce": "43",
+                              "signature_expiration_ledger": 110,
+                              "signature": "void"
+                            }
+                          },
+                          "root_invocation": {
+                            "function": {
+                              "contract_fn": {
+                                "contract_address": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                                "function_name": "run",
+                                "args": [
+                                  {
+                                    "i128": "9"
+                                  }
+                                ]
+                              }
+                            },
+                            "sub_invocations": [
+                              {
+                                "function": {
+                                  "contract_fn": {
+                                    "contract_address": "CACAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAINCW",
+                                    "function_name": "nested",
+                                    "args": []
+                                  }
+                                },
+                                "sub_invocations": []
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "ext": {
+                "v1": {
+                  "ext": "v0",
+                  "resources": {
+                    "footprint": {
+                      "read_only": [
+                        {
+                          "contract_code": {
+                            "hash": "0505050505050505050505050505050505050505050505050505050505050505"
+                          }
+                        }
+                      ],
+                      "read_write": [
+                        {
+                          "contract_data": {
+                            "contract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+                            "key": "ledger_key_contract_instance",
+                            "durability": "persistent"
+                          }
+                        }
+                      ]
+                    },
+                    "instructions": 200000,
+                    "disk_read_bytes": 80,
+                    "write_bytes": 100
+                  },
+                  "resource_fee": "1000"
+                }
+              }
+            },
+            "signatures": []
+          }
+        },
+        "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAABEwAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAADcnVuAAAAAAAAAAACAAAAAQAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAKgAAAG4AAAAQAAAAAQAAAAEAAAANAAAAQAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAArAAAAbgAAAAEAAAAAAAAAAQMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAAAAA3J1bgAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAEEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAZuZXN0ZWQAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAABwUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFAAAAAQAAAAYAAAABAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAAAAUAAAAAQADDUAAAABQAAAAZAAAAAAAAAPoAAAAAA==",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "recordedStatus": "FAILED",
+        "latestLedger": 200,
+        "resultXdr": "AAAAAAAAAGT/////AAAAAAAAAAA=",
+        "result": {
+          "fee_charged": "100",
+          "result": {
+            "tx_failed": []
+          },
+          "ext": "v0"
+        }
+      }
+    }
+  ]
+}

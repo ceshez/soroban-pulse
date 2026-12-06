@@ -19,6 +19,14 @@ Para crear o revisar el plan usa [`pulse-plan`](.agents/skills/pulse-plan/SKILL.
 | Herramientas de IDE y transporte | [MCP Server](specs/mcp-server.md) |
 | Indexación, vigilancia y alcance posterior | [Roadmap](specs/future-roadmap.md) |
 
+## Pruebas que realiza el usuario
+
+El usuario realiza manualmente el login, la activación de cuentas, la firma y las pruebas que consuman recursos o puedan gastar fondos (incluidos envíos en Testnet/Mainnet). El agente puede preparar código, configuración, fixtures y comprobaciones locales sin firma ni envío. Cuando una prueba manual sea necesaria, descríbela en el mensaje al usuario con la página y red, pasos exactos, coste/pagador si aplica, resultado esperado y evidencia que debe compartir sin credenciales, seed phrases ni códigos de acceso. Mantén el ticket o puerta pendiente/bloqueado hasta recibir evidencia del resultado; no infieras éxito por abrir un modal o por una simulación.
+
+Para OAuth Cavos, verifica que el `redirect_uri` completo que envía el SDK esté registrado en la app y el entorno Cavos correctos. El origen solo (`http://localhost:3000`) puede no bastar si el SDK envía una ruta como `http://localhost:3000/mcp`. Si Cavos responde `redirect_uri is not registered for this app`, informa la URL exacta que debe añadirse y pide al usuario que repita el login; no marques `G2` como superada.
+
+Consulta [la referencia Cavos](docs/references/cavos.md) antes de diagnosticar futuros errores de autenticación, vault, firma o relayer. Contrasta sus notas con la [documentación completa vigente](https://docs.cavos.xyz/llms-full.txt) y la versión fijada de `@cavos/kit`; no infieras soporte de renovación TTL por una descripción general de Soroban.
+
 <!-- codebase-memory-mcp:start -->
 ## Descubrimiento de código
 

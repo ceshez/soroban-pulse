@@ -15,11 +15,17 @@ import type {
   DebugReport,
 } from "@pulse/core";
 import { useNetwork } from "../workspace";
+import PillSelect from "../pill-select";
 import { debugExamples } from "./examples";
 import styles from "./debugger.module.css";
 
 const short = (value: string | null) =>
   value ? `${value.slice(0, 6)}…${value.slice(-5)}` : "Unavailable";
+const authModeOptions: Array<{ value: DebugAuthMode; label: string }> = [
+  { value: "enforce", label: "Enforce · verify required auth" },
+  { value: "record", label: "Record · discover auth, no verification" },
+  { value: "record_allow_nonroot", label: "Record non-root · no verification" },
+];
 const originLabel = (report: DebugReport) =>
   report.origin === "history" ? "Recorded transaction" : "Current simulation";
 function xlm(value: DebugMetric["value"]) {
@@ -608,21 +614,16 @@ export default function Page() {
             )}
           </div>
           <div className={styles.controls}>
-            <label className={styles.mode}>
-              Simulation authorization
-              <select
+            <div className={styles.mode}>
+              <span>Simulation authorization</span>
+              <PillSelect
                 value={authMode}
-                onChange={(e) => changeMode(e.target.value as DebugAuthMode)}
-              >
-                <option value="enforce">Enforce · verify required auth</option>
-                <option value="record">
-                  Record · discover auth, no verification
-                </option>
-                <option value="record_allow_nonroot">
-                  Record non-root · no verification
-                </option>
-              </select>
-            </label>
+                options={authModeOptions}
+                label="Simulation authorization"
+                onChange={changeMode}
+                className="auth-picker"
+              />
+            </div>
             <button
               className="primary"
               disabled={busy || !values[input].trim()}
