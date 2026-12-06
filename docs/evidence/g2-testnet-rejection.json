@@ -1,0 +1,77 @@
+{
+  "reportedError": "HTTP 400 Transaction not eligible for sponsorship",
+  "checkedAtUtc": "2026-12-06T15:47:49.2955336Z",
+  "account": {
+    "account_id": "GDUEBMWTEKPSDO4QQMEQYH47JO6N332GWVJ6FSBJLNFLKIWBVKESLQUM",
+    "sequence": "26203672782307328",
+    "last_modified_ledger": 6101018,
+    "balances": [
+      {
+        "balance": "0.0000000",
+        "buying_liabilities": "0.0000000",
+        "selling_liabilities": "0.0000000",
+        "asset_type": "native"
+      }
+    ],
+    "num_sponsored": 3
+  },
+  "ttl": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "entries": [
+        {
+          "key": "AAAABgAAAAHqT9uzcPetiZadI+iuh3NgOeQEFQb3s9LOpiKpz3xhHgAAABQAAAAB",
+          "xdr": "AAAABgAAAAAAAAAB6k/bs3D3rYmWnSPorodzYDnkBBUG97PSzqYiqc98YR4AAAAUAAAAAQAAABMAAAABAAAAAQAAAAMAAAAPAAAACE1FVEFEQVRBAAAAEQAAAAEAAAADAAAADwAAAAdkZWNpbWFsAAAAAAMAAAAHAAAADwAAAARuYW1lAAAADgAAAEJQVUxTRURFTU86R0FUSFdPS01VSERSQU0yQjVLR09BRjY2NkNSNVhZQ0YzTEdWR1hRTFJIT0hTTjRVM1NWRE5QQUgAAAAAAA8AAAAGc3ltYm9sAAAAAAAOAAAACVBVTFNFREVNTwAAAAAAABAAAAABAAAAAQAAAA8AAAAFQWRtaW4AAAAAAAASAAAAAAAAAAAmezlMoccQM0HqjOAX3vCj2+BF2s1TXguJ3Hk3lNyqNgAAABAAAAABAAAAAQAAAA8AAAAJQXNzZXRJbmZvAAAAAAAAEAAAAAEAAAACAAAADwAAAApBbHBoYU51bTEyAAAAAAARAAAAAQAAAAIAAAAPAAAACmFzc2V0X2NvZGUAAAAAAA4AAAAMUFVMU0VERU1PAAAAAAAADwAAAAZpc3N1ZXIAAAAAAA0AAAAgJns5TKHHEDNB6ozgF97wo9vgRdrNU14Lidx5N5TcqjY=",
+          "lastModifiedLedgerSeq": 6081603,
+          "liveUntilLedgerSeq": 6202562,
+          "extXdr": "AAAAAA=="
+        }
+      ],
+      "latestLedger": 6109683
+    }
+  },
+  "transactions": [
+    {
+      "hash": "7c7094e00751cb35f5e590fc4c277e3e8a0216b9bab556d9e9b88f2f4fe52aa9",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "latestLedger": 6109683,
+          "latestLedgerCloseTime": "1796572063",
+          "oldestLedger": 5988724,
+          "oldestLedgerCloseTime": "1795967265",
+          "status": "NOT_FOUND",
+          "txHash": "7c7094e00751cb35f5e590fc4c277e3e8a0216b9bab556d9e9b88f2f4fe52aa9",
+          "applicationOrder": 0,
+          "feeBump": false,
+          "events": {},
+          "ledger": 0,
+          "createdAt": "0"
+        }
+      }
+    },
+    {
+      "hash": "e5762ae77cc34ae73cb33fb933c0846836db3609aa3897e12b87befc339661b3",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "latestLedger": 6109683,
+          "latestLedgerCloseTime": "1796572063",
+          "oldestLedger": 5988724,
+          "oldestLedgerCloseTime": "1795967265",
+          "status": "NOT_FOUND",
+          "txHash": "e5762ae77cc34ae73cb33fb933c0846836db3609aa3897e12b87befc339661b3",
+          "applicationOrder": 0,
+          "feeBump": false,
+          "events": {},
+          "ledger": 0,
+          "createdAt": "0"
+        }
+      }
+    }
+  ],
+  "network": "testnet"
+}

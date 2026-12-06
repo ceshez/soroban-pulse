@@ -1,0 +1,29 @@
+{
+  "network": "testnet",
+  "source": "GDUEBMWTEKPSDO4QQMEQYH47JO6N332GWVJ6FSBJLNFLKIWBVKESLQUM",
+  "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
+  "extendTo": 518400,
+  "observedLedger": 6101094,
+  "liveUntilBefore": 6202562,
+  "footprintKey": "AAAABgAAAAHqT9uzcPetiZadI+iuh3NgOeQEFQb3s9LOpiKpz3xhHgAAABQAAAAB",
+  "simulationLedger": 6101094,
+  "resourceFeeStroops": "423356",
+  "feeStroops": "423456",
+  "unsignedXdr": "AAAAAgAAAADoQLLTIp8hu5CDCQwfn0u83e9GtVPiyClbSrUiwaqJJQAGdiAAXRgaAAAAAQAAAAEAAAAAAAAAAAAAAABrFOLqAAAAAAAAAAEAAAAAAAAAGQAAAAAAB+kAAAAAAQAAAAAAAAABAAAABgAAAAHqT9uzcPetiZadI+iuh3NgOeQEFQb3s9LOpiKpz3xhHgAAABQAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAABnW8AAAAAA==",
+  "transactionHash": "e5762ae77cc34ae73cb33fb933c0846836db3609aa3897e12b87befc339661b3",
+  "expiresAt": 1796530922,
+  "account": {
+    "balance": "0.0000000",
+    "numSponsored": 3,
+    "lastModifiedLedger": 6101018,
+    "signers": [
+      {
+        "key": "GDUEBMWTEKPSDO4QQMEQYH47JO6N332GWVJ6FSBJLNFLKIWBVKESLQUM",
+        "weight": 1
+      }
+    ],
+    "threshold": 0
+  },
+  "authModeIncluded": false,
+  "submitted": false
+}
