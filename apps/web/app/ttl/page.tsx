@@ -266,8 +266,9 @@ function Ttl({ network }: { network: PulseNetwork }) {
                 : "Time estimates use observed ledger-close cadence."}
           </p>
           <div className="notice">
-            TTL extension is awaiting the verified quote and submission backend.
-            No transaction is signed from this view.
+            <strong>TTL extension is not available yet.</strong>
+            Estimates are based on observed ledger-close cadence. No transaction
+            is signed or submitted from this view.
           </div>
         </>
       ) : (

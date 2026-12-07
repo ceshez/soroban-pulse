@@ -4,7 +4,9 @@
 
 Un desarrollador consulta TTL en Testnet o Mainnet, renueva en Testnet/Mainnet y depura XDR o hashes desde una web pública y desde su IDE con el mismo diagnóstico. Fase 1 / M1 exige TTL, Debugger, MCP y Cavos gasless/Kit. Fase 2 post-hackathon agrupa Event Explorer (M2) y Watchlist & Alerts (M3), con vigilancia TTL/fallos y Webhook/Telegram/Discord. Los números de etapa siguientes son el orden de ejecución, no fases de producto.
 
-**Estado documentado, 2026-12-04.** `G0`, `G1`, `M1-01`, `UI-02` y `UI-01` cerrados con evidencia en [state.md](../state.md). El dashboard ya abre en `/`, conserva la estética Pulse y conecta lectura TTL, conversión XDR y simulación RPC. `M1-02` necesita el ejemplo vivo en riesgo. Renovación, login/firma verificados, informes completos y herramientas MCP siguen pendientes. Objetivo M1: 2026-12-08 según [milestones](../milestones.md).
+**Estado documentado, 2026-12-06.** La lectura TTL, el Debugger web/backend, las dos herramientas MCP locales, los contratos de Fase 2 y la navegación Soon están cerrados con evidencia en [state.md](../state.md). Existe URL pública y endpoint MCP remoto; `M1-18` sigue en curso por aceptación en clientes reales. `G2` está bloqueada por rechazo del patrocinio Cavos para TTL; una renovación pagada Varial en Testnet fue confirmada, sin acreditar gasless. `G9` espera la paridad fija desde Cursor y Claude Desktop. La renovación integrada, `G8` y `G3` siguen pendientes. Objetivo M1: 2026-12-08 según [milestones](../milestones.md).
+
+**Revisión Cavos, 2026-12-07.** Dashboard, documentación vigente y SDK 0.7.0 contrastados: callbacks correctos, Testnet gratuito y rechazo `400 not_eligible` identificado por request ID. Saldo gas Stellar 0 XLM afecta la preparación de Mainnet, pero no explica el rechazo Testnet. No se observó un ajuste TTL en el dashboard; siguiente paso: respuesta del proveedor a [la consulta técnica](evidence/g2-cavos-support-request.md). [Evidencia](evidence/g2-cavos-dashboard-review.md). Las dependencias anteriores permanecen vigentes.
 
 ## Estructura y contratos pequeños
 

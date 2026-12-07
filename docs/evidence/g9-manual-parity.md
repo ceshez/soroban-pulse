@@ -4,6 +4,8 @@ Servidor adicional **soroban-pulse-g9-fixture**: datos sintéticos fijos, sin RP
 
 Preparación: `node scripts/setup-g9-clients.mjs` agrega la entrada por separado a `.cursor/mcp.json` y `%APPDATA%/Claude/claude_desktop_config.json`, preservando otras entradas y creando backup local. Después de verificar, `node scripts/setup-g9-clients.mjs --remove` elimina solo esa entrada; no restaura backups sobre cambios ajenos.
 
+La entrada está configurada **solo en Cursor y Claude Desktop**. El catálogo MCP de este chat de Codex es independiente; pegar el prompt aquí puede devolver «namespace no conectado» aunque los JSON de esos dos clientes sean correctos. En Cursor, abrir el proyecto `puravida hackathon`, recargar sus servidores MCP y comprobar que el fixture figure como Connected. En Claude Desktop, cerrar y abrir la aplicación para recargar `claude_desktop_config.json` y verificar que el fixture aparezca antes de enviar el prompt. No usar un script de Node ni el servidor remoto para acreditar esta aceptación de clientes.
+
 ## Intervención del usuario
 
 1. Recargar los servidores MCP en Cursor. Cerrar y abrir Claude Desktop para recargar su configuración.
@@ -21,7 +23,7 @@ Usa exclusivamente el servidor MCP soroban-pulse-g9-fixture. Es un fixture local
 4. debug_soroban_xdr {"network":"mainnet","kind":"hash","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
 ```
 
-Esperado TTL: observedLedger1000, instancia121961/Healthy; WASM observado1003, TTL18283/Critical; cadencia5segundos. Debug: source history, observedLedger99, success. Comparar el objeto completo con casos ttl/disparate y debug/history_success de [g9-parity.json](g9-parity.json); sus sha256 corresponden a JSON.stringify(expected). El resultado no acredita actividad real en esos ledgers.
+Esperado TTL: observedLedger1000, instancia121961/Healthy; WASM observado1003, TTL18283/Critical; cadencia5segundos. Debug: `origin=history`, observedLedger99, success. Comparar el objeto completo con casos ttl/disparate y debug/history_success de [g9-parity.json](g9-parity.json); sus sha256 corresponden a JSON.stringify(expected). El resultado no acredita actividad real en esos ledgers.
 
 ## Verificación automática completada
 

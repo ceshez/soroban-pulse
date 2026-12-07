@@ -78,3 +78,7 @@ oficial y Claude web.
 Nota de entorno: el comando `npm` global falló antes de ejecutar porque apunta a
 `C:\Users\carlo\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js`, que no
 existe. La verificación se hizo con TypeScript, Node y las dependencias locales.
+
+## Prueba adicional aportada por el usuario · 2026-12-06
+
+El usuario aportó [la salida completa](m1-18-remote-sdk-result.json) de un script Node que abrió `StreamableHTTPClientTransport` contra la URL pública y llamó ambas herramientas. `check_contract_ttl` devolvió `isError` ausente, Testnet ledger 6119326, instancia/WASM Healthy; `debug_soroban_xdr` devolvió `isError` ausente, `origin=history`, ledger 6081603 y hash `db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe`. Esta evidencia fortalece el transporte remoto y la ejecución de las dos herramientas por cliente SDK. El script se ejecutó fuera de los catálogos de herramientas de Cursor y Claude Desktop; M1-18 sigue en curso hasta comprobar ambas allí.

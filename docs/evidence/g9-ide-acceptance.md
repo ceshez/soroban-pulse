@@ -6,6 +6,8 @@
 
 Se instaló **soroban-pulse-g9-fixture** como entrada independiente en Cursor y Claude Desktop, conservando soroban-pulse y pencil; backups locales sin publicar. El servidor no tiene RPC externo. G9 sigue en curso hasta observar igualdad exacta de los resultados fijos desde ambos clientes reales. [Pasos y prompt manual](g9-manual-parity.md). El usuario ejecuta las interacciones que consumen cuota del asistente. Tras verificar, quitar únicamente la entrada de fixture con `node scripts/setup-g9-clients.mjs --remove`.
 
+**Intento 2026-12-06:** una sesión cuyo catálogo solo exponía `project-0-puravida hackathon-soroban-pulse` y `project-0-puravida hackathon-soroban-pulse-remote` informó que no tenía `soroban-pulse-g9-fixture`; correctamente no ejecutó las cuatro llamadas. Los JSON de `.cursor/mcp.json` y `%APPDATA%/Claude/claude_desktop_config.json` sí contienen el fixture con ejecutable y script existentes. El catálogo de Codex y los de Cursor/Claude Desktop son independientes. Un cliente SDK oficial inició directamente el proceso fixture, listó las dos herramientas y ejecutó TTL Testnet (ledger fijo 1000) y Debug hash Testnet (`origin=history`, ledger fijo 99), sin `isError`. Falta la ejecución dentro de Cursor y Claude Desktop; no atribuirla a ese intento. El reintento de `node scripts/verify-g9-parity.mjs` en esta sesión falló en la resolución de esbuild (`Cannot read directory "..": Access is denied`) antes de ejecutar casos; la evidencia 16/16 previa no se sustituyó.
+
 ## Preparación observada
 
 - `M1-09` y `M1-10` figuran hechos y el servidor compilado existe en `apps/mcp-server/dist/index.js`. Las 37 pruebas MCP y los probes de protocolo constan en sus evidencias; no sustituyen G9.

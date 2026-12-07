@@ -6,6 +6,14 @@ Copia íntegra descargada el 2026-12-05: [cavos-llms-full.txt](cavos-llms-full.t
 
 Consultada en navegador el 2026-12-05. Este archivo es un índice de las decisiones útiles para el proyecto; ante cambios del proveedor, releer la fuente vigente y comprobar la versión fijada de `@cavos/kit`.
 
+## Verificación vigente · 2026-12-07
+
+- Fuente oficial descargada de nuevo; SHA-256 idéntico a la copia del 2026-12-05. SDK instalado y fijado: `@cavos/kit` 0.7.0.
+- Dashboard revisado: callbacks completos y orígenes correctos para localhost y Vercel; el incidente OAuth de abajo es histórico. Activity confirma `relay.rejected / not_eligible`, request `req_1796529284808_hth14` en Testnet.
+- Gas Stellar disponible: 0 XLM. La documentación distingue Testnet gratuito de Mainnet prepago: no recomendar un depósito como solución al rechazo Testnet `400`; falta de gas Mainnet produce `402 insufficient_gas`.
+- Programs configura Solana y Approvals controla firma del vault (Ask the user), sin opción TTL observada. Los tipos del SDK describen `soroban` como invocación y no declaran una modalidad TTL. Pedir a Cavos soporte/política exactos antes de reintentar.
+- [Revisión y pasos](../evidence/g2-cavos-dashboard-review.md), [consulta lista para remitir](../evidence/g2-cavos-support-request.md). G2 sigue bloqueada.
+
 ## OAuth Google y Apple
 
 - `redirect_uri is not registered for this app` es un rechazo de la lista de retorno de la app Cavos. Revisar **Dashboard → App → Settings → Callback URLs**, no solo los orígenes del vault. La URL enviada debe coincidir exactamente en esquema, host, puerto y ruta; no usar comodines. Una lista vacía rechaza OAuth.
