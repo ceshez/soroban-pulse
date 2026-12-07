@@ -55,6 +55,8 @@ class RpcConfigurationError extends Error {}
 type McpRpc = PulseRpc &
   Pick<rpc.Server, "simulateTransaction" | "getTransaction">;
 
+export type { McpRpc };
+
 export function createRpcForNetwork(network: PulseNetwork): rpc.Server {
   const endpoint =
     network === "testnet"

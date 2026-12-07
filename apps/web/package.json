@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build -w @pulse/core && npm run build -w @pulse/mcp-server && next build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@cavos/kit": "0.7.0",
     "@creit.tech/stellar-wallets-kit": "2.8.0",
     "@pulse/core": "0.1.0",

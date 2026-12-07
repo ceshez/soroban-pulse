@@ -54,9 +54,9 @@ El core debe tener pocos módulos profundos: `ttl` concentra lectura, cotizació
 
 **Cómo sirve al objetivo principal:** el IDE obtiene el mismo diagnóstico serializable por un proceso local.
 
-- **Tickets:** `M1-09` para `check_contract_ttl` y `M1-10` para `debug_soroban_xdr`, uno por capacidad. Cada herramienta valida entrada, usa el core, devuelve `structuredContent` y resumen inglés en `content`. M1-09/10 verifican negociación/listado/ejecución con el cliente MCP oficial; G9 verifica las mismas herramientas en Claude Desktop y Cursor reales después de implementarlas y bloquea G3. Separar esta aceptación externa no reduce el alcance de la PoC.
+- **Tickets:** `M1-09` para `check_contract_ttl` y `M1-10` para `debug_soroban_xdr`, uno por capacidad. `M1-18` añade el transporte remoto Streamable HTTP y la documentación de conexión por URL, manteniendo `stdio` para instalaciones locales. Cada herramienta valida entrada, usa el core, devuelve `structuredContent` y resumen inglés en `content`. M1-09/10/18 verifican negociación/listado/ejecución con el cliente MCP oficial; G9 verifica las mismas herramientas en Claude Desktop y Cursor reales después de implementarlas y bloquea G3. Separar esta aceptación externa no reduce el alcance de la PoC.
 - **Referencias:** [MCP · herramientas y arranque](../specs/mcp-server.md), [arquitectura](../specs/architecture.md#poc--m1), [SDK MCP TypeScript](https://ts.sdk.modelcontextprotocol.io/v2/).
-- **Verificación:** Claude Desktop y Cursor inician proceso `stdio`, listan/ejecutan ambas herramientas en Testnet/Mainnet; instrucciones/versiones/configuración reproducibles por cliente, stdout solo protocolo, paridad con backend en fixture y errores distinguibles.
+- **Verificación:** Claude Desktop y Cursor pueden iniciar proceso `stdio` o conectarse al endpoint remoto Streamable HTTP, listar/ejecutar ambas herramientas en Testnet/Mainnet; instrucciones/versiones/configuración reproducibles por cliente, stdout solo protocolo en local, health/Bearer/CORS en remoto, paridad con backend en fixture y errores distinguibles.
 - **Guardas:** no herramienta de firma en M1, no secretos en respuestas, no perder el objeto estructurado. Después, M1-17 actualiza el frontend /mcp con configuración de ambas redes, instrucciones por cliente y copia comprobable, sin mezclar UI en M1-09/10.
 
 ## Etapa 5 · Aceptar M1
@@ -93,4 +93,4 @@ Contrastar cada ticket con las specs y versiones de API fijadas, buscar parámet
 
 ## Fuera de estos hitos
 
-Restauración y claves `Persistent`, renovación automática, CLI/Localnet, MCP remoto y construcción XDR mediante MCP permanecen en [capacidades posteriores](../specs/future-roadmap.md#capacidades-posteriores).
+Restauración y claves `Persistent`, renovación automática, CLI/Localnet y construcción XDR mediante MCP permanecen en [capacidades posteriores](../specs/future-roadmap.md#capacidades-posteriores).

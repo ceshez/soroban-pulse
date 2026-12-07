@@ -1,10 +1,50 @@
 # Soroban Pulse MCP
 
-Local read-only MCP server over standard input/output. Exposes `check_contract_ttl` and `debug_soroban_xdr`, using the same core implementations and JSON results as the web backend. It does not sign transactions or start login flows.
+Read-only MCP server for Soroban Pulse. It exposes `check_contract_ttl` and
+`debug_soroban_xdr`, using the same core implementations and JSON results as
+the web debugger. It never signs transactions, starts login flows or submits
+transactions.
 
-## Build and run
+There are two connection modes:
+
+- **Remote Streamable HTTP:** a client connects to `https://your-host/mcp` and
+  does not download this repository.
+- **Local stdio:** a private/offline client launches the built Node process.
+
+## Run the remote endpoint
+
+The deployed web app also serves the same tools at
+`https://soroban-pulse.vercel.app/api/mcp` (health:
+`https://soroban-pulse.vercel.app/api/mcp/health`). Open `/mcp` in a browser
+for connection instructions. A direct browser GET to `/api/mcp` redirects there;
+MCP clients should use the endpoint URL itself.
 
 From the repository root with Node and npm installed:
+
+```powershell
+npm install
+npm run build -w @pulse/core
+npm run build -w @pulse/mcp-server
+$env:STELLAR_TESTNET_RPC_URL = 'https://soroban-testnet.stellar.org'
+$env:STELLAR_MAINNET_RPC_URL = 'https://stellar.api.onfinality.io/public'
+node apps/mcp-server/dist/index.js
+```
+
+The remote server is started separately:
+
+```powershell
+node apps/mcp-server/dist/remote-index.js
+```
+
+It listens on `http://0.0.0.0:8787/mcp` by default. Configure `PORT`,
+`MCP_REMOTE_HOST`, `MCP_REMOTE_PATH`, `MCP_CORS_ORIGIN` and, for a protected
+deployment, `MCP_REMOTE_TOKEN`. The health endpoint is `/healthz`. When a token
+is configured, clients must send `Authorization: Bearer <token>`.
+
+Deploy this process behind HTTPS before sharing it publicly. The endpoint is
+stateless and read-only; it does not retain MCP sessions or user credentials.
+
+## Run the local stdio endpoint
 
 ```powershell
 npm install

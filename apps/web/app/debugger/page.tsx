@@ -108,8 +108,15 @@ function Call({
     <li>
       <details>
         <summary>
-          <strong>{node.function}</strong>{" "}
-          <span className={styles.mono}>{short(node.contract)}</span>
+          <span className={styles.callSummary}>
+            <strong>{node.function}</strong>{" "}
+            <span className={styles.mono}>{short(node.contract)}</span>
+            <span
+              className={`${styles.callStatus} ${node.successful ? styles.callSuccess : styles.callFailure}`}
+            >
+              {node.successful ? "OK" : "Failed here"}
+            </span>
+          </span>
         </summary>
         <p className={styles.address}>{node.contract}</p>
         <p>
@@ -326,7 +333,7 @@ function Cards({ report }: { report: DebugReport | null }) {
           empty
         )}
       </Card>
-      <Card title="Observed calls" report={report}>
+      <Card title="Observed calls · Call trace" report={report}>
         {report ? (
           <>
             <p>

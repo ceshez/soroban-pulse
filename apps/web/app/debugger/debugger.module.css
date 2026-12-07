@@ -124,6 +124,29 @@
 .authEntry > summary {
   display: list-item;
 }
+.callSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.callStatus {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.callSuccess {
+  color: #205d3b;
+  background: #f1faf3;
+}
+.callFailure {
+  color: #96272b;
+  background: #fff5f3;
+}
 .status {
   display: inline-flex;
   align-items: center;
