@@ -43,3 +43,9 @@ M1-03/G8 y sus dependientes conservan sus bloqueadores. G9 y M1-18 mantienen sus
 El usuario autorizó expresamente la publicación en `main`. La rama de revisión parte de `origin/main` (`9880002`), que ya incluía la implementación MCP remota; no hay código de producto nuevo de renovación en esta entrega. Se incorporan la revisión Cavos, correcciones documentales previas, evidencia MCP aportada y el aviso pendiente de disponibilidad TTL. Dos PNG preexistentes sin seguimiento se conservan localmente fuera del commit.
 
 Con `C:\Program Files\nodejs\npm.cmd`: `run build`, `run typecheck`, `run lint`, `run format:check` y `test` pasaron el 2026-12-07; 35 pruebas core y 39 MCP, sin fallos. `git diff --check` pasó. Las suites usan RPC controlado y prueban transporte local; no sustituyen las pruebas manuales de clientes ni patrocinio real.
+
+## Publicación comprobada
+
+Commit [f22865c](https://github.com/ceshez/soroban-pulse/commit/f22865c320338714e7696b2e8891fb3ad964107b) publicado en `main` mediante push normal; `git ls-remote origin refs/heads/main` coincidió con el SHA local. Vercel reportó `success` para el [despliegue](https://vercel.com/carlossanchezher10-gmailcoms-projects/soroban-pulse/FwBeyTMjMi4fWK8hmndmsjFMH6Cy).
+
+En `https://soroban-pulse.vercel.app/ttl`, Recorded expiry conservó su etiqueta de grabación y mostró el aviso `TTL extension is not available yet.` El botón Cavos abrió el modal real con Google, Apple y email; se cerró sin login. Esto acredita publicación y apertura del modal, no aceptación de autenticación/firma/patrocinio. Los enlaces locales de los once documentos revisados resolvieron sin archivos ausentes.
