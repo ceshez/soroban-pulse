@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ttlExamples } from "../ttl/ttl-examples";
 import styles from "./mcp.module.css";
 
-const config = JSON.stringify(
+const localConfig = JSON.stringify(
   {
     mcpServers: {
       "soroban-pulse": {
@@ -26,7 +26,7 @@ const examples = [
     name: "Check contract TTL",
     tool: "check_contract_ttl",
     args: { network: "testnet", contractId: ttlExamples.healthyTestnet },
-    note: "Read instance and WASM expiry, with the network, observed ledger and available time estimates.",
+    note: "Read instance and WASM expiry, observed ledger and available time estimates.",
   },
   {
     name: "Simulate an envelope",
@@ -37,7 +37,7 @@ const examples = [
       value: "<paste transaction envelope XDR>",
       authMode: "enforce",
     },
-    note: "Replace the XDR placeholder. Enforce is the default; record and record_allow_nonroot discover authorization without validating signatures.",
+    note: "The report includes diagnosis, call trace, authorization evidence, footprint and resources.",
   },
   {
     name: "Read a recorded transaction",
@@ -47,129 +47,186 @@ const examples = [
       kind: "hash",
       value: "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe",
     },
-    note: "History depends on RPC retention. Omit authMode for hash. To simulate current state, make a separate XDR call with the recovered envelope.",
+    note: "History is read without resimulation. To simulate current state, make a separate XDR call.",
   },
 ] as const;
 
-export default function Page() {
-  const [copyState, setCopyState] = useState<
-    "idle" | "pending" | "success" | "error"
-  >("idle");
+function CopyButton({
+  value,
+  label,
+  onState,
+}: {
+  value: string;
+  label: string;
+  onState: (state: "success" | "error") => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="primary"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          onState("success");
+        } catch {
+          onState("error");
+        }
+      }}
+    >
+      {label}
+    </button>
+  );
+}
 
-  async function copyConfiguration() {
-    setCopyState("pending");
-    try {
-      await navigator.clipboard.writeText(config);
-      setCopyState("success");
-    } catch {
-      setCopyState("error");
-    }
-  }
+export default function Page() {
+  const [remoteUrl, setRemoteUrl] = useState("");
+  useEffect(() => {
+    setRemoteUrl(`${window.location.origin}/api/mcp`);
+  }, []);
+  const remoteConfig = JSON.stringify(
+    { mcpServers: { "soroban-pulse": { url: remoteUrl } } },
+    null,
+    2,
+  );
+  const [copyState, setCopyState] = useState<"idle" | "success" | "error">(
+    "idle",
+  );
+  const [configState, setConfigState] = useState<"idle" | "success" | "error">(
+    "idle",
+  );
 
   return (
     <div className={styles.workspace}>
       <div className="page-heading">
         <div>
           <div className="eyebrow">AI / IDE</div>
-          <h1>MCP Server Setup</h1>
+          <h1>MCP Server</h1>
           <p>
-            Read contract TTL and debug Soroban transactions from your editor.
+            Give your AI coding client the same Soroban diagnostics as the
+            dashboard.
           </p>
         </div>
-        <span className="badge">Local · Read-only</span>
+        <span className="badge">Remote + Local · Read-only</span>
       </div>
       <p className={styles.acceptance}>
-        Both tools are verified with the official MCP protocol client. Real
-        Claude Desktop and Cursor acceptance is still pending (G9).
+        Recommended: connect by URL. No repository clone, build or RPC key is
+        required. Local stdio remains available for offline or private setups.
       </p>
+
       <div className={styles.setup}>
-        <section className="panel" aria-labelledby="mcp-build">
-          <h2 id="mcp-build">1. Build the local server</h2>
-          <p>In your clone, install dependencies and build core and MCP.</p>
-          <pre tabIndex={0} aria-label="Build commands">
-            {
-              "npm install\nnpm run build -w @pulse/core\nnpm run build -w @pulse/mcp-server"
-            }
-          </pre>
-          <h2>2. Configure your client</h2>
-          <dl className={styles.clients}>
-            <div>
-              <dt>Claude Desktop</dt>
-              <dd>
-                Open app Settings → Developer → Edit Config. Add the server
-                entry under mcpServers in claude_desktop_config.json. Save,
-                fully quit and restart the client, then check its connected
-                tools.{" "}
-                <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">
-                  Official setup guide ↗
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>Cursor</dt>
-              <dd>
-                Add the configuration to .cursor/mcp.json in your project, or
-                ~/.cursor/mcp.json for all projects. Reload the MCP connection
-                and check its tool list in MCP settings.{" "}
-                <a href="https://cursor.com/guides/coding-agent-mcp">
-                  Official MCP guide ↗
-                </a>
-              </dd>
-            </div>
-          </dl>
+        <section className="panel" aria-labelledby="mcp-remote">
+          <h2 id="mcp-remote">1. Connect by URL</h2>
           <p>
-            Merge this entry with existing servers. Replace the example path
-            with your clone&apos;s absolute path. If Node is not on the
-            client&apos;s PATH, use its absolute executable path too.
+            Add this remote MCP endpoint in a client that supports Streamable
+            HTTP. The server is read-only and exposes the same two tools as the
+            local integration.
           </p>
-          <p>
-            Both networks are configured. Each call still requires an explicit
-            <code> network</code>. The server reads RPC variables from its
-            process environment, without loading .env.local.
-          </p>
-        </section>
-        <section className="panel" aria-labelledby="mcp-config">
-          <div className={styles.configHeading}>
-            <h2 id="mcp-config">Client configuration</h2>
-            <button
-              type="button"
-              className="primary"
-              disabled={copyState === "pending"}
-              onClick={() => void copyConfiguration()}
-            >
-              {copyState === "pending"
-                ? "Copying…"
-                : copyState === "success"
-                  ? "Copied configuration"
-                  : copyState === "error"
-                    ? "Retry copy"
-                    : "Copy configuration"}
-            </button>
+          <div className={styles.urlRow}>
+            <code>{remoteUrl || "Loading endpoint…"}</code>
+            <CopyButton
+              value={remoteUrl}
+              label={copyState === "success" ? "Copied URL" : "Copy URL"}
+              onState={setCopyState}
+            />
           </div>
-          <pre tabIndex={0} aria-label="MCP client configuration">
-            {config}
-          </pre>
           <p
             role="status"
             className={
               copyState === "error" ? styles.copyError : styles.copyStatus
             }
           >
-            {copyState === "success"
-              ? "Configuration copied. Replace the example path before saving."
-              : copyState === "error"
-                ? "Clipboard access failed. Retry or select and copy the configuration above manually."
-                : "Use the same server entry for Claude Desktop and Cursor."}
+            {copyState === "error"
+              ? "Clipboard access failed. Select the URL and copy it manually."
+              : "Use the URL in the remote MCP/server section of your client."}
+          </p>
+          <dl className={styles.clients}>
+            <div>
+              <dt>Claude Desktop</dt>
+              <dd>
+                Open Settings → Connectors or MCP servers, choose a remote
+                server, and paste the URL. If your version only accepts local
+                servers, use the local option below.
+              </dd>
+            </div>
+            <div>
+              <dt>Cursor</dt>
+              <dd>
+                Open Settings → MCP, add a new remote server, paste the URL and
+                reload the connection. Confirm that both tools appear.
+              </dd>
+            </div>
+          </dl>
+          <p className={styles.note}>
+            A deployment may require a Bearer token. In that case, add the token
+            through the client&apos;s secure headers/authentication field; never
+            put it in a shared URL or prompt.
+          </p>
+        </section>
+
+        <section className="panel" aria-labelledby="mcp-remote-config">
+          <div className={styles.configHeading}>
+            <h2 id="mcp-remote-config">Remote configuration example</h2>
+            <CopyButton
+              value={remoteConfig}
+              label={
+                configState === "success"
+                  ? "Copied configuration"
+                  : "Copy configuration"
+              }
+              onState={setConfigState}
+            />
+          </div>
+          <pre tabIndex={0} aria-label="Remote MCP configuration">
+            {remoteConfig}
+          </pre>
+          <p
+            role="status"
+            className={
+              configState === "error" ? styles.copyError : styles.copyStatus
+            }
+          >
+            {configState === "error"
+              ? "Clipboard access failed. Select and copy the JSON manually."
+              : "Some clients use a visual form instead of this JSON shape; the endpoint is the same."}
+          </p>
+          <p>
+            After connecting, list tools and confirm{" "}
+            <code>check_contract_ttl</code> and <code>debug_soroban_xdr</code>.
+            Every call must include
+            <code> network</code> as <code>testnet</code> or{" "}
+            <code>mainnet</code>.
           </p>
         </section>
       </div>
-      <section className="panel" aria-labelledby="mcp-verify">
-        <h2 id="mcp-verify">3. Verify the two tools</h2>
+
+      <section className="panel" aria-labelledby="mcp-local">
+        <h2 id="mcp-local">2. Optional local mode</h2>
         <p>
-          List tools and confirm <code>check_contract_ttl</code> and{" "}
-          <code>debug_soroban_xdr</code>. Use these JSON arguments in a tool
-          call, selecting Testnet or Mainnet explicitly for each request.
+          Use this when you want the MCP process to run on your own machine. You
+          do not need the entire project in the client, but you do need the
+          built MCP server and its Node runtime.
         </p>
+        <pre tabIndex={0} aria-label="Local MCP build commands">
+          {
+            "npm install\nnpm run build -w @pulse/core\nnpm run build -w @pulse/mcp-server"
+          }
+        </pre>
+        <p>
+          Then configure the client with <code>command: node</code> and the
+          generated MCP server path. The local process reads the two public RPC
+          endpoint variables from its environment and writes protocol messages
+          only to stdout.
+        </p>
+        <details>
+          <summary>Show local configuration example</summary>
+          <pre tabIndex={0} aria-label="Local MCP configuration">
+            {localConfig}
+          </pre>
+        </details>
+      </section>
+
+      <section className="panel" aria-labelledby="mcp-tools">
+        <h2 id="mcp-tools">3. Use the tools in your work</h2>
         <div className={styles.examples}>
           {examples.map((example) => (
             <article key={example.name}>
@@ -183,20 +240,18 @@ export default function Page() {
           ))}
         </div>
         <p>
-          Results preserve the core report, origin and observed ledger. A failed
-          simulation is a valid report; malformed input, unavailable history and
-          RPC failures are separate tool errors. Reads and simulations do not
-          require a wallet, login or transaction submission.
+          Ask your AI client to inspect the result, then open the dashboard when
+          you want the visual report: diagnosis banner, nested call trace,
+          authorization statuses, footprint and resource evidence. A failed
+          simulation is still a valid report; malformed input, missing history
+          and RPC failures remain separate errors.
         </p>
         <div className={styles.links}>
           <Link className="card-link" href="/debugger">
             Open Simulation Debugger ↗
           </Link>
-          <a
-            className="card-link"
-            href="https://github.com/ceshez/soroban-pulse/blob/main/apps/mcp-server/README.md"
-          >
-            Read server setup and troubleshooting ↗
+          <a href="https://modelcontextprotocol.io/docs" className="card-link">
+            MCP protocol documentation ↗
           </a>
         </div>
       </section>

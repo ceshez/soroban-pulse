@@ -25,7 +25,7 @@ M1 incluye únicamente los contratos públicos de Fase 2 en `packages/core` y su
 |---|---|
 | `packages/core` | TypeScript y `@stellar/stellar-sdk`. Cliente RPC inyectable por red, lectura del ledger, construcción de transacciones sin firmar y transformación de XDR a resultados serializables. |
 | `apps/web` | Next.js y Tailwind. La capa de servidor selecciona el RPC según la red y llama al core. El cliente presenta los resultados y conecta Cavos o Stellar Wallets Kit para firmar una renovación. |
-| `apps/mcp-server` | Proceso Node con `@modelcontextprotocol/sdk`, local por `stdio`. Valida la entrada, llama al core y devuelve contenido estructurado y un resumen en inglés. |
+| `apps/mcp-server` | Proceso Node con `@modelcontextprotocol/sdk`, local por `stdio` o remoto por Streamable HTTP. Valida la entrada, llama al core y devuelve contenido estructurado y un resumen en inglés. |
 | IDE | El agente del usuario interpreta los datos recibidos por MCP. Las explicaciones que muestra la web proceden de reglas del core. |
 
 ## Red, identidad y envío

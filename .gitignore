@@ -12,3 +12,4 @@ apps/web/.next/
 apps/web/AGENTS.md
 .playwright-cli/
 output/
+.vercel

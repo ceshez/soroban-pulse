@@ -239,12 +239,10 @@ export default function Workspace({ children }: { children: ReactNode }) {
               </span>
               <span>MCP Server Setup</span>
             </Link>
-            <a
+            <Link
               aria-label="Documentation"
               data-tooltip="Documentation"
-              href="https://github.com/ceshez/soroban-pulse/tree/main/specs"
-              target="_blank"
-              rel="noreferrer"
+              href="/mcp"
             >
               <span className="footer-icon book-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none">
@@ -253,7 +251,7 @@ export default function Workspace({ children }: { children: ReactNode }) {
                 </svg>
               </span>
               <span>Documentation</span>
-            </a>
+            </Link>
             <a
               aria-label="GitHub"
               data-tooltip="GitHub"

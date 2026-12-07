@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "start:remote": "node dist/remote-index.js",
     "test": "npm run build -w @pulse/core && npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {

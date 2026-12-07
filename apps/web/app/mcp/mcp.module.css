@@ -22,6 +22,27 @@
   font-size: 12px;
   margin: 12px 0 20px;
 }
+.urlRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 8px;
+}
+.urlRow code {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border: 1px solid #d2d4d5;
+  border-radius: 999px;
+  background: #f6f7f4;
+  font-size: 12px;
+}
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
 .clients {
   margin: 0 0 16px;
 }
