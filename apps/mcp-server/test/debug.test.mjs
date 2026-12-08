@@ -85,6 +85,10 @@ for (const network of ["testnet", "mainnet"]) {
         await Response.json(core).json(),
       );
       debugReportSchema.parse(result.structuredContent);
+      assert.deepEqual(
+        JSON.parse(result.content[1].text),
+        result.structuredContent,
+      );
       const report = result.structuredContent;
       assert.equal(report.network, network);
       assert.match(

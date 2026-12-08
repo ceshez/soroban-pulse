@@ -15,6 +15,8 @@
 
 ## Protocolo entre sesiones
 
+G9/M1-18 retomadas por Codex/chat actual en `codex/mcp-client-acceptance`, 2026-12-07 14:13 CST, para completar los pendientes independientes de Cavos y publicarlos en GitHub. Se conserva G2 bloqueada. Usuario autorizó expresamente ejecutar las pruebas MCP en ambos clientes. Claude Desktop mostró solo resúmenes; corregido con JSON completo también en content. Control de aplicaciones falló al abrir Cursor. G9/M1-18 siguen abiertos; evidencia en docs/evidence/mcp-client-compatibility.md.
+
 G2 · revisión de configuración completada por Codex/chat actual en `codex/cavos-dashboard-review`, 2026-12-07, por solicitud del usuario de revisar Cavos y publicar en `main`; reserva iniciada 13:42 CST. La puerta conserva estado `bloqueado`; no se toman M1-03/G8 ni sus dependientes. [Hallazgos y siguiente acción](docs/evidence/g2-cavos-dashboard-review.md): callbacks correctos, Testnet gratis, relayer not_eligible y sin opción TTL visible. SDK 0.7.0 y documentación vigente contrastados; consulta al proveedor actualizada. No quedan modificaciones del dashboard preparadas ni transacciones por reenviar.
 
 G9 retomada por Codex/chat actual en `codex/poc-core-capabilities`, 2026-12-06:16/16 comparaciones con respuestas RPC controladas en core, handlers web reales y MCP stdio pasaron. Entrada soroban-pulse-g9-fixture instalada separadamente en Cursor/Claude Desktop con backups. Pendiente intervención manual para ejecutar y cotejar los objetos fijos desde ambos clientes; [instrucciones](docs/evidence/g9-manual-parity.md). No inferir cierre de G9 desde un cliente automatizado.
@@ -200,3 +202,5 @@ Añade una línea por cambio de estado o responsable, con hora `America/Costa_Ri
 
 | 2026-12-07 · revisión Cavos | G2 · diagnóstico y publicación autorizada | bloqueado, revisión completada | Codex · codex/cavos-dashboard-review | Dashboard, fuente oficial vigente y SDK 0.7.0 contrastados; request not_eligible identificado. Testnet gratuito, 0 XLM prepago no explica rechazo 400. Consulta al proveedor actualizada, sin firma/envío. Build/typecheck/lint/formato y 74 pruebas pasan. Usuario autoriza integrar los cambios revisados en main; G2/G9/M1-18 no se cierran. Evidencia: docs/evidence/g2-cavos-dashboard-review.md. |
 | 2026-12-07 · publicación | G2/G3 · evidencia de entrega | bloqueo conservado | Codex · main | f22865c publicado en main; SHA remoto comprobado, Vercel success, aviso TTL y modal Cavos observados en URL pública sin login/firma/envío. 11 documentos sin enlaces locales ausentes. Ver docs/evidence/g2-cavos-dashboard-review.md. |
+
+| 2026-12-07 · MCP | G9/M1-18 | en curso, compatibilidad corregida | Codex · codex/mcp-client-acceptance | Claude Desktop ejecutó fixture pero mostró solo resúmenes; añadido JSON íntegro en content para clientes que no exponen structuredContent. 74 pruebas y paridad automática16/16; fallo de control al abrir Cursor impide cerrar aceptación. Guía de entrega en docs/demo-submission.md. |

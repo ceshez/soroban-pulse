@@ -52,6 +52,13 @@ try {
     },
   });
   assert.equal(debug.isError, undefined);
+  for (const result of [ttl, mainnet, debug]) {
+    assert.deepEqual(
+      JSON.parse(result.content[1].text),
+      result.structuredContent,
+      "Text-only clients must receive the complete structured report",
+    );
+  }
   console.log(
     `MCP OK: ${endpoint}; tools: ${tools.map((tool) => tool.name).join(", ")}`,
   );

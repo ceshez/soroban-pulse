@@ -82,6 +82,7 @@ for (const network of ["testnet", "mainnet"]) {
       // The HTTP adapter returns Response.json(core); verify the same wire representation.
       const backendJson = await Response.json(core).json();
       assert.deepEqual(result.structuredContent, backendJson);
+      assert.deepEqual(JSON.parse(result.content[1].text), backendJson);
       contractTtlResultSchema.parse(result.structuredContent);
       assert.match(
         result.content[0].text,

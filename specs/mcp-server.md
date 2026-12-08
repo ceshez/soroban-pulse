@@ -9,6 +9,11 @@ público que el core en `structuredContent`, más un resumen en inglés en
 `content`. Los logs del proceso van a stderr. Las dos herramientas son de solo
 lectura.
 
+Compatibilidad de clientes: las respuestas exitosas incluyen además un segundo
+bloque de texto con el JSON completo, idéntico a `structuredContent`. Conserva
+el informe para clientes que solo entregan `content` al asistente. El primer
+bloque mantiene el resumen en inglés; los errores conservan su JSON saneado.
+
 Esta integración nativa IA/IDE es una capacidad obligatoria de Fase 1, junto a TTL, Simulation Debugger y acceso Cavos/Kit. Claude Desktop y Cursor deben poder consultar contratos y depurar simulaciones/XDR desde su cliente MCP, sin copiar resultados desde pestañas web. El servidor no inicia login, firma ni patrocinio y no necesita credenciales de IA de Pulse.
 
 | Nombre y descripción pública                                                                   | Entrada requerida                                                                                                                                    | Resultado                                                                                                                                                                                                                                      |

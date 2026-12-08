@@ -56,6 +56,10 @@ test("remote Streamable HTTP negotiates tools and returns the same TTL object as
   assert.equal(result.structuredContent.network, "testnet");
   assert.equal(result.structuredContent.entries.length, 2);
   assert.match(result.content[0].text, /Contract TTL on testnet/);
+  assert.deepEqual(
+    JSON.parse(result.content[1].text),
+    result.structuredContent,
+  );
 });
 
 test("remote endpoint rejects requests without the configured bearer token", async (t) => {

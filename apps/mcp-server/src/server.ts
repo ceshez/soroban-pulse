@@ -155,7 +155,11 @@ export function createPulseMcpServer({
         );
         return {
           structuredContent: { ...result },
-          content: [{ type: "text", text: summarize(result) }],
+          content: [
+            { type: "text", text: summarize(result) },
+            // Some clients expose only content to the model. Preserve the full report.
+            { type: "text", text: JSON.stringify(result) },
+          ],
         };
       } catch (error) {
         return toolFailure(error, network);
@@ -229,6 +233,7 @@ export function createPulseMcpServer({
               type: "text" as const,
               text: `${result.origin === "history" ? "Recorded transaction" : "Current simulation"} on ${network}, ledger ${result.observedLedger}, ${mode}. Outcome: ${result.outcome}. ${result.diagnostic.explanation} ${result.diagnostic.action}`,
             },
+            { type: "text" as const, text: JSON.stringify(result) },
           ],
         };
       } catch (error) {
