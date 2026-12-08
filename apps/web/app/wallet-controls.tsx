@@ -37,28 +37,15 @@ export async function signWithWallet(
   return signedTxXdr;
 }
 async function kit() {
-  const [
-    { StellarWalletsKit },
-    { VarialModule },
-    { LobstrModule },
-    { xBullModule },
-    { AlbedoModule },
-  ] = await Promise.all([
+  const [{ StellarWalletsKit }, { defaultModules }] = await Promise.all([
     import("@creit.tech/stellar-wallets-kit/sdk"),
-    import("@creit.tech/stellar-wallets-kit/modules/freighter"),
-    import("@creit.tech/stellar-wallets-kit/modules/lobstr"),
-    import("@creit.tech/stellar-wallets-kit/modules/xbull"),
-    import("@creit.tech/stellar-wallets-kit/modules/albedo"),
+    import("@creit.tech/stellar-wallets-kit/modules/utils"),
   ]);
   if (!initialized) {
-    StellarWalletsKit.init({
-      modules: [
-        new VarialModule(),
-        new LobstrModule(),
-        new xBullModule(),
-        new AlbedoModule(),
-      ],
-    });
+    // Every wallet the kit can load without extra setup (Varial/Freighter,
+    // LOBSTR, xBull, Albedo, Rabet, Hana, MetaMask, …). Hardware wallets and
+    // WalletConnect need their own configuration and are not included.
+    StellarWalletsKit.init({ modules: defaultModules() });
     initialized = true;
   }
   return StellarWalletsKit;
@@ -103,7 +90,8 @@ export default function WalletControls({ network }: { network: PulseNetwork }) {
         onClick={() => void connect()}
         disabled={busy}
         title={
-          address || "Stellar Wallets Kit: Freighter, LOBSTR, xBull, Albedo"
+          address ||
+          "Stellar Wallets Kit: every wallet supported without extra setup"
         }
       >
         {busy
