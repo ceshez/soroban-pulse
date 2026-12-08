@@ -16,6 +16,8 @@
 
 ## Relevo
 
+- **Publicación MCP verificada · 2026-12-07:** `adae0d1` está en `main` remoto y Vercel success. Smoke público actualizado aprobó TTL Testnet ledger 6134906, Mainnet 65881434 y Debugger histórico, con igualdad entre JSON textual y structuredContent. Claude se reinició; dos envíos del prompt fueron bloqueados por detección de entrada del usuario, sin resultado nuevo. G9/M1-18 siguen abiertos; G2 sigue bloqueada. [Evidencia](evidence/mcp-client-compatibility.md). La guía de entrega está publicada; no se ha enviado formulario al organizador.
+
 - **2026-12-07 · compatibilidad MCP:** Usuario autorizó ejecutar las pruebas MCP en sus clientes y continuar con pendientes sin Cavos. Claude Desktop ejecutó el fixture pero solo entregó resúmenes al asistente. Se añade un segundo bloque de texto con JSON íntegro idéntico a structuredContent en TTL/Debugger, común a stdio/HTTP, con regresiones de igualdad. 74 pruebas y lint pasan; paridad automática 16/16 renovada, smoke público previo pasó en ambas redes. Control de aplicaciones falló al abrir Cursor; G9/M1-18 siguen abiertos hasta cotejo completo en ambos clientes tras cargar el nuevo build. [Evidencia](evidence/mcp-client-compatibility.md), [guía de entrega](demo-submission.md). No se inicia renovación ni Fase 2 por dependencias pendientes.
 
 - **Publicación verificada · 2026-12-07:** `f22865c` publicado en `main`, SHA remoto comprobado y Vercel success. La web pública `/ttl` muestra el aviso actualizado y abre el modal Cavos Google/Apple/email; sin login, firma ni envío nuevos. [Publicación y diagnóstico](evidence/g2-cavos-dashboard-review.md). La sesión queda en `main`; dos PNG sin seguimiento preexistentes se conservan fuera del commit.
