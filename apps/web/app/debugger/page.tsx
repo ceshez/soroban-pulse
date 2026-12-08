@@ -99,10 +99,12 @@ function Call({
   node,
   nodes,
   nested,
+  failure,
 }: {
   node: DebugCall;
   nodes: DebugCall[];
   nested: boolean;
+  failure: string | null;
 }) {
   return (
     <li>
@@ -117,6 +119,9 @@ function Call({
               {node.successful ? "OK" : "Failed here"}
             </span>
           </span>
+          {!node.successful && failure && (
+            <span className={styles.callReason}>{failure}</span>
+          )}
         </summary>
         <p className={styles.address}>{node.contract}</p>
         <p>
@@ -134,7 +139,13 @@ function Call({
             {node.children.map((id) => {
               const child = nodes.find((item) => item.id === id);
               return child ? (
-                <Call key={id} node={child} nodes={nodes} nested />
+                <Call
+                  key={id}
+                  node={child}
+                  nodes={nodes}
+                  nested
+                  failure={failure}
+                />
               ) : null;
             })}
           </ul>
@@ -242,6 +253,13 @@ function Fees({ report }: { report: DebugReport }) {
       )}
     </>
   );
+}
+// A failed simulation stops before Soroban returns a footprint or resource
+// budget; say so once instead of listing every field as unavailable.
+function notComputed(report: DebugReport) {
+  return report.outcome === "failed" && report.origin === "simulation"
+    ? "Not computed: the simulation failed before Soroban returned this data. Fix the error above and simulate again."
+    : null;
 }
 function Card({
   title,
@@ -358,6 +376,11 @@ function Cards({ report }: { report: DebugReport | null }) {
                     node={node}
                     nodes={report.calls.nodes}
                     nested={report.calls.mode === "tree"}
+                    failure={
+                      report.outcome === "failed"
+                        ? report.diagnostic.explanation
+                        : null
+                    }
                   />
                 ))}
             </ul>
@@ -367,7 +390,9 @@ function Cards({ report }: { report: DebugReport | null }) {
         )}
       </Card>
       <Card title="Footprint" report={report}>
-        {report ? (
+        {report && notComputed(report) && report.footprint.count === null ? (
+          <p className={styles.notComputed}>{notComputed(report)}</p>
+        ) : report ? (
           <>
             <p>
               <strong>
@@ -402,7 +427,20 @@ function Cards({ report }: { report: DebugReport | null }) {
         )}
       </Card>
       <Card title="Resources" report={report}>
-        {report ? (
+        {report &&
+        notComputed(report) &&
+        report.resources.cpu.value === null ? (
+          <>
+            <p className={styles.notComputed}>{notComputed(report)}</p>
+            <dl className={styles.metrics}>
+              <Metric
+                label="Inclusion fee"
+                metric={report.resources.fees.inclusion}
+                money
+              />
+            </dl>
+          </>
+        ) : report ? (
           <>
             <Fees report={report} />
             <dl className={styles.metrics}>

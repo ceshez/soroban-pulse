@@ -139,6 +139,16 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+.callReason {
+  display: block;
+  margin: 4px 0 0 18px;
+  color: #96272b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.notComputed {
+  color: var(--muted, #6b6b6b);
+}
 .callSuccess {
   color: #205d3b;
   background: #f1faf3;
