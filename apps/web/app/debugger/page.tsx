@@ -16,7 +16,7 @@ import type {
 } from "@pulse/core";
 import { useNetwork } from "../workspace";
 import PillSelect from "../pill-select";
-import { debugExamples, failureExamples } from "./examples";
+import { debugExamples, failureExamples, successHash } from "./examples";
 import styles from "./debugger.module.css";
 
 const short = (value: string | null) =>
@@ -28,6 +28,106 @@ const authModeOptions: Array<{ value: DebugAuthMode; label: string }> = [
 ];
 const originLabel = (report: DebugReport) =>
   report.origin === "history" ? "Recorded transaction" : "Current simulation";
+// The host reports the contract's own message as the first item of the
+// error event data; the remaining items are the values it attached.
+function hostMessage(report: DebugReport) {
+  for (const item of report.diagnostic.evidence) {
+    try {
+      const parsed = JSON.parse(item) as { data?: unknown };
+      const data = Array.isArray(parsed.data) ? parsed.data : [parsed.data];
+      if (typeof data[0] === "string")
+        return { message: data[0], values: data.slice(1).map(String) };
+    } catch {
+      // Plain host error strings are not JSON.
+    }
+  }
+  return null;
+}
+function failureTitle(report: DebugReport) {
+  const code = report.diagnostic.rawCode ?? report.error ?? "";
+  const host = hostMessage(report);
+  const contract = code.match(/Error\(Contract, #(\d+)\)/);
+  if (contract)
+    return `Contract error #${contract[1]}${host ? ` · ${host.message}` : ""}`;
+  if (/non-existing value for contract instance/.test(host?.message ?? ""))
+    return "Contract not deployed on this network";
+  if (/UnexpectedType/.test(code)) return "Wrong argument type";
+  if (/symbol not found/.test(host?.message ?? ""))
+    return `Unknown function${host?.values[0] ? ` "${host.values[0]}"` : ""}`;
+  if (report.diagnostic.category === "auth")
+    return "Missing or invalid authorization";
+  if (report.diagnostic.category === "budget")
+    return "Resource budget exceeded";
+  if (report.diagnostic.category === "storage")
+    return "Ledger entry unavailable";
+  return host?.message ?? "Execution failed";
+}
+// The failing call is the deepest unsuccessful node; its unsuccessful
+// parents only propagate the error.
+function failingCallId(report: DebugReport) {
+  const failed = report.calls.nodes.filter((node) => !node.successful);
+  const leaf = failed.filter(
+    (node) =>
+      !node.children.some((id) => failed.some((other) => other.id === id)),
+  );
+  return [...(leaf.length ? leaf : failed)].sort((a, b) => b.order - a.order)[0]
+    ?.id;
+}
+function FailurePoint({
+  report,
+  node,
+}: {
+  report: DebugReport;
+  node: DebugCall | undefined;
+}) {
+  const host = hostMessage(report);
+  return (
+    <div className={styles.failurePoint} role="alert">
+      <p className={styles.failureStep}>
+        ✕ Failed
+        {node
+          ? ` at step ${node.order + 1} of ${report.calls.nodes.length} · ${node.function}()`
+          : " before any contract call was observed"}
+      </p>
+      <h3>{failureTitle(report)}</h3>
+      {node && (
+        <p className={styles.address}>
+          Contract <span className={styles.mono}>{node.contract}</span>
+        </p>
+      )}
+      <dl className={styles.failureFacts}>
+        <dt>Why</dt>
+        <dd>{report.diagnostic.explanation}</dd>
+        <dt>Host error</dt>
+        <dd className={styles.mono}>
+          {report.diagnostic.rawCode ?? report.error ?? "Unavailable"}
+        </dd>
+        {host && (
+          <>
+            <dt>Contract message</dt>
+            <dd>
+              “{host.message}”
+              {host.values.length > 0 && (
+                <span className={styles.mono}>
+                  {" "}
+                  · values: {host.values.join(", ")}
+                </span>
+              )}
+            </dd>
+          </>
+        )}
+        {node && node.arguments !== null && (
+          <>
+            <dt>Called with</dt>
+            <dd className={styles.mono}>{JSON.stringify(node.arguments)}</dd>
+          </>
+        )}
+        <dt>How to fix</dt>
+        <dd>{report.diagnostic.action}</dd>
+      </dl>
+    </div>
+  );
+}
 function xlm(value: DebugMetric["value"]) {
   if (value === null || !/^-?\d+$/.test(String(value))) return "Unavailable";
   const amount = BigInt(value);
@@ -99,15 +199,16 @@ function Call({
   node,
   nodes,
   nested,
-  failure,
+  failingId,
 }: {
   node: DebugCall;
   nodes: DebugCall[];
   nested: boolean;
-  failure: string | null;
+  failingId: string | undefined;
 }) {
+  const failedHere = node.id === failingId;
   return (
-    <li>
+    <li className={failedHere ? styles.failedNode : undefined}>
       <details>
         <summary>
           <span className={styles.callSummary}>
@@ -116,12 +217,13 @@ function Call({
             <span
               className={`${styles.callStatus} ${node.successful ? styles.callSuccess : styles.callFailure}`}
             >
-              {node.successful ? "OK" : "Failed here"}
+              {node.successful
+                ? "OK"
+                : failedHere
+                  ? "✕ Failed here"
+                  : "Error propagated"}
             </span>
           </span>
-          {!node.successful && failure && (
-            <span className={styles.callReason}>{failure}</span>
-          )}
         </summary>
         <p className={styles.address}>{node.contract}</p>
         <p>
@@ -144,7 +246,7 @@ function Call({
                   node={child}
                   nodes={nodes}
                   nested
-                  failure={failure}
+                  failingId={failingId}
                 />
               ) : null;
             })}
@@ -258,20 +360,24 @@ function Fees({ report }: { report: DebugReport }) {
 // budget; say so once instead of listing every field as unavailable.
 function notComputed(report: DebugReport) {
   return report.outcome === "failed" && report.origin === "simulation"
-    ? "Not computed: the simulation failed before Soroban returned this data. Fix the error above and simulate again."
+    ? "Not available · the transaction did not complete. Soroban stops at the failing call, so it returns no footprint or resource usage. Fix the failure shown in the call trace and simulate again."
     : null;
 }
 function Card({
   title,
   report,
   children,
+  failed = false,
 }: {
   title: string;
   report: DebugReport | null;
   children: ReactNode;
+  failed?: boolean;
 }) {
   return (
-    <section className={`panel ${styles.card}`}>
+    <section
+      className={`panel ${styles.card} ${failed ? styles.cardFailed : ""}`}
+    >
       <h2>{title}</h2>
       {report && <Provenance report={report} />}
       {children}
@@ -351,7 +457,11 @@ function Cards({ report }: { report: DebugReport | null }) {
           empty
         )}
       </Card>
-      <Card title="Observed calls · Call trace" report={report}>
+      <Card
+        title="Observed calls · Call trace"
+        report={report}
+        failed={report?.outcome === "failed"}
+      >
         {report ? (
           <>
             <p>
@@ -363,6 +473,14 @@ function Cards({ report }: { report: DebugReport | null }) {
             </p>
             {report.calls.unavailableReason && (
               <p>{report.calls.unavailableReason}</p>
+            )}
+            {report.outcome === "failed" && (
+              <FailurePoint
+                report={report}
+                node={report.calls.nodes.find(
+                  (node) => node.id === failingCallId(report),
+                )}
+              />
             )}
             <ul className={styles.tree}>
               {report.calls.nodes
@@ -376,11 +494,7 @@ function Cards({ report }: { report: DebugReport | null }) {
                     node={node}
                     nodes={report.calls.nodes}
                     nested={report.calls.mode === "tree"}
-                    failure={
-                      report.outcome === "failed"
-                        ? report.diagnostic.explanation
-                        : null
-                    }
+                    failingId={failingCallId(report)}
                   />
                 ))}
             </ul>
@@ -390,7 +504,7 @@ function Cards({ report }: { report: DebugReport | null }) {
         )}
       </Card>
       <Card title="Footprint" report={report}>
-        {report && notComputed(report) && report.footprint.count === null ? (
+        {report && notComputed(report) ? (
           <p className={styles.notComputed}>{notComputed(report)}</p>
         ) : report ? (
           <>
@@ -427,19 +541,8 @@ function Cards({ report }: { report: DebugReport | null }) {
         )}
       </Card>
       <Card title="Resources" report={report}>
-        {report &&
-        notComputed(report) &&
-        report.resources.cpu.value === null ? (
-          <>
-            <p className={styles.notComputed}>{notComputed(report)}</p>
-            <dl className={styles.metrics}>
-              <Metric
-                label="Inclusion fee"
-                metric={report.resources.fees.inclusion}
-                money
-              />
-            </dl>
-          </>
+        {report && notComputed(report) ? (
+          <p className={styles.notComputed}>{notComputed(report)}</p>
         ) : report ? (
           <>
             <Fees report={report} />
@@ -687,8 +790,10 @@ export default function Page() {
             {input === "hash"
               ? "Hash lookup reads retained history only. The selected mode applies only if you explicitly simulate."
               : authMode === "enforce"
-                ? "Enforce checks Soroban authorization during this simulation. It does not validate envelope-signature thresholds."
-                : "Record discovers required authorization without validating signatures. Attached auth must be removed before recording."}
+                ? "Enforce runs the transaction as the network would: every require_auth must be satisfied by the auth entries already attached, or the call fails at that point. Use it to check a transaction before signing or submitting."
+                : authMode === "record"
+                  ? "Record runs the transaction as if every signer approved and lists which addresses must authorize which calls. It never fails on missing auth and validates no signature. Use it to build auth entries; the transaction must not carry auth yet."
+                  : "Record non-root is Record, but also lets a contract that is not the top-level call request auth from the source account. Use it for wallet or account-contract flows; it validates no signature."}
           </p>
         </form>
         <div className="examples">
@@ -725,6 +830,20 @@ export default function Page() {
             Discover auth · live (record)
           </button>
         </div>
+        {network === "testnet" && (
+          <div className="examples" aria-label="Success example">
+            <button
+              onClick={() => {
+                invalidate();
+                setInput("hash");
+                setValues({ ...values, hash: successHash.testnet });
+                void inspect("history", successHash.testnet);
+              }}
+            >
+              Successful transaction · recorded
+            </button>
+          </div>
+        )}
         {network === "testnet" && (
           <div className="examples" aria-label="Failure examples">
             {failureExamples.map((example) => (
@@ -777,12 +896,15 @@ export default function Page() {
         </div>
       )}
       {report && (
-        <section className={`panel ${styles.diagnosis}`} role="status">
+        <section
+          className={`panel ${styles.diagnosis} ${report.outcome === "failed" ? styles.diagnosisFailed : ""}`}
+          role="status"
+        >
           <div className={styles.diagnosisTitle}>
             <h2>
               {report.outcome === "success"
                 ? "Execution succeeded"
-                : "Execution failed"}
+                : "Transaction failed"}
             </h2>
             <span
               className={`${styles.status} ${report.outcome === "success" ? styles.signed : styles.missing_signature}`}
@@ -791,10 +913,28 @@ export default function Page() {
             </span>
           </div>
           <Provenance report={report} />
-          <p>{report.diagnostic.explanation}</p>
-          <p>
-            <strong>Next step:</strong> {report.diagnostic.action}
-          </p>
+          {report.outcome === "failed" ? (
+            <div className={styles.whyFailed}>
+              <p className={styles.failureStep}>Why did it fail?</p>
+              <p className={styles.failureHeadline}>
+                Failed because: {failureTitle(report)}
+              </p>
+              <p>{report.diagnostic.explanation}</p>
+              <p>
+                <strong>How to fix:</strong> {report.diagnostic.action}
+              </p>
+              <p className={styles.legend}>
+                The call trace below marks the exact call where it stopped.
+              </p>
+            </div>
+          ) : (
+            <>
+              <p>{report.diagnostic.explanation}</p>
+              <p>
+                <strong>Next step:</strong> {report.diagnostic.action}
+              </p>
+            </>
+          )}
           {report.restoration?.required && (
             <p>
               <strong>Restoration required before submission.</strong>{" "}

@@ -49,3 +49,9 @@ export const failureExamples: readonly {
     xdr: "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHdHJhbnNmcgAAAAAAAAAAAAAAAAAAAAAA",
   },
 ];
+
+// Confirmed Testnet transaction (SAC deployment) used to show a complete,
+// successful recorded report: call tree, footprint and resources.
+export const successHash = {
+  testnet: "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe",
+} as const;

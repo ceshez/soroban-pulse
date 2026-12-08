@@ -139,12 +139,85 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.callReason {
-  display: block;
-  margin: 4px 0 0 18px;
-  color: #96272b;
-  font-size: 12px;
-  line-height: 1.4;
+.failurePoint {
+  border: 1px solid #e3a7a3;
+  border-left: 4px solid #c2372f;
+  border-radius: 16px;
+  background: #fff5f3;
+  padding: 14px 16px;
+  margin: 10px 0 12px;
+}
+.failurePoint h3 {
+  margin: 4px 0 6px;
+  font-size: 17px;
+  color: #7f1d22;
+  overflow-wrap: anywhere;
+}
+.failureStep {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c2372f;
+}
+.failureFacts {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 14px;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.failureFacts dt {
+  font-weight: 700;
+  color: #7f1d22;
+}
+.failureFacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.failedNode > details > summary {
+  background: #fff0ed;
+  border-radius: 8px;
+  outline: 1px solid #e3a7a3;
+}
+.workspace section.card.cardFailed {
+  grid-column: 1 / -1;
+  order: -1;
+  max-height: none;
+  border-color: #e3a7a3;
+}
+.diagnosisFailed {
+  border: 1px solid #e3a7a3;
+  border-left: 4px solid #c2372f;
+}
+.whyFailed {
+  background: #fff5f3;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 10px 0;
+}
+.whyFailed p {
+  margin: 6px 0;
+}
+.diagnosis .whyFailed .failureHeadline {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #7f1d22;
+}
+.failureHeadline {
+  font-size: 20px;
+  font-weight: 700;
+  color: #7f1d22;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .failureFacts {
+    grid-template-columns: 1fr;
+  }
 }
 .notComputed {
   color: var(--muted, #6b6b6b);
