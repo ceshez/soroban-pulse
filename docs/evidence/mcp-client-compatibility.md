@@ -35,6 +35,17 @@ El usuario ejecutó en Cursor el prompt de `m1-18-manual-acceptance.md`. Cursor 
 - `check_contract_ttl` Testnet `CAYPAQ…H2JA`: `network=testnet`, `observedLedger=6136287`, estado Healthy (~91,6 días), con filas de instancia y WASM.
 - `debug_soroban_xdr` hash `db8e873f…fefe`: `origin=history`, `network=testnet`, ledger 6081603, `outcome=success`.
 
-Pendiente: el prompt G9 (fixture) en Cursor y el prompt remoto M1-18 en Claude Desktop.
+## Claude Desktop · MCP remoto M1-18 completado · 2026-12-07
+
+El usuario ejecutó el prompt remoto en Claude Desktop. Las llamadas pasaron por el conector claude.ai de Soroban Pulse (no por `soroban-pulse` stdio ni por el fixture); el cliente no muestra la URL del conector, configurado por el usuario con `https://soroban-pulse.vercel.app/api/mcp`. Ambas respuestas sin `isError`:
+
+- `check_contract_ttl` Testnet `CAYPAQ…H2JA`: `observedLedger=6136406`, instancia y WASM `liveUntilLedgerSeq=7719567`, Healthy (91,6 días).
+- `debug_soroban_xdr` hash `db8e873f…fefe`: `origin=history`, ledger 6081603, `outcome=success`, `recordedStatus=SUCCESS`, árbol de llamadas `init_asset`, footprint de 48 bytes y recursos.
+
+Con Cursor y Claude Desktop, M1-18 queda aceptado.
+
+## Cursor · fixture G9 no cargado · 2026-12-07
+
+Cursor solo expuso `user-soroban-pulse` (config global); `soroban-pulse-g9-fixture` del `.cursor/mcp.json` del proyecto no se cargó. Se añadió temporalmente el fixture a `~/.cursor/mcp.json` para repetir la prueba. Pendiente: el prompt G9 en Cursor.
 
 G9 y M1-18 siguen en curso. Siguiente paso: reiniciar los servidores locales para cargar el build nuevo, repetir los prompts de `g9-manual-parity.md` y `m1-18-manual-acceptance.md` en ambos clientes, y comparar los JSON completos. El segundo bloque de texto contiene la misma información que `structuredContent` y puede usarse para el cotejo. No sustituir esa aceptación por el smoke SDK.

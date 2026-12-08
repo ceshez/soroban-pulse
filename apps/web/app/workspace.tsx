@@ -167,7 +167,7 @@ export default function Workspace({ children }: { children: ReactNode }) {
           <Link href="/" className="brand">
             <Image
               className="brand-logo"
-              src="/brand-mark.png"
+              src="/brand-s.png"
               alt=""
               width={28}
               height={28}
