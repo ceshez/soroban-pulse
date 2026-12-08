@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -164,8 +165,15 @@ export default function Workspace({ children }: { children: ReactNode }) {
         </a>
         <header className="topbar">
           <Link href="/" className="brand">
-            <span className="brand-symbol">∿</span>Soroban{" "}
-            <strong>Pulse</strong>
+            <Image
+              className="brand-logo"
+              src="/brand-mark.png"
+              alt=""
+              width={28}
+              height={28}
+              priority
+            />
+            Soroban <strong>Pulse</strong>
             <span className="badge">v0.1 beta</span>
           </Link>
           <div className="topbar-actions">

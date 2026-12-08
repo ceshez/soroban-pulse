@@ -28,6 +28,13 @@ El usuario ejecutó en Claude Desktop el prompt de `g9-manual-parity.md` con `so
 
 Antes, el servidor fixture se lanzó con el cliente MCP oficial por stdio con la misma ruta que usan los clientes: `structuredContent` y bloque de texto coinciden en sha256 con los cuatro casos esperados. Causas probables de que el usuario no viera el fixture: Claude Desktop recarga la configuración solo al salir desde la bandeja y el servidor debe estar activado en el chat; Cursor solo carga `.cursor/mcp.json` con la carpeta del proyecto abierta, deja desactivados los servidores nuevos del proyecto y llama herramientas solo en modo Agent.
 
-Pendiente: el mismo prompt en Cursor y el prompt remoto de `m1-18-manual-acceptance.md` en ambos clientes.
+## Cursor · MCP remoto M1-18 completado · 2026-12-07
+
+El usuario ejecutó en Cursor el prompt de `m1-18-manual-acceptance.md`. Cursor resolvió el servidor como `user-soroban-pulse`, configurado con la URL remota `https://soroban-pulse.vercel.app/api/mcp` (no el fixture ni stdio local). Ambas llamadas respondieron sin `isError`:
+
+- `check_contract_ttl` Testnet `CAYPAQ…H2JA`: `network=testnet`, `observedLedger=6136287`, estado Healthy (~91,6 días), con filas de instancia y WASM.
+- `debug_soroban_xdr` hash `db8e873f…fefe`: `origin=history`, `network=testnet`, ledger 6081603, `outcome=success`.
+
+Pendiente: el prompt G9 (fixture) en Cursor y el prompt remoto M1-18 en Claude Desktop.
 
 G9 y M1-18 siguen en curso. Siguiente paso: reiniciar los servidores locales para cargar el build nuevo, repetir los prompts de `g9-manual-parity.md` y `m1-18-manual-acceptance.md` en ambos clientes, y comparar los JSON completos. El segundo bloque de texto contiene la misma información que `structuredContent` y puede usarse para el cotejo. No sustituir esa aceptación por el smoke SDK.
