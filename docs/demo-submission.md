@@ -19,7 +19,7 @@ Antes de grabar, releer el ejemplo At risk: si ya no aparece en ámbar, recrearl
 
 ## Alcance que debe declararse
 
-Consulta TTL, Debugger, XDR y MCP (local y remoto) están implementados en Testnet y Mainnet. La renovación TTL desde el dashboard queda fuera de esta PoC: Cavos rechazó el patrocinio `ExtendFootprintTTL` y no se consiguió el patrocinio de la cuenta, por lo que el login Cavos está desactivado en la web pública. Una extensión pagada con Varial en Testnet se confirmó como diagnóstico del núcleo y no acredita gasless. La renovación con wallet (Stellar Wallets Kit) queda para después de la PoC.
+Consulta TTL, Debugger, XDR y MCP (local y remoto) están implementados en Testnet y Mainnet; todo es de solo lectura (no se firma ni se envía nada). Cavos se retiró del código el 2026-12-07 por decisión del usuario: su relayer rechazó patrocinar `ExtendFootprintTTL`. La renovación TTL queda en el roadmap (Auto-Renew Relayer); la extensión pagada con Varial en Testnet se conserva solo como diagnóstico del núcleo.
 
 Event Explorer y Watchlist & Alerts son Fase 2 y aparecen como Scope of Work / Soon. No afirmar que esos servicios están activos.
 

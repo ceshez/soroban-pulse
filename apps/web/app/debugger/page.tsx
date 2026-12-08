@@ -16,6 +16,7 @@ import type {
 } from "@pulse/core";
 import { useNetwork } from "../workspace";
 import PillSelect from "../pill-select";
+import { usePersistedState } from "../persisted-state";
 import { debugExamples, failureExamples, successHash } from "./examples";
 import styles from "./debugger.module.css";
 
@@ -606,9 +607,18 @@ function Cards({ report }: { report: DebugReport | null }) {
 }
 export default function Page() {
   const { network, setNetwork } = useNetwork();
-  const [input, setInput] = useState<"xdr" | "hash">("xdr");
-  const [values, setValues] = useState({ xdr: "", hash: "" });
-  const [authMode, setAuthMode] = useState<DebugAuthMode>("enforce");
+  const [input, setInput] = usePersistedState<"xdr" | "hash">(
+    "pulse.debugger.input",
+    "xdr",
+  );
+  const [values, setValues] = usePersistedState("pulse.debugger.values", {
+    xdr: "",
+    hash: "",
+  });
+  const [authMode, setAuthMode] = usePersistedState<DebugAuthMode>(
+    "pulse.debugger.authMode",
+    "enforce",
+  );
   const [history, setHistory] = useState<DebugReport | null>(null);
   const [simulation, setSimulation] = useState<DebugReport | null>(null);
   const [selected, setSelected] = useState<"history" | "simulation">(
@@ -622,15 +632,17 @@ export default function Page() {
     const n = q.get("network");
     if (n === "testnet" || n === "mainnet") setNetwork(n);
     const exampleNetwork = n === "mainnet" ? "mainnet" : "testnet";
-    setValues({
-      xdr:
-        q.get("example") === "auth"
-          ? debugExamples[exampleNetwork].failure
-          : (q.get("xdr") ?? ""),
-      hash: q.get("hash") ?? "",
-    });
-    if (q.get("hash")) setInput("hash");
-  }, [setNetwork]);
+    const xdr =
+      q.get("example") === "auth"
+        ? debugExamples[exampleNetwork].failure
+        : q.get("xdr");
+    const hash = q.get("hash");
+    // Links with explicit inputs win; otherwise keep what this tab saved.
+    if (xdr || hash) {
+      setValues({ xdr: xdr ?? "", hash: hash ?? "" });
+      setInput(hash ? "hash" : "xdr");
+    }
+  }, [setNetwork, setValues, setInput]);
   useEffect(() => {
     request.current?.abort();
     setHistory(null);

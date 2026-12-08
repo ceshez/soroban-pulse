@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useNetwork } from "../workspace";
+import { usePersistedState } from "../persisted-state";
 export default function Page() {
   const { network } = useNetwork();
-  const [value, setValue] = useState("");
-  const [other, setOther] = useState("");
+  const [value, setValue] = usePersistedState("pulse.xdr.value", "");
+  const [other, setOther] = usePersistedState("pulse.xdr.other", "");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

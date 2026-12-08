@@ -94,7 +94,7 @@ function parseCloseTime(value: string): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-async function readCadence(
+export async function readCadence(
   context: PulseContext,
   observedLedger: number,
 ): Promise<number | undefined> {

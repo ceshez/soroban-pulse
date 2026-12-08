@@ -38,3 +38,94 @@
   font-weight: 700;
   line-height: 1;
 }
+
+.extend {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.extendHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.extendHead h2 {
+  margin: 0 0 4px;
+}
+
+.extendHead p,
+.extendHint {
+  margin: 0;
+  color: #626864;
+  font-size: 14px;
+}
+
+.durations {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.durations button {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.durations button[aria-pressed="true"] {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.quote {
+  display: grid;
+  gap: 14px;
+}
+
+.quote dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.quote dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e6e8e4;
+  padding-bottom: 8px;
+}
+
+.quote dt {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #626864;
+}
+
+.quote dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.confirm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.beforeAfter {
+  display: block;
+  margin-top: 4px;
+}
+
+.walletMissing {
+  border-color: #e0b44c;
+  background: #fff8e6;
+}

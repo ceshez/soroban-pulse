@@ -1,15 +1,41 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import type { PulseNetwork } from "@pulse/core";
-const CavosConnection = dynamic(() => import("./cavos-connection"), {
-  ssr: false,
-  loading: () => <button disabled>Loading Cavos…</button>,
-});
-// Cavos sponsorship was not granted for ExtendFootprintTTL; keep the
-// integration available behind an explicit opt-in flag only.
-const cavosEnabled = process.env.NEXT_PUBLIC_ENABLE_CAVOS === "true";
 let initialized = false;
+// Connected address shared with pages that ask the wallet to sign.
+let connected: { address: string; network: PulseNetwork } | null = null;
+const listeners = new Set<() => void>();
+function setConnected(next: typeof connected) {
+  connected = next;
+  listeners.forEach((listener) => listener());
+}
+export function useWallet() {
+  return useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => connected,
+    () => null,
+  );
+}
+async function passphrase(network: PulseNetwork) {
+  const { Networks } = await import("@stellar/stellar-sdk");
+  return network === "testnet" ? Networks.TESTNET : Networks.PUBLIC;
+}
+export async function signWithWallet(
+  xdr: string,
+  network: PulseNetwork,
+  address: string,
+): Promise<string> {
+  const k = await kit();
+  const networkPassphrase = await passphrase(network);
+  const { signedTxXdr } = await k.signTransaction(xdr, {
+    networkPassphrase,
+    address,
+  });
+  return signedTxXdr;
+}
 async function kit() {
   const [
     { StellarWalletsKit },
@@ -43,6 +69,7 @@ export default function WalletControls({ network }: { network: PulseNetwork }) {
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     setAddress("");
+    setConnected(null);
   }, [network]);
   async function connect() {
     setBusy(true);
@@ -54,8 +81,11 @@ export default function WalletControls({ network }: { network: PulseNetwork }) {
       if (address) {
         await k.disconnect();
         setAddress("");
+        setConnected(null);
       } else {
-        setAddress((await k.authModal()).address);
+        const next = (await k.authModal()).address;
+        setAddress(next);
+        setConnected({ address: next, network });
       }
     } catch (e) {
       setMessage(
@@ -69,7 +99,6 @@ export default function WalletControls({ network }: { network: PulseNetwork }) {
   }
   return (
     <>
-      {cavosEnabled && <CavosConnection key={network} network={network} />}
       <button
         onClick={() => void connect()}
         disabled={busy}

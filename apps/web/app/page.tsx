@@ -157,7 +157,7 @@ export default function Overview() {
       </div>
       <div className="workspace-note">
         <span>◎ Read-only tools work without an account.</span>
-        <span>TTL renewal is awaiting verification.</span>
+        <span>Nothing is signed or submitted.</span>
       </div>
     </>
   );

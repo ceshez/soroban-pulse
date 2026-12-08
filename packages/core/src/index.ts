@@ -60,3 +60,14 @@ export type {
   DebugFootprintKey,
   DebugReport,
 } from "./debug.js";
+export { buildExtendTtlTx, submitExtendTtl, RenewError } from "./renew.js";
+export type {
+  RenewRpc,
+  RenewContext,
+  ExtendDurationDays,
+  ExtendKey,
+  ExtendTtlPreparation,
+  ExtendTtlAlreadyAtTarget,
+  ExtendTtlResult,
+  ExtendTtlSubmission,
+} from "./renew.js";

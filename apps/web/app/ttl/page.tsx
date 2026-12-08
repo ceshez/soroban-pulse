@@ -2,8 +2,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ContractTtlResult, PulseNetwork } from "@pulse/core";
 import { useNetwork } from "../workspace";
+import { usePersistedState } from "../persisted-state";
 import { recordedExample } from "../recorded-example";
 import { ttlExamples } from "./ttl-examples";
+import ExtendTtl from "./extend-ttl";
 import styles from "./ttl.module.css";
 export default function Page() {
   const { network, setNetwork } = useNetwork();
@@ -14,7 +16,7 @@ export default function Page() {
   return <Ttl key={network} network={network} />;
 }
 function Ttl({ network }: { network: PulseNetwork }) {
-  const [id, setId] = useState("");
+  const [id, setId] = usePersistedState(`pulse.ttl.contractId.${network}`, "");
   const [result, setResult] = useState<ContractTtlResult | null>(null);
   const [recorded, setRecorded] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -91,7 +93,7 @@ function Ttl({ network }: { network: PulseNetwork }) {
           <h1>TTL & Rent Guard</h1>
           <p>Inspect instance and WASM expiration directly from the ledger.</p>
         </div>
-        <span className="badge">{network} · Read-only</span>
+        <span className="badge">{network}</span>
       </div>
       <section className="panel">
         <form onSubmit={submit} aria-busy={busy}>
@@ -265,11 +267,20 @@ function Ttl({ network }: { network: PulseNetwork }) {
                 ? "Time estimates unavailable; exact ledger counts are shown."
                 : "Time estimates use observed ledger-close cadence."}
           </p>
-          <div className="notice">
-            <strong>TTL extension is not available yet.</strong>
-            Estimates are based on observed ledger-close cadence. No transaction
-            is signed or submitted from this view.
-          </div>
+          {recorded ? (
+            <div className="notice">
+              <strong>Recorded snapshot.</strong>
+              This example is not live, so it cannot be extended.
+            </div>
+          ) : (
+            <ExtendTtl
+              network={network}
+              result={result}
+              onExtended={(after) => {
+                if (after) setResult(after);
+              }}
+            />
+          )}
         </>
       ) : (
         <div className="empty-result" role="status">
