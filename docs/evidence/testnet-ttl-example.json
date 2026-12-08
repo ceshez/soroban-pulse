@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-05T00:47:45.662Z",
+  "checkedAt": "2026-12-08T04:02:31.362Z",
   "network": "testnet",
   "purpose": "Disposable live TTL example; faucet-funded account, no user assets or keys.",
-  "sourceAccount": "GATHWOKMUHDRAM2B5KGOAF666CR5XYCF3LGVGXQLRHOHSN4U3SVDNPAH",
+  "sourceAccount": "GDBV24BJTJHFWR2WWGSASID3BOV5P3LD6XFZJI2HE2PN5ILGG5YCEZAF",
   "assetCode": "PULSEDEMO",
-  "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
-  "transactionHash": "db8e873f5df827bd507c4a353e65ff78e5be814519d15c1162bdc2081c55fefe",
-  "confirmedLedger": 6081603,
+  "contractId": "CA73V4LFEBZ3S5D6S6FV7LNV7SIX4MTJH3RLRTRLC5255ZNC3FAOW4WY",
+  "transactionHash": "d917d2bdac210e6cecf687ca15b7265d2a55c8f3329e61fe2aa0e43b23cd1a6d",
+  "confirmedLedger": 6135780,
   "minPersistentTtl": 120960,
   "ttl": {
     "network": "testnet",
     "source": "ledger",
-    "contractId": "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ",
-    "observedLedger": 6081603,
+    "contractId": "CA73V4LFEBZ3S5D6S6FV7LNV7SIX4MTJH3RLRTRLC5255ZNC3FAOW4WY",
+    "observedLedger": 6135780,
     "cadenceSeconds": 5,
     "cadenceSource": "two_recent_ledgers",
     "entries": [
@@ -20,8 +20,8 @@
         "kind": "instance",
         "status": "active",
         "source": "ledger",
-        "observedLedger": 6081603,
-        "liveUntilLedgerSeq": 6202562,
+        "observedLedger": 6135780,
+        "liveUntilLedgerSeq": 6256739,
         "remainingLedgers": 120959,
         "estimatedHours": 167.9986111111111,
         "estimatedDays": 6.99994212962963,
@@ -31,7 +31,7 @@
         "kind": "wasm",
         "status": "not_applicable",
         "source": "ledger",
-        "observedLedger": 6081603,
+        "observedLedger": 6135780,
         "unavailableReason": "Stellar Asset Contracts do not have a separate WASM code entry."
       }
     ]

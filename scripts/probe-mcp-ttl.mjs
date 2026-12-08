@@ -41,7 +41,7 @@ try {
   );
   for (const [network, contractId] of [
     ["testnet", "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"],
-    ["testnet", "CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ"],
+    ["testnet", "CA73V4LFEBZ3S5D6S6FV7LNV7SIX4MTJH3RLRTRLC5255ZNC3FAOW4WY"],
     ["mainnet", Asset.native().contractId(Networks.PUBLIC)],
   ]) {
     const input = { network, contractId };

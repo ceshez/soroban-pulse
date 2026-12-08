@@ -6,6 +6,9 @@ const CavosConnection = dynamic(() => import("./cavos-connection"), {
   ssr: false,
   loading: () => <button disabled>Loading Cavos…</button>,
 });
+// Cavos sponsorship was not granted for ExtendFootprintTTL; keep the
+// integration available behind an explicit opt-in flag only.
+const cavosEnabled = process.env.NEXT_PUBLIC_ENABLE_CAVOS === "true";
 let initialized = false;
 async function kit() {
   const [
@@ -66,7 +69,7 @@ export default function WalletControls({ network }: { network: PulseNetwork }) {
   }
   return (
     <>
-      <CavosConnection key={network} network={network} />
+      {cavosEnabled && <CavosConnection key={network} network={network} />}
       <button
         onClick={() => void connect()}
         disabled={busy}

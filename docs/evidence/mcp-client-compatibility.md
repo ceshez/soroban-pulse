@@ -22,4 +22,12 @@ Las pruebas de TTL verifican igualdad del JSON de texto con el backend en todos 
 - Publicación verificada: `adae0d1b54e53ae05e3a21f1157512f72fb00394` coincide con `origin/main`; Vercel reportó `success`. El smoke público actualizado pasó con TTL Testnet ledger 6134906, Mainnet 65881434 y Debugger por hash Testnet, incluida igualdad del JSON de texto con `structuredContent` en las tres respuestas.
 - Reintento del cliente: se reinició Claude Desktop desde Archivo → Salir y se volvió a abrir. El control bloqueó dos intentos de enviar el nuevo prompt con `user input was detected in this window`; no se envió ni se registró resultado nuevo. La ventana de Cursor no estaba abierta. Se conserva la aceptación pendiente.
 
+## Claude Desktop · fixture G9 completado · 2026-12-07
+
+El usuario ejecutó en Claude Desktop el prompt de `g9-manual-parity.md` con `soroban-pulse-g9-fixture` y compartió las cuatro respuestas completas. Las dos respuestas TTL (testnet/mainnet), serializadas con `JSON.stringify`, coinciden en sha256 con los casos `ttl/disparate` de `g9-parity.json`. Las dos de Debug conservan `origin=history`, `observedLedger=99`, `outcome=success`, `recordedStatus=SUCCESS`, árbol auth/llamadas, footprint y recursos, y el entero `9007199254740993` como texto, igual que el informe del fixture. Claude Desktop no indicó si el JSON vino de `structuredContent` o del bloque de texto; ambos son idénticos por diseño.
+
+Antes, el servidor fixture se lanzó con el cliente MCP oficial por stdio con la misma ruta que usan los clientes: `structuredContent` y bloque de texto coinciden en sha256 con los cuatro casos esperados. Causas probables de que el usuario no viera el fixture: Claude Desktop recarga la configuración solo al salir desde la bandeja y el servidor debe estar activado en el chat; Cursor solo carga `.cursor/mcp.json` con la carpeta del proyecto abierta, deja desactivados los servidores nuevos del proyecto y llama herramientas solo en modo Agent.
+
+Pendiente: el mismo prompt en Cursor y el prompt remoto de `m1-18-manual-acceptance.md` en ambos clientes.
+
 G9 y M1-18 siguen en curso. Siguiente paso: reiniciar los servidores locales para cargar el build nuevo, repetir los prompts de `g9-manual-parity.md` y `m1-18-manual-acceptance.md` en ambos clientes, y comparar los JSON completos. El segundo bloque de texto contiene la misma información que `structuredContent` y puede usarse para el cotejo. No sustituir esa aceptación por el smoke SDK.

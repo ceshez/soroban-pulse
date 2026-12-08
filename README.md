@@ -6,7 +6,7 @@ Developer tools for inspecting Stellar/Soroban contract TTL and transactions. Th
 
 The current preview is at [soroban-pulse.vercel.app](https://soroban-pulse.vercel.app). It offers anonymous TTL checks on Testnet and Mainnet, XDR tools, a transaction debugger, and two read-only MCP tools over [Streamable HTTP](https://soroban-pulse.vercel.app/api/mcp). The MCP endpoint is configured at `/mcp` in the web UI; a local `stdio` option remains available.
 
-TTL extension from the dashboard is not available yet. A paid Testnet extension was confirmed as a diagnostic, while Cavos rejected sponsorship for `ExtendFootprintTTL`. Do not present the paid result as gasless. The full M1 acceptance remains open; see [G2, G8, G9 and G3](state.md#puertas-previas-y-de-hito) and the [remote MCP evidence](docs/evidence/m1-18-mcp-remote.md).
+TTL extension from the dashboard is out of scope for this PoC. Cavos rejected sponsorship for `ExtendFootprintTTL`, so the Cavos login is disabled in the public build (set `NEXT_PUBLIC_ENABLE_CAVOS=true` to show it locally). A paid Testnet extension was confirmed separately as a core diagnostic and is not gasless. See [state.md](state.md#puertas-previas-y-de-hito) and the [remote MCP evidence](docs/evidence/m1-18-mcp-remote.md).
 
 ## Local setup
 
@@ -20,7 +20,7 @@ cd 'C:\Users\carlo\puravida hackathon'
 
 Open <http://localhost:3000> for Overview. The shared dashboard provides TTL Guard at `/ttl`, RPC simulation at `/debugger`, XDR conversion/diff at `/xdr`, and IDE setup at `/mcp`.
 
-Copy `.env.example` to `apps/web/.env.local` before starting to configure Mainnet RPC and the public Cavos app ID. Register the exact OAuth callback URLs used by the SDK in the Cavos development app; the origin alone may not be sufficient. Testnet reads work without credentials. Cavos email/Google login requires your app ID; Stellar Wallets Kit supports the configured wallet providers without an API key. Mainnet reads and simulations are available; renewal on either network remains a requirement, not an implemented dashboard flow.
+Copy `.env.example` to `apps/web/.env.local` before starting to configure Mainnet RPC. Testnet reads work without credentials. The optional Cavos login (behind `NEXT_PUBLIC_ENABLE_CAVOS=true`) requires your app ID and the exact OAuth callback URLs registered in Cavos; Stellar Wallets Kit supports the configured wallet providers without an API key. Mainnet reads and simulations are available; renewal is not part of this PoC.
 
 TTL transaction preparation/submission and wallet acceptance are tracked in `state.md`. Debugger reports are available; some signed, budget and storage scenarios use controlled RPC fixtures and are labeled as such in the evidence. Future watchlist and events are explicitly marked Soon. The standalone `preview/` folder is historical; use the Next.js app for the current UI.
 

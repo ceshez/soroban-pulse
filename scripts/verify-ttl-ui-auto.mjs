@@ -1,6 +1,6 @@
 async (page) => {
 const healthy = 'CAYPAQDKNWMHRATKU5DQ327VDHVRSIVK7UGVWT2A5SUZCUFTLUHXH2JA';
-const risk = 'CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ';
+const risk = 'CA73V4LFEBZ3S5D6S6FV7LNV7SIX4MTJH3RLRTRLC5255ZNC3FAOW4WY';
 const input = page.getByRole('textbox', { name: 'Contract ID' });
 const requests = [];
 const track = r => { if (r.url().includes('/api/ttl?')) requests.push(r.url()); };

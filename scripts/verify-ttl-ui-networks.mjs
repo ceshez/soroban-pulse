@@ -28,7 +28,7 @@ async (page) => {
   await page.getByRole('alert').filter({ hasText: 'Enter a valid Stellar contract ID' }).waitFor();
   if (await inputTestnet.inputValue() !== 'bad-id') throw new Error('Invalid input lost');
   await page.setViewportSize({ width: 360, height: 800 });
-  await inputTestnet.fill('CDVE7W5TOD323CMWTUR6RLUHONQDTZAECUDPPM6SZ2TCFKOPPRQR5ZMZ');
+  await inputTestnet.fill('CA73V4LFEBZ3S5D6S6FV7LNV7SIX4MTJH3RLRTRLC5255ZNC3FAOW4WY');
   await page.locator('.result-summary').waitFor();
   const mobile = await page.evaluate(() => ({ width: document.documentElement.clientWidth, fullWidth: document.documentElement.scrollWidth }));
   if (mobile.width !== mobile.fullWidth) throw new Error('Mobile overflow');
