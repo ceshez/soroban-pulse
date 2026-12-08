@@ -84,10 +84,10 @@ function FailurePoint({
   return (
     <div className={styles.failurePoint} role="alert">
       <p className={styles.failureStep}>
-        ✕ Failed
+        <span className={styles.failurePill}>✕ Failed here</span>
         {node
-          ? ` at step ${node.order + 1} of ${report.calls.nodes.length} · ${node.function}()`
-          : " before any contract call was observed"}
+          ? `Step ${node.order + 1} of ${report.calls.nodes.length} · ${node.function}()`
+          : "Before any contract call was observed"}
       </p>
       <h3>{failureTitle(report)}</h3>
       {node && (
@@ -96,14 +96,18 @@ function FailurePoint({
         </p>
       )}
       <dl className={styles.failureFacts}>
-        <dt>Why</dt>
-        <dd>{report.diagnostic.explanation}</dd>
-        <dt>Host error</dt>
-        <dd className={styles.mono}>
-          {report.diagnostic.rawCode ?? report.error ?? "Unavailable"}
-        </dd>
+        <div>
+          <dt>Why</dt>
+          <dd>{report.diagnostic.explanation}</dd>
+        </div>
+        <div>
+          <dt>Host error</dt>
+          <dd className={styles.mono}>
+            {report.diagnostic.rawCode ?? report.error ?? "Unavailable"}
+          </dd>
+        </div>
         {host && (
-          <>
+          <div>
             <dt>Contract message</dt>
             <dd>
               “{host.message}”
@@ -114,16 +118,18 @@ function FailurePoint({
                 </span>
               )}
             </dd>
-          </>
+          </div>
         )}
         {node && node.arguments !== null && (
-          <>
+          <div>
             <dt>Called with</dt>
             <dd className={styles.mono}>{JSON.stringify(node.arguments)}</dd>
-          </>
+          </div>
         )}
-        <dt>How to fix</dt>
-        <dd>{report.diagnostic.action}</dd>
+        <div>
+          <dt>How to fix</dt>
+          <dd>{report.diagnostic.action}</dd>
+        </div>
       </dl>
     </div>
   );
@@ -310,6 +316,35 @@ function Metric({
     </div>
   );
 }
+function CpuUsage({ report }: { report: DebugReport }) {
+  const { cpu, cpuConsumed } = report.resources;
+  const used = Number(cpuConsumed.value);
+  const budget = Number(cpu.value);
+  if (cpuConsumed.value === null || cpu.value === null || !(budget > 0))
+    return (
+      <p>
+        No CPU usage bar is available without measured consumption and a
+        comparable budget.
+      </p>
+    );
+  const percent = Math.min(100, Math.round((used / budget) * 1000) / 10);
+  return (
+    <>
+      <div
+        className={styles.feeBar}
+        role="img"
+        aria-label={`CPU used ${percent}% of its instruction budget.`}
+      >
+        <span style={{ width: `${percent}%` }} />
+        <span style={{ width: `${100 - percent}%` }} />
+      </div>
+      <p className={styles.legend}>
+        CPU used {percent}% of its budget ({used.toLocaleString()} of{" "}
+        {budget.toLocaleString()} instructions).
+      </p>
+    </>
+  );
+}
 function Fees({ report }: { report: DebugReport }) {
   const { fees } = report.resources;
   const inclusion = fees.inclusion.value;
@@ -321,13 +356,17 @@ function Fees({ report }: { report: DebugReport }) {
     /^\d+$/.test(String(resource));
   const total = complete ? BigInt(inclusion) + BigInt(resource) : 0n;
   const resourcePercent =
-    complete && total > 0n
+    complete && total > 0n && fees.total.meaning === "estimate"
       ? Number((BigInt(resource) * 10000n) / total) / 100
       : null;
   return (
     <>
       <div className={styles.total}>
-        <span>Total fee · {fees.total.meaning}</span>
+        <span>
+          {fees.total.meaning === "consumed"
+            ? "Total fee · charged by the network"
+            : `Total fee · ${fees.total.meaning}`}
+        </span>
         <strong>{xlm(fees.total.value)}</strong>
       </div>
       {resourcePercent !== null && (
@@ -556,10 +595,7 @@ function Cards({ report }: { report: DebugReport | null }) {
               <Metric label="Disk read" metric={report.resources.diskRead} />
               <Metric label="Write" metric={report.resources.write} />
             </dl>
-            <p>
-              No CPU or RAM usage bar is available without measured consumption
-              and a comparable limit.
-            </p>
+            <CpuUsage report={report} />
           </>
         ) : (
           empty
@@ -915,7 +951,10 @@ export default function Page() {
           <Provenance report={report} />
           {report.outcome === "failed" ? (
             <div className={styles.whyFailed}>
-              <p className={styles.failureStep}>Why did it fail?</p>
+              <p className={styles.failureStep}>
+                <span className={styles.failurePill}>✕ Failed</span>
+                Why did it fail?
+              </p>
               <p className={styles.failureHeadline}>
                 Failed because: {failureTitle(report)}
               </p>

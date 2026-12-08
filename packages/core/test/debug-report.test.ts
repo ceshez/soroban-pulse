@@ -625,7 +625,11 @@ test("history is a ledger-bound recorded report with nonce evidence, never a res
   assert.equal(report.authorizations.entries[0]?.validationScope, "history");
   assert.equal(report.envelopeXdr, response.envelopeXdr.toXdr("base64"));
   assert.equal(report.recordedStatus, "SUCCESS");
-  assert.equal(report.resources.fees.total.value, null);
+  // A recorded transaction reports what the network actually charged and
+  // (the resource fee comes from its Soroban data when present).
+  assert.equal(report.resources.fees.total.value, "100");
+  assert.equal(report.resources.fees.total.meaning, "consumed");
+  assert.equal(report.resources.fees.total.source, "result_fee_charged");
   assert.doesNotThrow(() => JSON.stringify(report));
 });
 

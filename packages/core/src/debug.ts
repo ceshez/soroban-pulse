@@ -582,15 +582,43 @@ function metric(
 ): DebugMetric {
   return { value, unit, meaning, source, unavailableReason: null };
 }
+// The host emits `core_metrics` diagnostic events with measured usage
+// (e.g. cpu_insn, mem_byte) when diagnostics are enabled for the transaction.
+function coreMetric(events: xdr.DiagnosticEvent[], name: string) {
+  for (const { event } of events) {
+    if (event.type.name !== "diagnostic" || event.body.type !== "v0") continue;
+    const { topics, data } = event.body.v0;
+    if (
+      topics.length === 2 &&
+      topics[0]?.type === "scvSymbol" &&
+      topics[0].sym.toString() === "core_metrics" &&
+      topics[1]?.type === "scvSymbol" &&
+      topics[1].sym.toString() === name &&
+      data.type === "scvU64"
+    )
+      return String(data.u64);
+  }
+  return null;
+}
 function resources(
   data: xdr.SorobanTransactionData | null,
   resourceFee: string | null,
   envelopeFee: string,
   inputData: xdr.SorobanTransactionData | null,
+  events: xdr.DiagnosticEvent[] = [],
+  feeCharged: string | null = null,
 ): DebugReport["resources"] {
   // XDR defines inclusionFee = tx.fee - resourceFee. Neither is actual resource consumption.
   const inclusion = BigInt(envelopeFee) - (inputData?.resourceFee ?? 0n);
   const validInclusion = inclusion >= 0n;
+  const cpuMeasured = coreMetric(events, "cpu_insn");
+  const ramMeasured = coreMetric(events, "mem_byte");
+  // A recorded transaction carries its declared resource fee in its Soroban
+  // data even when the RPC returns no simulation estimate.
+  const declaredResource =
+    resourceFee === null && feeCharged !== null && inputData
+      ? inputData.resourceFee.toString()
+      : null;
   return {
     cpu: data
       ? metric(
@@ -604,16 +632,27 @@ function resources(
           "budget",
           "No Soroban instruction budget was returned.",
         ),
-    cpuConsumed: missingMetric(
-      "instructions",
-      "consumed",
-      "This provider response does not expose measured CPU consumption.",
-    ),
-    ram: missingMetric(
-      "bytes",
-      "consumed",
-      "This provider response does not expose measured RAM consumption or a comparable limit.",
-    ),
+    cpuConsumed:
+      cpuMeasured !== null
+        ? metric(
+            Number(cpuMeasured),
+            "instructions",
+            "consumed",
+            "core_metrics_event",
+          )
+        : missingMetric(
+            "instructions",
+            "consumed",
+            "This provider response does not expose measured CPU consumption.",
+          ),
+    ram:
+      ramMeasured !== null
+        ? metric(Number(ramMeasured), "bytes", "consumed", "core_metrics_event")
+        : missingMetric(
+            "bytes",
+            "consumed",
+            "This provider response does not expose measured RAM consumption or a comparable limit.",
+          ),
     diskRead: data
       ? metric(
           data.resources.diskReadBytes,
@@ -644,26 +683,40 @@ function resources(
             "The envelope fee is smaller than its resource allocation.",
           ),
       resource:
-        resourceFee === null
-          ? missingMetric(
+        declaredResource !== null
+          ? metric(
+              declaredResource,
               "stroops",
-              "estimate",
-              "No resource-fee estimate was returned.",
+              "budget",
+              "soroban_transaction_data",
             )
-          : metric(resourceFee, "stroops", "estimate", "rpc_min_resource_fee"),
+          : resourceFee === null
+            ? missingMetric(
+                "stroops",
+                "estimate",
+                "No resource-fee estimate was returned.",
+              )
+            : metric(
+                resourceFee,
+                "stroops",
+                "estimate",
+                "rpc_min_resource_fee",
+              ),
       total:
-        resourceFee === null || !validInclusion
-          ? missingMetric(
-              "stroops",
-              "estimate",
-              "A complete fee estimate needs resource and inclusion amounts.",
-            )
-          : metric(
-              (BigInt(resourceFee) + inclusion).toString(),
-              "stroops",
-              "estimate",
-              "inclusion_budget_plus_resource_estimate",
-            ),
+        feeCharged !== null
+          ? metric(feeCharged, "stroops", "consumed", "result_fee_charged")
+          : resourceFee === null || !validInclusion
+            ? missingMetric(
+                "stroops",
+                "estimate",
+                "A complete fee estimate needs resource and inclusion amounts.",
+              )
+            : metric(
+                (BigInt(resourceFee) + inclusion).toString(),
+                "stroops",
+                "estimate",
+                "inclusion_budget_plus_resource_estimate",
+              ),
     },
   };
 }
@@ -731,6 +784,7 @@ function buildReport(
   data: xdr.SorobanTransactionData | null,
   resourceFee: string | null,
   nonceCreations: xdr.LedgerEntry[] = [],
+  feeCharged: string | null = null,
 ): DebugReport {
   const tx = innerTransaction(network, value);
   const diagnostic = diagnose(error, events);
@@ -790,7 +844,14 @@ function buildReport(
     },
     calls: callsFromEvents(events),
     footprint: footprint(data),
-    resources: resources(data, resourceFee, tx.fee, transactionData(tx)),
+    resources: resources(
+      data,
+      resourceFee,
+      tx.fee,
+      transactionData(tx),
+      events,
+      feeCharged,
+    ),
     authorization: auth.map((entry) => entry.toJson()),
     diagnosticEvents: events.map((event) => event.toJson()),
     transactionData: data?.toJson() ?? null,
@@ -947,6 +1008,7 @@ export async function getTransactionByHash(
           ),
         )
       : [],
+    String(response.resultXdr.feeCharged),
   );
   return {
     ...report,

@@ -1,7 +1,7 @@
 {
   "fixtureOnly": true,
   "actualIdeExecuted": false,
-  "checkedAt": "2026-12-07T20:14:03.775Z",
+  "checkedAt": "2026-12-08T06:04:07.160Z",
   "cases": [
     {
       "network": "testnet",
@@ -824,7 +824,7 @@
         "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       "equal": true,
-      "sha256": "1bd0d07f2e0c9647ee3450989441f40f4e46c9477f2510290417cda7a448cf86",
+      "sha256": "77660fc218a7f0d83cab38d6f7d228e1e5f3e1fdd328add1faf7bcaecd36b35d",
       "expected": {
         "network": "testnet",
         "origin": "history",
@@ -1032,18 +1032,18 @@
               "unavailableReason": null
             },
             "resource": {
-              "value": null,
+              "value": "1000",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "No resource-fee estimate was returned."
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
             },
             "total": {
-              "value": null,
+              "value": "100",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              "meaning": "consumed",
+              "source": "result_fee_charged",
+              "unavailableReason": null
             }
           }
         },
@@ -1426,7 +1426,7 @@
         "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       "equal": true,
-      "sha256": "9ea896cb1b740a89f03c11312cbf005ed069e99159265edf2b2ab564e3462bf3",
+      "sha256": "75047165ba6ebe062c1d713a61d32b1128bed359ce445cf96fd0a490987e5ad0",
       "expected": {
         "network": "testnet",
         "origin": "history",
@@ -1590,18 +1590,18 @@
               "unavailableReason": null
             },
             "resource": {
-              "value": null,
+              "value": "1000",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "No resource-fee estimate was returned."
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
             },
             "total": {
-              "value": null,
+              "value": "100",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              "meaning": "consumed",
+              "source": "result_fee_charged",
+              "unavailableReason": null
             }
           }
         },
@@ -2711,7 +2711,7 @@
         "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       "equal": true,
-      "sha256": "505fd434852a9eec32e82cc51ddc125fb04da597ed69e425680287af95e1edde",
+      "sha256": "5e0208bcea0e0182c87148ebe397721e3e4c09665c5acc3b54a50b3657dcb502",
       "expected": {
         "network": "mainnet",
         "origin": "history",
@@ -2919,18 +2919,18 @@
               "unavailableReason": null
             },
             "resource": {
-              "value": null,
+              "value": "1000",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "No resource-fee estimate was returned."
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
             },
             "total": {
-              "value": null,
+              "value": "100",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              "meaning": "consumed",
+              "source": "result_fee_charged",
+              "unavailableReason": null
             }
           }
         },
@@ -3313,7 +3313,7 @@
         "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       "equal": true,
-      "sha256": "f786787fb012b34cb0d3a1abb5672c6870b4969e51de1c21703fe1d821aaa85c",
+      "sha256": "fcec4114cfc5e8a9c3ad98ae0916f46a538a295d53d8377c7497d0769c405438",
       "expected": {
         "network": "mainnet",
         "origin": "history",
@@ -3477,18 +3477,18 @@
               "unavailableReason": null
             },
             "resource": {
-              "value": null,
+              "value": "1000",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "No resource-fee estimate was returned."
+              "meaning": "budget",
+              "source": "soroban_transaction_data",
+              "unavailableReason": null
             },
             "total": {
-              "value": null,
+              "value": "100",
               "unit": "stroops",
-              "meaning": "estimate",
-              "source": "unavailable",
-              "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              "meaning": "consumed",
+              "source": "result_fee_charged",
+              "unavailableReason": null
             }
           }
         },
