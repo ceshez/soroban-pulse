@@ -46,6 +46,15 @@ Con Cursor y Claude Desktop, M1-18 queda aceptado.
 
 ## Cursor · fixture G9 no cargado · 2026-12-07
 
-Cursor solo expuso `user-soroban-pulse` (config global); `soroban-pulse-g9-fixture` del `.cursor/mcp.json` del proyecto no se cargó. Se añadió temporalmente el fixture a `~/.cursor/mcp.json` para repetir la prueba. Pendiente: el prompt G9 en Cursor.
+Cursor solo expuso `user-soroban-pulse` (config global); `soroban-pulse-g9-fixture` del `.cursor/mcp.json` del proyecto no se cargó. Se intentó añadirlo a `~/.cursor/mcp.json`, pero la entrada tenía un escape inválido y se restauró la configuración original. El fixture del proyecto se activó desde **Customize → MCP**, la ruta de esta versión de Cursor (marca Grok Build), y quedó Connected con 2 herramientas.
+
+## Cursor · fixture G9 completado · 2026-12-07
+
+Cursor ejecutó las cuatro llamadas del prompt `g9-manual-parity.md` con `soroban-pulse-g9-fixture`:
+
+- TTL testnet y mainnet, con `JSON.stringify`, coinciden en sha256 con `ttl/disparate` de `g9-parity.json` (`97c24c33…eea5` y `a4f8ea7e…cefe`).
+- Debug testnet y mainnet: `origin=history`, `observedLedger=99`, `outcome=success`, `recordedStatus=SUCCESS`, dos autorizaciones firmadas, árbol `run → nested`, footprint de 84 bytes y el entero `9007199254740993` como texto. Igual por contenido que en Claude Desktop y en el fixture.
+
+G9 queda aceptado en Claude Desktop y Cursor.
 
 G9 y M1-18 siguen en curso. Siguiente paso: reiniciar los servidores locales para cargar el build nuevo, repetir los prompts de `g9-manual-parity.md` y `m1-18-manual-acceptance.md` en ambos clientes, y comparar los JSON completos. El segundo bloque de texto contiene la misma información que `structuredContent` y puede usarse para el cotejo. No sustituir esa aceptación por el smoke SDK.
