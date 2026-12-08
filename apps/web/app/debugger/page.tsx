@@ -16,7 +16,7 @@ import type {
 } from "@pulse/core";
 import { useNetwork } from "../workspace";
 import PillSelect from "../pill-select";
-import { debugExamples } from "./examples";
+import { debugExamples, failureExamples } from "./examples";
 import styles from "./debugger.module.css";
 
 const short = (value: string | null) =>
@@ -687,6 +687,29 @@ export default function Page() {
             Discover auth · live (record)
           </button>
         </div>
+        {network === "testnet" && (
+          <div className="examples" aria-label="Failure examples">
+            {failureExamples.map((example) => (
+              <button
+                key={example.label}
+                onClick={() => {
+                  invalidate();
+                  setInput("xdr");
+                  setValues({ ...values, xdr: example.xdr });
+                  setAuthMode(example.authMode);
+                  void inspect(
+                    "simulate",
+                    example.xdr,
+                    false,
+                    example.authMode,
+                  );
+                }}
+              >
+                {example.label} · live
+              </button>
+            ))}
+          </div>
+        )}
         {error && (
           <p className="error" role="alert">
             {error}

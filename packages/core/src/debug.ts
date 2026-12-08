@@ -264,6 +264,14 @@ function diagnose(
         "The host attempted to access a ledger key outside the declared footprint.";
       action =
         "Include the required key with the correct read/write access and simulate again.";
+    } else if (
+      storageCause === "missing_entry" &&
+      /non-existing value for contract instance/i.test(text)
+    ) {
+      explanation =
+        "The called contract has no instance on this network: it was never deployed here, or its instance entry is no longer available.";
+      action =
+        "Check the contract ID and the selected network. If the contract existed, check its instance TTL before considering restoration.";
     } else if (storageCause === "missing_entry") {
       explanation =
         "The host reported a missing storage value. This does not establish that the entry was archived.";
@@ -284,7 +292,44 @@ function diagnose(
       evidence,
     };
   }
+  if (category === "host") {
+    const text = evidence.join(" ");
+    const hostMessage = eventMessage(eventEvidence);
+    const contractCode = /Error\(Contract, #(\d+)\)/.exec(text)?.[1];
+    const missingSymbol = /symbol not found[^"]*",\s*"([^"]+)"/i.exec(
+      text,
+    )?.[1];
+    if (contractCode) {
+      explanation = hostMessage
+        ? `The contract rejected the call with its own error #${contractCode}: "${hostMessage}".`
+        : `The contract rejected the call with its own error #${contractCode}.`;
+      action =
+        "Find the failing call in the call tree and compare its arguments and the accounts involved with that contract's documented error codes.";
+    } else if (/UnexpectedType/i.test(text)) {
+      explanation =
+        "An argument does not match the type the called function expects.";
+      action =
+        "Compare each argument's type with the contract interface (for example i128 versus u32) and rebuild the envelope.";
+    } else if (missingSymbol) {
+      explanation = `The function "${missingSymbol}" does not exist on the called contract.`;
+      action = "Check the function name and the contract interface.";
+    } else if (hostMessage) {
+      explanation = `The host could not complete this invocation: "${hostMessage}".`;
+    }
+  }
   return { category, rawCode: error, explanation, action, evidence };
+}
+function eventMessage(eventEvidence: readonly string[]): string | undefined {
+  for (const item of eventEvidence) {
+    try {
+      const { data } = JSON.parse(item) as { data?: unknown };
+      const first = Array.isArray(data) ? data[0] : data;
+      if (typeof first === "string" && first) return first;
+    } catch {
+      // Evidence entries that are not JSON carry no message.
+    }
+  }
+  return undefined;
 }
 export function explainSimulationError(error: string) {
   const diagnostic = diagnose(error);

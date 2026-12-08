@@ -440,6 +440,66 @@ test("host error events refine generic failure and distinguish missing storage f
   assert.match(missing.diagnostic.explanation, /does not establish.*archived/);
 });
 
+test("host errors explain contract codes, argument types, unknown functions and missing contracts from event messages", async () => {
+  const errorEvent = (code: xdr.ScError, data: xdr.ScVal) =>
+    event(
+      [xdr.ScVal.scvSymbol("error"), xdr.ScVal.scvError(code)],
+      data,
+      contract,
+      false,
+    );
+  const contractError = await simulate(
+    failure("HostError: Error(Contract, #10)", [
+      errorEvent(
+        xdr.ScError.sceContract(10),
+        xdr.ScVal.scvVec([
+          xdr.ScVal.scvString("balance is not sufficient to spend"),
+          xdr.ScVal.scvI32(5),
+        ]),
+      ),
+    ]),
+  );
+  assert.equal(contractError.diagnostic.category, "host");
+  assert.match(
+    contractError.diagnostic.explanation,
+    /own error #10: "balance is not sufficient to spend"/,
+  );
+  const wrongType = await simulate(
+    failure("HostError: Error(Value, UnexpectedType)"),
+  );
+  assert.match(wrongType.diagnostic.explanation, /does not match the type/);
+  const unknownFunction = await simulate(
+    failure("HostError: Error(Value, InvalidInput)", [
+      errorEvent(
+        xdr.ScError.sceValue(xdr.ScErrorCode.scecInvalidInput),
+        xdr.ScVal.scvVec([
+          xdr.ScVal.scvString("symbol not found in slice of strs"),
+          xdr.ScVal.scvSymbol("transfr"),
+        ]),
+      ),
+    ]),
+  );
+  assert.match(
+    unknownFunction.diagnostic.explanation,
+    /"transfr" does not exist/,
+  );
+  const missingContract = await simulate(
+    failure("HostError: Error(Storage, MissingValue)", [
+      errorEvent(
+        xdr.ScError.sceStorage(xdr.ScErrorCode.scecMissingValue),
+        xdr.ScVal.scvString(
+          "trying to get non-existing value for contract instance",
+        ),
+      ),
+    ]),
+  );
+  assert.equal(missingContract.diagnostic.storageCause, "missing_entry");
+  assert.match(
+    missingContract.diagnostic.explanation,
+    /no instance on this network/,
+  );
+});
+
 test("restore preamble preserves simulation success and identifies the storage prerequisite without inventing a HostError", async () => {
   const report = await simulate({
     ...success(),

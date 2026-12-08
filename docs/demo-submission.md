@@ -11,7 +11,7 @@
 
 1. Abrir `/ttl` en Testnet y elegir Healthy contract. Mostrar TTL separado de instancia/WASM, ledger, tiempo estimado y riesgo. Elegir At risk contract para mostrar el semáforo ámbar. Repetir en Mainnet con un contrato de esa red.
 2. Abrir Recorded expiry y señalar explícitamente que es un ejemplo grabado; no permite renovar.
-3. En `/debugger`, usar el ejemplo de autorización. Mostrar diagnóstico, origen de simulación, auth, llamadas observadas, footprint y recursos disponibles. Los datos ausentes no se presentan como cero.
+3. En `/debugger` (Testnet), usar los ejemplos de fallo: Insufficient balance, Sender account missing, Contract not deployed, Wrong argument type y Unknown function. Cada uno simula en vivo, explica el error con el mensaje real del host y marca la llamada exacta con FAILED HERE en el árbol de llamadas. Catálogo verificado con `scripts/probe-debug-failures.mjs` (docs/evidence/debug-failure-catalogue.json). Después, usar el ejemplo de autorización. Mostrar diagnóstico, origen de simulación, auth, llamadas observadas, footprint y recursos disponibles. Los datos ausentes no se presentan como cero.
 4. En `/xdr`, mostrar conversión e inspección del envelope.
 5. En `/mcp`, copiar la URL para el cliente compatible o la configuración stdio. Las herramientas disponibles son `check_contract_ttl` y `debug_soroban_xdr`, ambas de solo lectura y con red explícita. Mostrar una llamada desde Cursor o Claude Desktop.
 

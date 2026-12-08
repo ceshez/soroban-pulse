@@ -1,0 +1,1176 @@
+{
+  "capturedAt": "2026-12-08T04:19:56.591Z",
+  "base": "http://localhost:3001",
+  "mode": "read-only simulations; no submissions",
+  "results": [
+    {
+      "network": "testnet",
+      "name": "insufficient-balance",
+      "input": {
+        "authMode": "record",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAw11wKZpOW0dWsaQJIHsLq9ftY/XLlKNHJp7eoWY3cCIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAACRhOcqAAAAAAAAAAAAAAAAAA"
+      },
+      "status": 200,
+      "body": {
+        "result": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6135988,
+          "outcome": "failed",
+          "error": "HostError: Error(Contract, #10)",
+          "explanation": "The contract rejected the call with its own error #10: \"resulting balance is not within the allowed range\". Find the failing call in the call tree and compare its arguments and the accounts involved with that contract's documented error codes.",
+          "diagnostic": {
+            "category": "host",
+            "rawCode": "HostError: Error(Contract, #10)",
+            "explanation": "The contract rejected the call with its own error #10: \"resulting balance is not within the allowed range\".",
+            "action": "Find the failing call in the call tree and compare its arguments and the accounts involved with that contract's documented error codes.",
+            "evidence": [
+              "HostError: Error(Contract, #10)",
+              "{\"code\":{\"contract\":10},\"data\":[\"resulting balance is not within the allowed range\",\"10000000\",\"-9900000112432\",\"9223372036854775807\"]}"
+            ]
+          },
+          "authMode": "record",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "transfer",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GDBV24BJTJHFWR2WWGSASID3BOV5P3LD6XFZJI2HE2PN5ILGG5YCEZAF",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "10000000000000"
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAw11wKZpOW0dWsaQJIHsLq9ftY/XLlKNHJp7eoWY3cCIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAACRhOcqAA",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "transfer"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GDBV24BJTJHFWR2WWGSASID3BOV5P3LD6XFZJI2HE2PN5ILGG5YCEZAF"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "10000000000000"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "contract": 10
+                        }
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "string": "resulting balance is not within the allowed range"
+                        },
+                        {
+                          "i64": "10000000"
+                        },
+                        {
+                          "i64": "-9900000112432"
+                        },
+                        {
+                          "i64": "9223372036854775807"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "transfer",
+                            "args": [
+                              {
+                                "address": "GDBV24BJTJHFWR2WWGSASID3BOV5P3LD6XFZJI2HE2PN5ILGG5YCEZAF"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "10000000000000"
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAw11wKZpOW0dWsaQJIHsLq9ftY/XLlKNHJp7eoWY3cCIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAACRhOcqAAAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "network": "testnet",
+      "name": "account-missing",
+      "input": {
+        "authMode": "record",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAOjUpRAAAAAAAAAAAAAAAAAA"
+      },
+      "status": 200,
+      "body": {
+        "result": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6135988,
+          "outcome": "failed",
+          "error": "HostError: Error(Contract, #6)",
+          "explanation": "The contract rejected the call with its own error #6: \"account entry is missing\". Find the failing call in the call tree and compare its arguments and the accounts involved with that contract's documented error codes.",
+          "diagnostic": {
+            "category": "host",
+            "rawCode": "HostError: Error(Contract, #6)",
+            "explanation": "The contract rejected the call with its own error #6: \"account entry is missing\".",
+            "action": "Find the failing call in the call tree and compare its arguments and the accounts involved with that contract's documented error codes.",
+            "evidence": [
+              "HostError: Error(Contract, #6)",
+              "{\"code\":{\"contract\":6},\"data\":[\"account entry is missing\",\"GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA\"]}"
+            ]
+          },
+          "authMode": "record",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "transfer",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  "1000000000000"
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAOjUpRAA",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "transfer"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "i128": "1000000000000"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "contract": 6
+                        }
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "string": "account entry is missing"
+                        },
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "transfer",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "i128": "1000000000000"
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAoAAAAAAAAAAAAAAOjUpRAAAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "network": "testnet",
+      "name": "contract-not-found",
+      "input": {
+        "authMode": "enforce",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkAAAAHYmFsYW5jZQAAAAABAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAAAAAAAA="
+      },
+      "status": 200,
+      "body": {
+        "result": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6135988,
+          "outcome": "failed",
+          "error": "HostError: Error(Storage, MissingValue)",
+          "explanation": "The called contract has no instance on this network: it was never deployed here, or its instance entry is no longer available. Check the contract ID and the selected network. If the contract existed, check its instance TTL before considering restoration.",
+          "diagnostic": {
+            "category": "storage",
+            "storageCause": "missing_entry",
+            "rawCode": "HostError: Error(Storage, MissingValue)",
+            "explanation": "The called contract has no instance on this network: it was never deployed here, or its instance entry is no longer available.",
+            "action": "Check the contract ID and the selected network. If the contract existed, check its instance TTL before considering restoration.",
+            "evidence": [
+              "HostError: Error(Storage, MissingValue)",
+              "{\"code\":{\"storage\":\"missing_value\"},\"data\":\"trying to get non-existing value for contract instance\"}"
+            ]
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L",
+                "function": "balance",
+                "parentId": null,
+                "children": [],
+                "arguments": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkAAAAPAAAAB2JhbGFuY2UAAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "0909090909090909090909090909090909090909090909090909090909090909"
+                      },
+                      {
+                        "symbol": "balance"
+                      }
+                    ],
+                    "data": {
+                      "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "storage": "missing_value"
+                        }
+                      }
+                    ],
+                    "data": {
+                      "string": "trying to get non-existing value for contract instance"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L",
+                            "function_name": "balance",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkAAAAHYmFsYW5jZQAAAAABAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAAAAAAAAAAAAA="
+        }
+      }
+    },
+    {
+      "network": "testnet",
+      "name": "wrong-argument-type",
+      "input": {
+        "authMode": "record",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAMAAAAFAAAAAAAAAAAAAAAA"
+      },
+      "status": 200,
+      "body": {
+        "result": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6135988,
+          "outcome": "failed",
+          "error": "HostError: Error(Value, UnexpectedType)",
+          "explanation": "An argument does not match the type the called function expects. Compare each argument's type with the contract interface (for example i128 versus u32) and rebuild the envelope.",
+          "diagnostic": {
+            "category": "host",
+            "rawCode": "HostError: Error(Value, UnexpectedType)",
+            "explanation": "An argument does not match the type the called function expects.",
+            "action": "Compare each argument's type with the contract interface (for example i128 versus u32) and rebuild the envelope.",
+            "evidence": ["HostError: Error(Value, UnexpectedType)"]
+          },
+          "authMode": "record",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "transfer",
+                "parentId": null,
+                "children": [],
+                "arguments": [
+                  "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+                  "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                  5
+                ],
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAACHRyYW5zZmVyAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAMAAAAF",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "transfer"
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                        },
+                        {
+                          "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                        },
+                        {
+                          "u32": 5
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "transfer",
+                            "args": [
+                              {
+                                "address": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA"
+                              },
+                              {
+                                "address": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H"
+                              },
+                              {
+                                "u32": 5
+                              }
+                            ]
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAASAAAAAAAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAMAAAAFAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "network": "testnet",
+      "name": "unknown-function",
+      "input": {
+        "authMode": "enforce",
+        "value": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHdHJhbnNmcgAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "status": 200,
+      "body": {
+        "result": {
+          "network": "testnet",
+          "origin": "simulation",
+          "observedLedger": 6135989,
+          "outcome": "failed",
+          "error": "HostError: Error(Value, InvalidInput)",
+          "explanation": "The function \"transfr\" does not exist on the called contract. Check the function name and the contract interface.",
+          "diagnostic": {
+            "category": "host",
+            "rawCode": "HostError: Error(Value, InvalidInput)",
+            "explanation": "The function \"transfr\" does not exist on the called contract.",
+            "action": "Check the function name and the contract interface.",
+            "evidence": [
+              "HostError: Error(Value, InvalidInput)",
+              "{\"code\":{\"value\":\"invalid_input\"},\"data\":[\"symbol not found in slice of strs\",\"transfr\"]}"
+            ]
+          },
+          "authMode": "enforce",
+          "authorizations": {
+            "entries": [],
+            "unavailableReason": "No authorization entries are available; absence does not establish that no authorization is required."
+          },
+          "envelopeSignatures": {
+            "count": 0,
+            "validation": "unavailable",
+            "evidence": "Signature bytes in the inner transaction envelope are not validated by this simulation report."
+          },
+          "calls": {
+            "mode": "tree",
+            "nodes": [
+              {
+                "id": "call-0",
+                "order": 0,
+                "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "function": "transfr",
+                "parentId": null,
+                "children": [],
+                "arguments": null,
+                "argumentsNote": "Diagnostic data preserves the host argument packing; a single vector argument and multiple packed arguments may be ambiguous.",
+                "xdr": "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAg15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAPAAAAB3RyYW5zZnIAAAAAAQ==",
+                "successful": false,
+                "returned": false
+              }
+            ],
+            "unavailableReason": null
+          },
+          "footprint": {
+            "readOnly": [],
+            "readWrite": [],
+            "count": null,
+            "serializedBytes": null,
+            "measurement": "Sum of serialized ledger-key XDR bytes, excluding vector framing. This is not ledger-entry size or rent weight.",
+            "source": "soroban_transaction_data",
+            "unavailableReason": "No Soroban footprint was returned; empty lists do not imply zero accessed keys."
+          },
+          "resources": {
+            "cpu": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No Soroban instruction budget was returned."
+            },
+            "cpuConsumed": {
+              "value": null,
+              "unit": "instructions",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured CPU consumption."
+            },
+            "ram": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "consumed",
+              "source": "unavailable",
+              "unavailableReason": "This provider response does not expose measured RAM consumption or a comparable limit."
+            },
+            "diskRead": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No disk-read budget was returned."
+            },
+            "write": {
+              "value": null,
+              "unit": "bytes",
+              "meaning": "budget",
+              "source": "unavailable",
+              "unavailableReason": "No write budget was returned."
+            },
+            "fees": {
+              "inclusion": {
+                "value": "100",
+                "unit": "stroops",
+                "meaning": "budget",
+                "source": "envelope_declared_fee",
+                "unavailableReason": null
+              },
+              "resource": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "No resource-fee estimate was returned."
+              },
+              "total": {
+                "value": null,
+                "unit": "stroops",
+                "meaning": "estimate",
+                "source": "unavailable",
+                "unavailableReason": "A complete fee estimate needs resource and inclusion amounts."
+              }
+            }
+          },
+          "authorization": [],
+          "diagnosticEvents": [
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": null,
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fn_call"
+                      },
+                      {
+                        "bytes": "d7928b72c2703ccfeaf7eb9ff4ef4d504a55a8b979fc9b450ea2c842b4d1ce61"
+                      },
+                      {
+                        "symbol": "transfr"
+                      }
+                    ],
+                    "data": "void"
+                  }
+                }
+              }
+            },
+            {
+              "in_successful_contract_call": false,
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "diagnostic",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "error"
+                      },
+                      {
+                        "error": {
+                          "value": "invalid_input"
+                        }
+                      }
+                    ],
+                    "data": {
+                      "vec": [
+                        {
+                          "string": "symbol not found in slice of strs"
+                        },
+                        {
+                          "symbol": "transfr"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "transactionData": null,
+          "minResourceFee": null,
+          "envelope": {
+            "tx": {
+              "tx": {
+                "source_account": "GAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQDZ7H",
+                "fee": 100,
+                "seq_num": "1",
+                "cond": {
+                  "time": {
+                    "min_time": "0",
+                    "max_time": "0"
+                  }
+                },
+                "memo": "none",
+                "operations": [
+                  {
+                    "source_account": null,
+                    "body": {
+                      "invoke_host_function": {
+                        "host_function": {
+                          "invoke_contract": {
+                            "contract_address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                            "function_name": "transfr",
+                            "args": []
+                          }
+                        },
+                        "auth": []
+                      }
+                    }
+                  }
+                ],
+                "ext": "v0"
+              },
+              "signatures": []
+            }
+          },
+          "envelopeXdr": "AAAAAgAAAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB15KLcsJwPM/q9+uf9O9NUEpVqLl5/JtFDqLIQrTRzmEAAAAHdHJhbnNmcgAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      }
+    }
+  ]
+}
