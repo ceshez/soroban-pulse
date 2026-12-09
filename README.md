@@ -1,5 +1,8 @@
 # Soroban Pulse
 
+> [!IMPORTANT]
+> **📄 Statement of Work (v2) — Instawards:** read the [SOW online](docs/sow/README.md) or download the [original Word file](docs/sow/Soroban_Pulse_SOW_v2.docx). It covers the 30-day plan: Mainnet TTL renewal with Stellar Wallets Kit, Event Explorer + MCP event tool, and watchlist alerts with a Pro plan beta ($4,800 USD).
+
 Developer tools for inspecting Stellar/Soroban contract TTL and transactions. The project is in M1; see [state.md](state.md) for verified progress and dependencies.
 
 ## Public preview
