@@ -1544,7 +1544,7 @@ button:focus-visible {
   opacity: .29;
   vector-effect: non-scaling-stroke;
 }
-.nexar-path-track:nth-child(3) {
+.nexar-path-lane:nth-child(3) .nexar-path-track {
   opacity: .45;
 }
 .nexar-path-beam {
@@ -1558,9 +1558,9 @@ button:focus-visible {
 }
 @keyframes nexar-beam-travel {
   0% { stroke-dashoffset: 18; opacity: 0; }
-  14% { opacity: .85; }
-  82% { opacity: .85; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
+  8% { opacity: .85; }
+  42% { opacity: .85; }
+  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
 }
 
 /* The permanent heading stays readable; a short highlight moves across words. */
@@ -1589,7 +1589,15 @@ button:focus-visible {
 }
 @media (prefers-reduced-motion: no-preference) {
   .nexar-path-beam {
-    animation: nexar-beam-travel 3.6s ease-in-out both;
+    animation: nexar-beam-travel 8s linear infinite;
+  }
+  .nexar-path-lane:nth-child(2) .nexar-path-beam { animation-delay: -1.5s; }
+  .nexar-path-lane:nth-child(3) .nexar-path-beam { animation-delay: -3s; }
+  .nexar-path-lane:nth-child(4) .nexar-path-beam { animation-delay: -4.5s; }
+  .nexar-path-lane:nth-child(5) .nexar-path-beam { animation-delay: -6s; }
+  .overview-heading[data-motion-paused="true"] .nexar-path-beam {
+    animation-play-state: paused;
+    opacity: 0 !important;
   }
   .overview-word::after {
     animation: nexar-word-mark 850ms ease both;
@@ -1689,5 +1697,188 @@ button:focus-visible {
   }
   .sidebar nav a:hover .nav-icon svg {
     transform: none;
+  }
+}
+
+
+/* Ambient animation remains optional, with a readable static fallback. */
+.beam-motion-control {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 32px;
+  min-height: 32px;
+  border-color: #e4d6cb;
+  background: #fcfbf9;
+  color: var(--accent-ink);
+}
+.beam-motion-control svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.beam-motion-control:hover {
+  border-color: #e7b28d;
+  background: var(--accent-soft);
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .beam-motion-control { display: none; }
+  .nexar-path-beam { animation: none !important; opacity: 0; }
+}
+
+/* Shared secondary-page language: calm headers, clear form surfaces, and
+   restrained feedback. Do not animate ledger values or diagnostic results. */
+.main-content:not([data-workspace-page="/"]) .page-heading {
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading h1 {
+  font-weight: 650;
+  letter-spacing: -.8px;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading .eyebrow {
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading p {
+  margin-bottom: 0;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading .badge {
+  align-self: flex-start;
+  padding: 5px 10px;
+  background: #faf9f6;
+}
+.main-content:not([data-workspace-page="/"]) .panel {
+  box-shadow: 0 2px 12px #17171704;
+}
+.main-content:not([data-workspace-page="/"]) .examples button:not(:disabled),
+.main-content:not([data-workspace-page="/"]) .actions button:not(:disabled) {
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.main-content:not([data-workspace-page="/"]) .examples button:not(:disabled):hover,
+.main-content:not([data-workspace-page="/"]) .actions button:not(.primary):not(:disabled):hover {
+  border-color: #e7b28d;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.main-content:not([data-workspace-page="/"]) .card-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+.main-content:not([data-workspace-page="/"]) .card-link:hover,
+.main-content:not([data-workspace-page="/"]) .card-link:focus-visible {
+  text-decoration-color: var(--brand-orange);
+}
+.main-content:not([data-workspace-page="/"]) textarea:focus-visible {
+  border-color: #e7b28d;
+}
+
+/* XDR is an editor, not a promotional page. Keep the two original inputs
+   and every operation, with clear, contained surfaces and code output. */
+.main-content[data-workspace-page="/xdr"] .result-grid {
+  gap: 16px;
+  align-items: stretch;
+}
+.main-content[data-workspace-page="/xdr"] .result-grid > .panel {
+  display: flex;
+  flex-direction: column;
+}
+.main-content[data-workspace-page="/xdr"] .result-grid > .panel:nth-child(2) {
+  background: #faf9f6;
+}
+.main-content[data-workspace-page="/xdr"] textarea {
+  min-height: 178px;
+  flex: 1;
+  background: #fdfdfc;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.main-content[data-workspace-page="/xdr"] .actions {
+  margin-top: 16px;
+}
+.main-content[data-workspace-page="/xdr"] .panel > pre {
+  background: #f3f2ef;
+  border: 1px solid var(--line);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Roadmap pages communicate planned scope, never an active service. */
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading .badge {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: #f0d6c6;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading + .panel {
+  background: #fffaf5;
+  border-color: #efd9c8;
+  padding: 24px;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid {
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 22px;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card + .tool-card {
+  border-left: 1px solid var(--line);
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid h2 {
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card + .tool-card {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 760px) {
+  .main-content:not([data-workspace-page="/"]) .page-heading {
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .main-content[data-workspace-page="/xdr"] textarea {
+    font-size: 16px;
+  }
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading + .panel {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main-content:not([data-workspace-page="/"]) .page-heading {
+    animation: nexar-enter 220ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-content:not([data-workspace-page="/"]) .examples button,
+  .main-content:not([data-workspace-page="/"]) .actions button,
+  .main-content:not([data-workspace-page="/"]) .card-link {
+    transition: none;
   }
 }
