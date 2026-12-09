@@ -37,6 +37,7 @@ const tools = [
 export default function Overview() {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const [motionPaused, setMotionPaused] = useState(false);
   const { network } = useNetwork();
   const router = useRouter();
   function inspect(e: FormEvent) {
@@ -57,7 +58,7 @@ export default function Overview() {
   }
   return (
     <div className="nexar-overview">
-      <div className="page-heading overview-heading">
+      <div className="page-heading overview-heading" data-motion-paused={motionPaused}>
         <svg
           className="nexar-paths"
           viewBox="0 0 480 150"
@@ -66,18 +67,15 @@ export default function Overview() {
           aria-hidden="true"
           focusable="false"
         >
-          {Array.from({ length: 5 }, (_, index) => (
-            <path
-              key={index}
-              className="nexar-path-track"
-              d={`M-20 ${142 + index * 11} C100 ${135 + index * 5} 144 ${20 + index * 9} 248 ${46 + index * 8} S394 ${104 + index * 5} 500 ${-12 + index * 9}`}
-            />
-          ))}
-          <path
-            className="nexar-path-beam"
-            pathLength="100"
-            d="M-20 164 C100 145 144 38 248 62 S394 114 500 6"
-          />
+          {Array.from({ length: 5 }, (_, index) => {
+            const d = `M-20 ${142 + index * 11} C100 ${135 + index * 5} 144 ${20 + index * 9} 248 ${46 + index * 8} S394 ${104 + index * 5} 500 ${-12 + index * 9}`;
+            return (
+              <g key={index} className="nexar-path-lane">
+                <path className="nexar-path-track" d={d} />
+                <path className="nexar-path-beam" pathLength="100" d={d} />
+              </g>
+            );
+          })}
         </svg>
         <div>
           <div className="eyebrow">STELLAR DEVELOPER WORKSPACE</div>
@@ -88,6 +86,19 @@ export default function Overview() {
           </h1>
           <p>Your contracts and transactions, with the context you need.</p>
         </div>
+        <button
+          type="button"
+          className="beam-motion-control"
+          aria-label={motionPaused ? "Resume background animation" : "Pause background animation"}
+          onClick={() => setMotionPaused((paused) => !paused)}
+          title={motionPaused ? "Resume background animation" : "Pause background animation"}
+        >
+          {motionPaused ? (
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" /></svg>
+          ) : (
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5v10m6-10v10" /></svg>
+          )}
+        </button>
       </div>
       <section className="panel search-panel">
         <label className="field-label" htmlFor="universal">
