@@ -13,19 +13,19 @@ import {
 } from "react";
 import type { PulseNetwork } from "@pulse/core";
 import WalletControls from "./wallet-controls";
-import { McpServerIcon } from "./icons";
+import { McpServerIcon, WorkspaceIcon } from "./icons";
 const Context = createContext<{
   network: PulseNetwork;
   setNetwork: (n: PulseNetwork) => void;
 }>({ network: "testnet", setNetwork: () => {} });
 export const useNetwork = () => useContext(Context);
 const nav = [
-  ["/", "Overview", "⌂"],
-  ["/ttl", "TTL & Rent Guard", "◷"],
-  ["/debugger", "Simulation Debugger", "⌘"],
-  ["/xdr", "XDR Tools", "⇄"],
-  ["/watchlist", "Watchlist & Alerts", "◎"],
-  ["/events", "Event Explorer", "≋"],
+  ["/", "Overview", "overview"],
+  ["/ttl", "TTL & Rent Guard", "ttl"],
+  ["/debugger", "Simulation Debugger", "debugger"],
+  ["/xdr", "XDR Tools", "xdr"],
+  ["/watchlist", "Watchlist & Alerts", "watchlist"],
+  ["/events", "Event Explorer", "events"],
 ] as const;
 
 function NetworkSelect({
@@ -167,13 +167,12 @@ export default function Workspace({ children }: { children: ReactNode }) {
           <Link href="/" className="brand">
             <Image
               className="brand-logo"
-              src="/brand-s.png"
-              alt=""
-              width={28}
-              height={28}
+              src="/nexar-logo.svg"
+              alt="Nexar"
+              width={142}
+              height={39}
               priority
             />
-            Soroban <strong>Pulse</strong>
             <span className="badge">v0.1 beta</span>
           </Link>
           <div className="topbar-actions">
@@ -225,7 +224,7 @@ export default function Workspace({ children }: { children: ReactNode }) {
                   }
                   aria-hidden="true"
                 >
-                  {icon}
+                  <WorkspaceIcon name={icon} />
                 </span>
                 <span className="nav-label">
                   {label}
@@ -241,6 +240,7 @@ export default function Workspace({ children }: { children: ReactNode }) {
               href="/mcp"
               aria-label="MCP Server Setup"
               data-tooltip="MCP Server Setup"
+              aria-current={pathname === "/mcp" ? "page" : undefined}
             >
               <span className="footer-icon server-icon" aria-hidden="true">
                 <McpServerIcon />
