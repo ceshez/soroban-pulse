@@ -319,7 +319,7 @@ export default function Workspace({ children }: { children: ReactNode }) {
             <p>Built for Stellar developers</p>
           </div>
         </aside>
-        <main className="main-content" id="workspace-main">
+        <main className="main-content" id="workspace-main" data-workspace-page={pathname}>
           {children}
         </main>
       </div>
