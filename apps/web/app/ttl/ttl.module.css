@@ -129,3 +129,37 @@
   border-color: #e0b44c;
   background: #fff8e6;
 }
+
+/* Keep risk colours semantic; brand accents belong to interaction and scope. */
+.extend {
+  background: #fffaf5;
+  border-color: #efd9c8;
+}
+.extendHead h2 {
+  font-size: 18px;
+  letter-spacing: -.25px;
+}
+.durations button:not(:disabled):not([aria-pressed="true"]):hover {
+  background: var(--accent-soft);
+  border-color: #e7b28d;
+  color: var(--accent-ink);
+}
+.quote {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid #e9ded3;
+  border-radius: 18px;
+  padding: 16px;
+}
+.quote dd {
+  min-width: 0;
+}
+.walletMissing {
+  border-color: #e0b44c;
+  background: #fff8e6;
+}
+@media (max-width: 760px) {
+  .extendHead { gap: 12px; }
+  .durations { flex-wrap: wrap; max-width: 100%; }
+  .quote { padding: 12px; }
+}
