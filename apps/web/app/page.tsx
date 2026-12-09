@@ -3,18 +3,18 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useNetwork } from "./workspace";
-import { McpServerIcon } from "./icons";
+import { McpServerIcon, WorkspaceIcon } from "./icons";
 const tools = [
   [
     "/ttl",
-    "◷",
+    <WorkspaceIcon name="ttl" />,
     "TTL & Rent Guard",
     "Inspect instance and WASM expiration. Keep contract storage alive.",
     "Inspect a contract",
   ],
   [
     "/debugger",
-    "⌘",
+    <WorkspaceIcon name="debugger" />,
     "Simulation Debugger",
     "Understand HostError, authorization and transaction resources.",
     "Debug a transaction",
@@ -28,7 +28,7 @@ const tools = [
   ],
   [
     "/xdr",
-    "⇄",
+    <WorkspaceIcon name="xdr" />,
     "XDR Inspector",
     "Read, convert and compare transaction envelopes.",
     "Inspect XDR",
@@ -56,20 +56,24 @@ export default function Overview() {
     );
   }
   return (
-    <>
-      <div className="page-heading">
+    <div className="nexar-overview">
+      <div className="page-heading overview-heading">
+        <svg className="nexar-paths" viewBox="0 0 480 160" fill="none" aria-hidden="true" focusable="false">
+          <path d="M0 114 124 34 215 87V154L360 17V148L480 63" />
+          <path d="M25 150 154 62 246 114 385 28 480 0" />
+        </svg>
         <div>
           <div className="eyebrow">STELLAR DEVELOPER WORKSPACE</div>
           <h1>Inspect, understand, and build.</h1>
           <p>Your contracts and transactions, with the context you need.</p>
         </div>
-        <span className="badge">Public beta</span>
       </div>
       <section className="panel search-panel">
         <label className="field-label" htmlFor="universal">
           What would you like to inspect?
         </label>
         <form className="quick-search" onSubmit={inspect}>
+          <span className="overview-search-icon"><WorkspaceIcon name="search" /></span>
           <input
             id="universal"
             placeholder="Paste a Contract ID (C…) or Transaction XDR…"
@@ -83,7 +87,7 @@ export default function Overview() {
           <button className="primary">
             Inspect{" "}
             <span className="button-arrow" aria-hidden="true">
-              ↗
+              <WorkspaceIcon name="arrow" />
             </span>
           </button>
         </form>
@@ -115,9 +119,9 @@ export default function Overview() {
             <span className="tool-icon" aria-hidden="true">
               {icon}
             </span>
-            <h3>{title}</h3>
+            <h3>{title}{href === "/mcp" && <span className="ai-tag"><WorkspaceIcon name="sparkle" /> AI</span>}</h3>
             <p>{body}</p>
-            <span className="card-link">{cta} ↗</span>
+            <span className="card-link">{cta} <WorkspaceIcon name="arrow" /></span>
           </Link>
         ))}
       </div>
@@ -146,12 +150,15 @@ export default function Overview() {
           ] as const
         ).map(([href, title, body]) => (
           <Link className="tool-card" key={href} href={href}>
+            <span className="future-icon" aria-hidden="true"><WorkspaceIcon name={href === "/watchlist" ? "watchlist" : href === "/events" ? "events" : "renew"} /></span>
+            <div className="future-content">
             <h3>
               {title}
               <span className="soon">Scope of Work / Soon</span>
             </h3>
             <p>{body}</p>
-            <span className="card-link">View planned scope ↗</span>
+            <span className="card-link">View planned scope <WorkspaceIcon name="arrow" /></span>
+            </div>
           </Link>
         ))}
       </div>
@@ -159,6 +166,6 @@ export default function Overview() {
         <span>◎ Read-only tools work without an account.</span>
         <span>Nothing is signed or submitted.</span>
       </div>
-    </>
+    </div>
   );
 }
