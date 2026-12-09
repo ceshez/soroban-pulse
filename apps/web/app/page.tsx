@@ -58,13 +58,34 @@ export default function Overview() {
   return (
     <div className="nexar-overview">
       <div className="page-heading overview-heading">
-        <svg className="nexar-paths" viewBox="0 0 480 160" fill="none" aria-hidden="true" focusable="false">
-          <path d="M0 114 124 34 215 87V154L360 17V148L480 63" />
-          <path d="M25 150 154 62 246 114 385 28 480 0" />
+        <svg
+          className="nexar-paths"
+          viewBox="0 0 480 150"
+          preserveAspectRatio="xMaxYMid slice"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {Array.from({ length: 5 }, (_, index) => (
+            <path
+              key={index}
+              className="nexar-path-track"
+              d={`M-20 ${142 + index * 11} C100 ${135 + index * 5} 144 ${20 + index * 9} 248 ${46 + index * 8} S394 ${104 + index * 5} 500 ${-12 + index * 9}`}
+            />
+          ))}
+          <path
+            className="nexar-path-beam"
+            pathLength="100"
+            d="M-20 164 C100 145 144 38 248 62 S394 114 500 6"
+          />
         </svg>
         <div>
           <div className="eyebrow">STELLAR DEVELOPER WORKSPACE</div>
-          <h1>Inspect, understand, and build.</h1>
+          <h1>
+            <span className="overview-word">Inspect,</span>{" "}
+            <span className="overview-word">understand,</span> and{" "}
+            <span className="overview-word">build.</span>
+          </h1>
           <p>Your contracts and transactions, with the context you need.</p>
         </div>
       </div>
@@ -99,13 +120,13 @@ export default function Overview() {
         <div className="examples">
           <span>Try an example</span>
           <Link href="/ttl?example=recorded&network=testnet">
-            Expired contract · recorded
+            <span className="ink-underline">Expired contract · recorded</span>
           </Link>
           <Link href="/ttl?contractId=CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC&network=testnet">
-            Healthy contract · live check
+            <span className="ink-underline">Healthy contract · live check</span>
           </Link>
           <Link href="/debugger?example=auth&network=testnet">
-            Failed auth transaction
+            <span className="ink-underline">Failed auth transaction</span>
           </Link>
         </div>
       </section>
@@ -121,7 +142,10 @@ export default function Overview() {
             </span>
             <h3>{title}{href === "/mcp" && <span className="ai-tag"><WorkspaceIcon name="sparkle" /> IA</span>}</h3>
             <p>{body}</p>
-            <span className="card-link">{cta} <WorkspaceIcon name="arrow" /></span>
+            <span className="card-link">
+              <span className="ink-underline">{cta}</span>
+              <WorkspaceIcon name="arrow" />
+            </span>
           </Link>
         ))}
       </div>
@@ -157,7 +181,10 @@ export default function Overview() {
               <span className="soon">Scope of Work / Soon</span>
             </h3>
             <p>{body}</p>
-            <span className="card-link">View planned scope <WorkspaceIcon name="arrow" /></span>
+            <span className="card-link">
+              <span className="ink-underline">View planned scope</span>
+              <WorkspaceIcon name="arrow" />
+            </span>
             </div>
           </Link>
         ))}
