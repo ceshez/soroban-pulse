@@ -157,6 +157,47 @@ export default function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [network, setNetwork] = useState<PulseNetwork>("testnet");
   const [collapsed, setCollapsed] = useState(false);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+
+  // The moving highlight is decorative; the route remains the source of truth.
+  useEffect(() => {
+    const sidebar = sidebarRef.current;
+    const indicator = indicatorRef.current;
+    if (!sidebar || !indicator) return;
+
+    const active = sidebar.querySelector<HTMLAnchorElement>(
+      'a[aria-current="page"]',
+    );
+    if (!active) {
+      delete sidebar.dataset.indicatorReady;
+      return;
+    }
+
+    const measure = () => {
+      const parent = sidebar.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
+      indicator.style.width = `${rect.width}px`;
+      indicator.style.height = `${rect.height}px`;
+      indicator.style.transform = `translate3d(${rect.left - parent.left - sidebar.clientLeft + sidebar.scrollLeft}px, ${rect.top - parent.top - sidebar.clientTop + sidebar.scrollTop}px, 0)`;
+      sidebar.dataset.indicatorReady = "true";
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(sidebar);
+    observer.observe(active);
+    const nav = sidebar.querySelector("nav");
+    const footer = sidebar.querySelector(".sidebar-footer");
+    if (nav) observer.observe(nav);
+    if (footer) observer.observe(footer);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [pathname, collapsed]);
+
   return (
     <Context.Provider value={{ network, setNetwork }}>
       <div className={collapsed ? "workspace collapsed" : "workspace"}>
@@ -180,7 +221,8 @@ export default function Workspace({ children }: { children: ReactNode }) {
             <WalletControls key={network} network={network} />
           </div>
         </header>
-        <aside className="sidebar" id="workspace-sidebar">
+        <aside className="sidebar" id="workspace-sidebar" ref={sidebarRef}>
+          <div className="sidebar-indicator" ref={indicatorRef} aria-hidden="true" />
           <div className="sidebar-label">
             <span>WORKSPACE</span>
             <button
