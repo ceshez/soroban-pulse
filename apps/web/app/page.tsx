@@ -119,7 +119,7 @@ export default function Overview() {
             <span className="tool-icon" aria-hidden="true">
               {icon}
             </span>
-            <h3>{title}{href === "/mcp" && <span className="ai-tag"><WorkspaceIcon name="sparkle" /> AI</span>}</h3>
+            <h3>{title}{href === "/mcp" && <span className="ai-tag"><WorkspaceIcon name="sparkle" /> IA</span>}</h3>
             <p>{body}</p>
             <span className="card-link">{cta} <WorkspaceIcon name="arrow" /></span>
           </Link>
