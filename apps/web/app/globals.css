@@ -1094,3 +1094,428 @@ button:focus-visible {
 .debugger-workspace pre {
   margin: 6px 0;
 }
+
+
+/* Nexar visual refresh. Shared shell and presentation only. */
+:root {
+  --canvas: #f4f3f0;
+  --surface: #fff;
+  --ink: #171717;
+  --muted: #60615f;
+  --line: #dadad6;
+  --accent: #ff6a00;
+  --accent-ink: #a33d0a;
+  --accent-soft: #fff0e5;
+}
+
+.topbar {
+  background: #fcfcfb;
+}
+.brand-logo {
+  width: 126px;
+  height: auto;
+  margin-right: 4px;
+}
+.badge, .soon {
+  border-radius: 999px;
+}
+.sidebar {
+  background: #f8f8f6;
+  overflow-y: auto;
+}
+.sidebar nav a {
+  border-radius: 14px;
+}
+.sidebar nav a[aria-current="page"],
+.sidebar-footer a[aria-current="page"] {
+  background: #fbe7da;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.sidebar nav a:hover:not([aria-current="page"]),
+.sidebar-footer a:hover {
+  background: #efeeea;
+}
+.nav-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.sidebar-footer a {
+  border-radius: 10px;
+  padding: 7px 4px;
+}
+.eyebrow {
+  color: var(--accent-ink);
+}
+.main-content {
+  min-width: 0;
+}
+.page-heading h1 {
+  color: var(--ink);
+}
+.primary {
+  background: #111;
+  border-color: #111;
+}
+.primary:hover:not(:disabled) {
+  background: #333;
+  border-color: #333;
+}
+.main-content :is(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+.main-content textarea,
+.main-content input:not([type="checkbox"]):not([type="radio"]) {
+  min-width: 0;
+}
+.main-content textarea,
+.main-content pre {
+  border-radius: 14px;
+}
+.main-content .empty-result {
+  background: #faf9f6;
+  border-radius: 22px;
+}
+.panel {
+  min-width: 0;
+}
+.metric-card:nth-child(2) {
+  background: #eeede9;
+}
+
+/* Overview: grouped tools, understated orange emphasis and a light hero. */
+.nexar-overview {
+  position: relative;
+  min-width: 0;
+}
+.nexar-overview .overview-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 104px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.overview-heading > div {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+.nexar-paths {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(42%, 430px);
+  height: 100%;
+  stroke: var(--accent);
+  stroke-width: 1.15;
+  opacity: .21;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 48%);
+}
+.nexar-overview .search-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 28px;
+}
+.nexar-overview .field-label {
+  font-family: inherit;
+  text-transform: none;
+  font-size: 16px;
+  letter-spacing: -.25px;
+  margin-bottom: 12px;
+}
+.nexar-overview .quick-search {
+  min-height: 60px;
+  border-color: #d5d3ce;
+  box-shadow: 0 3px 12px #17171704;
+}
+.overview-search-icon {
+  display: inline-flex;
+  margin-left: 14px;
+  flex: 0 0 22px;
+  color: #333;
+}
+.overview-search-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.nexar-overview .quick-search input {
+  width: 100%;
+  padding-left: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.nexar-overview .button-arrow {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: white;
+}
+.button-arrow svg {
+  width: 19px;
+  height: 19px;
+}
+.nexar-overview .examples {
+  font-size: 12px;
+  gap: 8px;
+}
+.nexar-overview .examples a {
+  color: #50504f;
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 7px;
+}
+.nexar-overview .examples a:hover,
+.nexar-overview .examples a:focus-visible {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.nexar-overview .section-heading {
+  margin-top: 26px;
+  gap: 12px;
+}
+.nexar-overview .section-heading h2 {
+  font-size: 20px;
+  letter-spacing: -.45px;
+}
+.nexar-overview .tool-grid {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.nexar-overview .tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 168px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 20px;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.nexar-overview .tool-card:first-child {
+  border-radius: 23px 0 0 23px;
+}
+.nexar-overview .tool-card:last-child {
+  border-radius: 0 23px 23px 0;
+}
+.nexar-overview .tool-card + .tool-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  border-left: 1px solid var(--line);
+  pointer-events: none;
+}
+.nexar-overview .tool-card:hover,
+.nexar-overview .tool-card:focus-visible {
+  background: var(--accent-soft);
+}
+.nexar-overview .tool-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  color: var(--accent-ink);
+  background: #fff0e5;
+  border-color: #f5d9c6;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.nexar-overview .tool-card:hover .tool-icon {
+  background: #ffdfc8;
+  transform: translateY(-2px);
+}
+.nexar-overview .tool-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.3px;
+  overflow-wrap: anywhere;
+}
+.nexar-overview .tool-card p {
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+.nexar-overview .card-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.card-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 180ms ease;
+}
+.tool-card:hover .card-link svg {
+  transform: translateX(3px);
+}
+.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 600 10px/1.5 Inter, Arial, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.ai-tag svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent-ink);
+}
+.nexar-overview .future-grid {
+  background: transparent;
+}
+.nexar-overview .future-grid .tool-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 104px;
+  padding: 16px;
+}
+.future-icon {
+  display: inline-flex;
+  flex: 0 0 22px;
+  color: var(--ink);
+}
+.future-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.future-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.nexar-overview .future-grid h3 {
+  font-size: 15px;
+}
+.nexar-overview .workspace-note {
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+@keyframes nexar-enter {
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
+}
+@keyframes nexar-path-intro {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: .21; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nexar-overview .overview-heading > div,
+  .nexar-overview .search-panel,
+  .nexar-overview .tool-grid {
+    animation: nexar-enter 320ms ease-out both;
+  }
+  .nexar-paths {
+    animation: nexar-path-intro 1600ms ease-out both;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(2n+1)::before {
+    display: none;
+  }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(1) { border-radius: 23px 0 0 0; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(2) { border-radius: 0 23px 0 0; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(3) { border-radius: 0 0 0 23px; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(4) { border-radius: 0 0 23px 0; }
+  .nexar-overview .future-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nexar-overview .future-grid .tool-card + .tool-card::before {
+    left: 16px; right: 16px; top: 0; bottom: auto;
+    border-left: 0; border-top: 1px solid var(--line);
+  }
+  .nexar-overview .future-grid .tool-card:first-child { border-radius: 23px 23px 0 0; }
+  .nexar-overview .future-grid .tool-card:last-child { border-radius: 0 0 23px 23px; }
+}
+@media (max-width: 760px) {
+  .brand-logo {
+    width: 112px;
+  }
+  .sidebar-footer a {
+    justify-content: center;
+    min-height: 40px;
+  }
+  .nexar-overview .overview-heading {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+  .nexar-paths {
+    display: none;
+  }
+  .nexar-overview .overview-search-icon {
+    display: none;
+  }
+  .nexar-overview .quick-search input {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .nexar-overview .section-heading {
+    align-items: flex-start;
+  }
+  .nexar-overview .section-heading span {
+    text-align: right;
+    max-width: 84px;
+  }
+  .nexar-overview .tool-card {
+    padding: 18px;
+    min-height: 0;
+  }
+  .nexar-overview .tool-card:first-child { border-radius: 23px 23px 0 0; }
+  .nexar-overview .tool-card:last-child { border-radius: 0 0 23px 23px; }
+  .nexar-overview .tool-card + .tool-card::before {
+    top: 0;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .nexar-overview .examples a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nexar-overview .workspace-note > span {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexar-overview *,
+  .nexar-overview *::before,
+  .nexar-overview *::after,
+  .sidebar a,
+  .network-trigger,
+  .network-chevron {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
