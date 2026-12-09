@@ -7,14 +7,13 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://soroban-pulse.vercel.app"),
-  title: "Soroban Pulse",
+  title: "Nexar",
   description,
   openGraph: {
-    title: "Soroban Pulse",
+    title: "Nexar",
     description,
-    images: [{ url: "/soroban-pulse-logo.png", width: 1254, height: 1254 }],
   },
-  twitter: { card: "summary", title: "Soroban Pulse", description },
+  twitter: { card: "summary", title: "Nexar", description },
 };
 
 export default function RootLayout({
