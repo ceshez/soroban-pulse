@@ -1103,7 +1103,8 @@ button:focus-visible {
   --ink: #171717;
   --muted: #60615f;
   --line: #dadad6;
-  --accent: #ff6a00;
+  --accent: #e35728;
+  --brand-orange: #ff6a00;
   --accent-ink: #a33d0a;
   --accent-soft: #fff0e5;
 }
@@ -1121,7 +1122,6 @@ button:focus-visible {
 }
 .sidebar {
   background: #f8f8f6;
-  overflow-y: auto;
 }
 .sidebar nav a {
   border-radius: 14px;
@@ -1209,7 +1209,7 @@ button:focus-visible {
   right: 0;
   width: min(42%, 430px);
   height: 100%;
-  stroke: var(--accent);
+  stroke: var(--brand-orange);
   stroke-width: 1.15;
   opacity: .21;
   pointer-events: none;
@@ -1318,6 +1318,11 @@ button:focus-visible {
   border-left: 1px solid var(--line);
   pointer-events: none;
 }
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"] {
+  background: #fff9f4;
+}
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"]:hover,
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"]:focus-visible,
 .nexar-overview .tool-card:hover,
 .nexar-overview .tool-card:focus-visible {
   background: var(--accent-soft);
@@ -1379,7 +1384,7 @@ button:focus-visible {
 .ai-tag svg {
   width: 12px;
   height: 12px;
-  color: var(--accent-ink);
+  color: var(--brand-orange);
 }
 .nexar-overview .future-grid {
   background: transparent;
