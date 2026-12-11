@@ -1094,3 +1094,791 @@ button:focus-visible {
 .debugger-workspace pre {
   margin: 6px 0;
 }
+
+
+/* Nexar visual refresh. Shared shell and presentation only. */
+:root {
+  --canvas: #f4f3f0;
+  --surface: #fff;
+  --ink: #171717;
+  --muted: #60615f;
+  --line: #dadad6;
+  --accent: #e35728;
+  --brand-orange: #ff6a00;
+  --accent-ink: #a33d0a;
+  --accent-soft: #fff0e5;
+}
+
+.topbar {
+  background: #fcfcfb;
+}
+.brand-logo {
+  width: 126px;
+  height: auto;
+  margin-right: 4px;
+}
+.badge, .soon {
+  border-radius: 999px;
+}
+.sidebar {
+  background: #f8f8f6;
+}
+.sidebar nav a {
+  border-radius: 14px;
+}
+.sidebar nav a[aria-current="page"],
+.sidebar-footer a[aria-current="page"] {
+  background: #fbe7da;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.sidebar nav a:hover:not([aria-current="page"]),
+.sidebar-footer a:hover {
+  background: #efeeea;
+}
+.nav-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.sidebar-footer a {
+  border-radius: 10px;
+  padding: 7px 4px;
+}
+.eyebrow {
+  color: var(--accent-ink);
+}
+.main-content {
+  min-width: 0;
+}
+.page-heading h1 {
+  color: var(--ink);
+}
+.primary {
+  background: #111;
+  border-color: #111;
+}
+.primary:hover:not(:disabled) {
+  background: #333;
+  border-color: #333;
+}
+.main-content :is(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+.main-content textarea,
+.main-content input:not([type="checkbox"]):not([type="radio"]) {
+  min-width: 0;
+}
+.main-content textarea,
+.main-content pre {
+  border-radius: 14px;
+}
+.main-content .empty-result {
+  background: #faf9f6;
+  border-radius: 22px;
+}
+.panel {
+  min-width: 0;
+}
+.metric-card:nth-child(2) {
+  background: #eeede9;
+}
+
+/* Overview: grouped tools, understated orange emphasis and a light hero. */
+.nexar-overview {
+  position: relative;
+  min-width: 0;
+}
+.nexar-overview .overview-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 104px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.overview-heading > div {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+}
+.nexar-paths {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(42%, 430px);
+  height: 100%;
+  stroke: var(--brand-orange);
+  stroke-width: 1.15;
+  opacity: .21;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 48%);
+}
+.nexar-overview .search-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 28px;
+}
+.nexar-overview .field-label {
+  font-family: inherit;
+  text-transform: none;
+  font-size: 16px;
+  letter-spacing: -.25px;
+  margin-bottom: 12px;
+}
+.nexar-overview .quick-search {
+  min-height: 60px;
+  border-color: #d5d3ce;
+  box-shadow: 0 3px 12px #17171704;
+}
+.overview-search-icon {
+  display: inline-flex;
+  margin-left: 14px;
+  flex: 0 0 22px;
+  color: #333;
+}
+.overview-search-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.nexar-overview .quick-search input {
+  width: 100%;
+  padding-left: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.nexar-overview .button-arrow {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: white;
+}
+.button-arrow svg {
+  width: 19px;
+  height: 19px;
+}
+.nexar-overview .examples {
+  font-size: 12px;
+  gap: 8px;
+}
+.nexar-overview .examples a {
+  color: #50504f;
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 7px;
+}
+.nexar-overview .examples a:hover,
+.nexar-overview .examples a:focus-visible {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.nexar-overview .section-heading {
+  margin-top: 26px;
+  gap: 12px;
+}
+.nexar-overview .section-heading h2 {
+  font-size: 20px;
+  letter-spacing: -.45px;
+}
+.nexar-overview .tool-grid {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.nexar-overview .tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 168px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 20px;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.nexar-overview .tool-card:first-child {
+  border-radius: 23px 0 0 23px;
+}
+.nexar-overview .tool-card:last-child {
+  border-radius: 0 23px 23px 0;
+}
+.nexar-overview .tool-card + .tool-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  border-left: 1px solid var(--line);
+  pointer-events: none;
+}
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"] {
+  background: #fff9f4;
+}
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"]:hover,
+.nexar-overview .tool-grid:not(.future-grid) .tool-card[href="/mcp"]:focus-visible,
+.nexar-overview .tool-card:hover,
+.nexar-overview .tool-card:focus-visible {
+  background: var(--accent-soft);
+}
+.nexar-overview .tool-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  color: var(--accent-ink);
+  background: #fff0e5;
+  border-color: #f5d9c6;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.nexar-overview .tool-card:hover .tool-icon {
+  background: #ffdfc8;
+  transform: translateY(-2px);
+}
+.nexar-overview .tool-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.3px;
+  overflow-wrap: anywhere;
+}
+.nexar-overview .tool-card p {
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+.nexar-overview .card-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.card-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 180ms ease;
+}
+.tool-card:hover .card-link svg {
+  transform: translateX(3px);
+}
+.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 600 10px/1.5 Inter, Arial, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.ai-tag svg {
+  width: 12px;
+  height: 12px;
+  color: var(--brand-orange);
+}
+.nexar-overview .future-grid {
+  background: transparent;
+}
+.nexar-overview .future-grid .tool-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 104px;
+  padding: 16px;
+}
+.future-icon {
+  display: inline-flex;
+  flex: 0 0 22px;
+  color: var(--ink);
+}
+.future-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.future-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.nexar-overview .future-grid h3 {
+  font-size: 15px;
+}
+.nexar-overview .workspace-note {
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+@keyframes nexar-enter {
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
+}
+@keyframes nexar-path-intro {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: .21; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nexar-overview .overview-heading > div,
+  .nexar-overview .search-panel,
+  .nexar-overview .tool-grid {
+    animation: nexar-enter 320ms ease-out both;
+  }
+  .nexar-paths {
+    animation: nexar-path-intro 1600ms ease-out both;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(2n+1)::before {
+    display: none;
+  }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(1) { border-radius: 23px 0 0 0; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(2) { border-radius: 0 23px 0 0; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(3) { border-radius: 0 0 0 23px; }
+  .nexar-overview .tool-grid:not(.future-grid) .tool-card:nth-child(4) { border-radius: 0 0 23px 0; }
+  .nexar-overview .future-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nexar-overview .future-grid .tool-card + .tool-card::before {
+    left: 16px; right: 16px; top: 0; bottom: auto;
+    border-left: 0; border-top: 1px solid var(--line);
+  }
+  .nexar-overview .future-grid .tool-card:first-child { border-radius: 23px 23px 0 0; }
+  .nexar-overview .future-grid .tool-card:last-child { border-radius: 0 0 23px 23px; }
+}
+@media (max-width: 760px) {
+  .brand-logo {
+    width: 112px;
+  }
+  .sidebar-footer a {
+    justify-content: center;
+    min-height: 40px;
+  }
+  .nexar-overview .overview-heading {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+  .nexar-paths {
+    display: none;
+  }
+  .nexar-overview .overview-search-icon {
+    display: none;
+  }
+  .nexar-overview .quick-search input {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .nexar-overview .section-heading {
+    align-items: flex-start;
+  }
+  .nexar-overview .section-heading span {
+    text-align: right;
+    max-width: 84px;
+  }
+  .nexar-overview .tool-card {
+    padding: 18px;
+    min-height: 0;
+  }
+  .nexar-overview .tool-card:first-child { border-radius: 23px 23px 0 0; }
+  .nexar-overview .tool-card:last-child { border-radius: 0 0 23px 23px; }
+  .nexar-overview .tool-card + .tool-card::before {
+    top: 0;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .nexar-overview .examples a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nexar-overview .workspace-note > span {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexar-overview *,
+  .nexar-overview *::before,
+  .nexar-overview *::after,
+  .sidebar a,
+  .network-trigger,
+  .network-chevron {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Nexar motion polish: finite, decorative animations; no runtime package. */
+.nexar-overview .overview-heading {
+  min-height: 124px;
+}
+.nexar-paths {
+  width: min(44%, 480px);
+  height: 100%;
+  opacity: 1;
+  stroke: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 48%);
+  animation: none;
+}
+.nexar-path-track {
+  stroke: var(--brand-orange);
+  stroke-width: 1.25;
+  opacity: .29;
+  vector-effect: non-scaling-stroke;
+}
+.nexar-path-lane:nth-child(3) .nexar-path-track {
+  opacity: .45;
+}
+.nexar-path-beam {
+  stroke: var(--brand-orange);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 18;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes nexar-beam-travel {
+  0% { stroke-dashoffset: 18; opacity: 0; }
+  8% { opacity: .85; }
+  42% { opacity: .85; }
+  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+/* The permanent heading stays readable; a short highlight moves across words. */
+.overview-word {
+  display: inline-block;
+  position: relative;
+}
+.overview-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes nexar-word-mark {
+  0% { transform: scaleX(0); opacity: 0; }
+  30%, 65% { transform: scaleX(1); opacity: .85; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nexar-path-beam {
+    animation: nexar-beam-travel 8s linear infinite;
+  }
+  .nexar-path-lane:nth-child(2) .nexar-path-beam { animation-delay: -1.5s; }
+  .nexar-path-lane:nth-child(3) .nexar-path-beam { animation-delay: -3s; }
+  .nexar-path-lane:nth-child(4) .nexar-path-beam { animation-delay: -4.5s; }
+  .nexar-path-lane:nth-child(5) .nexar-path-beam { animation-delay: -6s; }
+  .overview-heading[data-motion-paused="true"] .nexar-path-beam {
+    animation-play-state: paused;
+    opacity: 0 !important;
+  }
+  .overview-word::after {
+    animation: nexar-word-mark 850ms ease both;
+  }
+  .overview-word:nth-of-type(2)::after { animation-delay: 700ms; }
+  .overview-word:nth-of-type(3)::after { animation-delay: 1400ms; }
+}
+
+/* Marker-style text links, including keyboard focus. */
+.ink-underline {
+  text-decoration: none;
+  background-image: linear-gradient(var(--brand-orange), var(--brand-orange));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  padding-bottom: 3px;
+  transition: background-size 230ms cubic-bezier(.2,.75,.25,1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.nexar-overview .examples a {
+  text-decoration: none;
+}
+.nexar-overview .examples a .ink-underline {
+  text-decoration: underline;
+  text-decoration-color: #a8a8a3;
+  text-underline-offset: 3px;
+}
+.nexar-overview .examples a:hover,
+.nexar-overview .examples a:focus-visible {
+  background: transparent;
+}
+.nexar-overview .examples a:hover .ink-underline,
+.nexar-overview .examples a:focus-visible .ink-underline,
+.nexar-overview .tool-card:hover .ink-underline,
+.nexar-overview .tool-card:focus-visible .ink-underline {
+  background-size: 100% 2px;
+}
+.nexar-overview .examples a:hover .ink-underline,
+.nexar-overview .examples a:focus-visible .ink-underline {
+  text-decoration-color: transparent;
+}
+
+/* One sliding surface for active routes, spanning both nav and footer. */
+.sidebar-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  background: #fbe7da;
+  opacity: 0;
+}
+.sidebar[data-indicator-ready="true"] .sidebar-indicator {
+  opacity: 1;
+  transition: transform 290ms cubic-bezier(.22,.75,.25,1), opacity 120ms ease;
+}
+.sidebar nav,
+.sidebar-label,
+.sidebar-footer {
+  position: relative;
+  z-index: 1;
+}
+.sidebar[data-indicator-ready="true"] nav a[aria-current="page"],
+.sidebar[data-indicator-ready="true"] .sidebar-footer a[aria-current="page"] {
+  background: transparent;
+  color: var(--accent-ink);
+}
+.sidebar nav a,
+.sidebar-footer a {
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.sidebar nav a:not([aria-current="page"]):hover .nav-icon svg {
+  transform: translateX(2px);
+}
+.nav-icon svg {
+  transition: transform 160ms ease;
+}
+.sidebar-footer a:hover:not([aria-current="page"]) > span:not(.footer-icon),
+.sidebar-footer a:focus-visible > span:not(.footer-icon) {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-orange);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .nexar-overview .overview-heading {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar[data-indicator-ready="true"] .sidebar-indicator,
+  .sidebar .nav-icon svg,
+  .ink-underline {
+    transition: none !important;
+  }
+  .sidebar nav a:hover .nav-icon svg {
+    transform: none;
+  }
+}
+
+
+/* Ambient animation remains optional, with a readable static fallback. */
+.beam-motion-control {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 32px;
+  min-height: 32px;
+  border-color: #e4d6cb;
+  background: #fcfbf9;
+  color: var(--accent-ink);
+}
+.beam-motion-control svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.beam-motion-control:hover {
+  border-color: #e7b28d;
+  background: var(--accent-soft);
+}
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .beam-motion-control { display: none; }
+  .nexar-path-beam { animation: none !important; opacity: 0; }
+}
+
+/* Shared secondary-page language: calm headers, clear form surfaces, and
+   restrained feedback. Do not animate ledger values or diagnostic results. */
+.main-content:not([data-workspace-page="/"]) .page-heading {
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading h1 {
+  font-weight: 650;
+  letter-spacing: -.8px;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading .eyebrow {
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading p {
+  margin-bottom: 0;
+}
+.main-content:not([data-workspace-page="/"]) .page-heading .badge {
+  align-self: flex-start;
+  padding: 5px 10px;
+  background: #faf9f6;
+}
+.main-content:not([data-workspace-page="/"]) .panel {
+  box-shadow: 0 2px 12px #17171704;
+}
+.main-content:not([data-workspace-page="/"]) .examples button:not(:disabled),
+.main-content:not([data-workspace-page="/"]) .actions button:not(:disabled) {
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.main-content:not([data-workspace-page="/"]) .examples button:not(:disabled):hover,
+.main-content:not([data-workspace-page="/"]) .actions button:not(.primary):not(:disabled):hover {
+  border-color: #e7b28d;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.main-content:not([data-workspace-page="/"]) .card-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
+}
+.main-content:not([data-workspace-page="/"]) .card-link:hover,
+.main-content:not([data-workspace-page="/"]) .card-link:focus-visible {
+  text-decoration-color: var(--brand-orange);
+}
+.main-content:not([data-workspace-page="/"]) textarea:focus-visible {
+  border-color: #e7b28d;
+}
+
+/* XDR is an editor, not a promotional page. Keep the two original inputs
+   and every operation, with clear, contained surfaces and code output. */
+.main-content[data-workspace-page="/xdr"] .result-grid {
+  gap: 16px;
+  align-items: stretch;
+}
+.main-content[data-workspace-page="/xdr"] .result-grid > .panel {
+  display: flex;
+  flex-direction: column;
+}
+.main-content[data-workspace-page="/xdr"] .result-grid > .panel:nth-child(2) {
+  background: #faf9f6;
+}
+.main-content[data-workspace-page="/xdr"] textarea {
+  min-height: 178px;
+  flex: 1;
+  background: #fdfdfc;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.main-content[data-workspace-page="/xdr"] .actions {
+  margin-top: 16px;
+}
+.main-content[data-workspace-page="/xdr"] .panel > pre {
+  background: #f3f2ef;
+  border: 1px solid var(--line);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Roadmap pages communicate planned scope, never an active service. */
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading .badge {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: #f0d6c6;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading + .panel {
+  background: #fffaf5;
+  border-color: #efd9c8;
+  padding: 24px;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid {
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 22px;
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card + .tool-card {
+  border-left: 1px solid var(--line);
+}
+.main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid h2 {
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"]) .future-grid .tool-card + .tool-card {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 760px) {
+  .main-content:not([data-workspace-page="/"]) .page-heading {
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .main-content[data-workspace-page="/xdr"] textarea {
+    font-size: 16px;
+  }
+  .main-content:is([data-workspace-page="/watchlist"], [data-workspace-page="/events"], [data-workspace-page="/roadmap"]) .page-heading + .panel {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .main-content:not([data-workspace-page="/"]) .page-heading {
+    animation: nexar-enter 220ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-content:not([data-workspace-page="/"]) .examples button,
+  .main-content:not([data-workspace-page="/"]) .actions button,
+  .main-content:not([data-workspace-page="/"]) .card-link {
+    transition: none;
+  }
+}

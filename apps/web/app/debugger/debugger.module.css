@@ -383,3 +383,42 @@
     align-items: start;
   }
 }
+
+/* Diagnostic information stays still; only controls receive hover feedback. */
+.workspace section.diagnosis {
+  background: #faf9f6;
+  border-color: var(--line);
+}
+.workspace section.diagnosis.diagnosisFailed {
+  border-color: #e4b2a5;
+  background: #fffaf8;
+}
+.whyFailed {
+  background: #f2efeb;
+}
+.workspace section.diagnosis.diagnosisFailed .whyFailed {
+  background: #fff0e9;
+}
+.workspace section.card:nth-child(even) {
+  background: #faf9f6;
+}
+.failurePoint {
+  border-color: #e9d8cd;
+}
+.tabs button:not(:disabled):not([aria-selected="true"]):hover,
+.reportSwitch button:not(:disabled):not([aria-pressed="true"]):hover,
+.smallButton:not(:disabled):hover {
+  border-color: #e7b28d;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.card summary:hover,
+.diagnosis summary:hover {
+  color: var(--accent-ink);
+}
+.card summary:focus-visible,
+.diagnosis summary:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
